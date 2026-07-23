@@ -1,6 +1,6 @@
 # Water Leak Detector
 
-> Analog water leak detector from idea to real PCB: LTspice simulation, KiCad schematic and layout, copper trace electrodes as the sensor.
+> Analog water leak detector from idea to fab-ready PCB design: LTspice simulation, soldered perfboard prototype, KiCad schematic and 2-layer layout presented as a 3D render — no fabrication in v1.
 
 ## Project Goal
 
@@ -34,8 +34,8 @@ This repository documents the complete development process from the initial idea
 6. Breadboard prototype
 7. Schematic
 8. PCB layout
-9. Manufacturing
-10. Assembly
+9. Design release (fab-ready outputs; no fabrication in v1)
+10. Assembly (soldered perfboard)
 11. Bring-up
 12. Test and validation
 13. Lessons learned

@@ -16,7 +16,7 @@ The viewer should be able to follow the complete development process from the in
 | 6       | Breadboard prototype       | planned |
 | 7       | Schematic                  | planned |
 | 8       | PCB layout                 | planned |
-| 9       | Manufacturing and assembly | planned |
+| 9       | Design release (3D render) and perfboard assembly | planned |
 | 10      | Bring-up                   | planned |
 | 11      | Test and lessons learned   | planned |
 

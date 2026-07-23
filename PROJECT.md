@@ -6,7 +6,7 @@
 | ------------ | ------------ |
 | Project ID   | A1           |
 | Project type | hardware |
-| Status       | Idea         |
+| Status       | System architecture |
 | Version      | 0.1.0        |
 | Language     | Arabic       |
 
@@ -14,7 +14,7 @@
 
 Complete once after initialization. Details: brand rules in the ancestor `mawjalab/` workspace (`brand/BRAND-CORE.md`, `brand/content-rules.md`).
 
-- [ ] Brand assets present in `media/brand/` (the init script copies them automatically when run inside the brand workspace)
+- [x] Brand assets present in `media/brand/` (the init script copies them automatically when run inside the brand workspace)
 - [ ] KiCad title block: Title "MawjaLab — A1 Water Leak Detector", Company "MawjaLab — mawjalab.com"
 - [ ] PCB silkscreen reminder: single-color trace logo ≥ 8 mm + `mawjalab.com`, in a free corner
 - [ ] Titles and thumbnails follow the content rules: no episode numbers, thumbnail title max 4 words / 2 lines
@@ -23,7 +23,7 @@ Complete once after initialization. Details: brand rules in the ancestor `mawjal
 ## Phases
 
 - [x] Idea
-- [ ] Requirements
+- [x] Requirements
 - [ ] System architecture
 - [ ] Simulation
 - [ ] Component selection
@@ -44,8 +44,8 @@ Complete once after initialization. Details: brand rules in the ancestor `mawjal
 
 | Gate | Definition                     | Status |
 | ---- | ------------------------------ | ------ |
-| G0   | Project idea approved          | open   |
-| G1   | Requirements approved          | open   |
+| G0   | Project idea approved          | approved (2026-07-22) |
+| G1   | Requirements approved          | approved (2026-07-22) |
 | G2   | Architecture approved          | open   |
 | G3   | Schematic approved             | open   |
 | G4   | PCB design released (fab-ready; fabrication deferred to v2) | open   |
