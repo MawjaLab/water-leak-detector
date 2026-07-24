@@ -4,7 +4,7 @@
 
 ## Project Goal
 
-This repository documents the complete development process from the initial idea to a validated hardware solution.
+This repository documents the complete development process from the initial idea to a validated soldered-perfboard prototype and a fab-ready KiCad PCB design (inspected via DRC and design review; no board is fabricated in v1).
 
 ## Project Type
 
@@ -25,6 +25,8 @@ This repository documents the complete development process from the initial idea
 - Document technical decisions traceably
 
 ## Development Process
+
+The canonical phase list and gate status live in [PROJECT.md](PROJECT.md); this is the condensed overview.
 
 1. Idea & market check
 2. Requirements
@@ -47,7 +49,6 @@ This repository documents the complete development process from the initial idea
 | ------------ | ---------------------------------------- |
 | `docs`       | Development and learning documentation       |
 | `hardware`   | Simulation, schematic, PCB and manufacturing data |
-| `mechanical` | Mechanical design                            |
 | `media`      | Images, diagrams and video content       |
 | `tools`      | Project, validation and release scripts  |
 
@@ -57,4 +58,7 @@ See [PROJECT.md](PROJECT.md).
 
 ## License
 
-See [LICENSE.md](LICENSE.md).
+- Hardware design files (`hardware/`): [CERN-OHL-W-2.0](LICENSES/CERN-OHL-W-2.0.txt)
+- Learning content (`docs/`, `media/`): [CC-BY-SA-4.0](LICENSES/CC-BY-SA-4.0.txt)
+
+Details and exceptions (brand assets, videos): [LICENSE.md](LICENSE.md).

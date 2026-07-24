@@ -17,6 +17,9 @@ Verification wording follows the engineering-honesty terms: *Calculation*, *Simu
 
 - Worst-case probe-path resistance (A-001, A-002): R = d / (σ · A) = 0.01 m / (5·10⁻³ S/m · 10⁻⁴ m²) = **20 kΩ**. With a ×10 margin for partial wetting, surface films and electrode effects → the circuit must trigger at ≤ **200 kΩ** (FR-001).
 - Standby budget for ≥ 1 year (A-003): 2200 mAh / 8760 h ≈ **250 µA** (NFR-002).
+- Minimum wet probe-path resistance: at the TrinkwV conductivity cap of 2790 µS/cm (A-001 source), the same geometry gives R = 0.01 m / (0.279 S/m · 10⁻⁴ m²) ≈ **360 Ω**; a larger wetted area lowers this further. Wet-state currents (sense path, electrolysis, alarm draw) are therefore sized for probe resistances down to **~0.3 kΩ** (architecture IF-001, SIM-01/SIM-05).
+- Alarm current bound (NFR-003): 30 mA keeps a stuck-wet alarm running ≈ 3 days on the assumed capacity (2200 mAh / 30 mA ≈ 73 h) and sits in the typical rated range of 3 V active magnetic buzzers (≈ 20–30 mA) — confirmed against the real datasheet at component selection.
+- Loudness target (NFR-007): 80 dB @ 10 cm is the common rating class of 3 V active buzzers; anything louder at 3 V needs a horn or boost stage — cost and complexity against NFR-004 with no learning value for the focus topic.
 
 ## Functional Requirements
 
@@ -34,19 +37,19 @@ Verification wording follows the engineering-honesty terms: *Calculation*, *Simu
 
 | ID      | Property | Target | Verification | Status |
 | ------- | -------- | ------:| ------------ | ------ |
-| NFR-001 | Supply voltage | 2×AA alkaline, 3.0 V nominal; functional from 2.0 V to 3.2 V (D-002) | Test (lab-supply sweep) | open |
+| NFR-001 | Supply voltage | 2×AA alkaline, 3.0 V nominal; functional from 2.0 V to 3.3 V (fresh cells sit near their ≈ 1.65 V/cell open-circuit voltage at µA loads; D-002) | Test (lab-supply sweep) | open |
 | NFR-002 | Standby current | ≤ 250 µA (→ ≥ 1 year on 2×AA, see derived sizing) | Measurement | open |
-| NFR-003 | Alarm current | ≤ 30 mA | Measurement | open |
+| NFR-003 | Alarm current | ≤ 30 mA **total battery current** during alarm, over the full NFR-001 supply range (worst case 3.3 V) | Measurement | open |
 | NFR-004 | Parts cost per prototype | < €3 (components + perfboard; excl. battery and tools) | Calculation (BOM) | open |
 | NFR-005 | Assembly technology | THT only (brand decision DEC-011, phase 1) | Inspection (BOM/schematic) | open |
 | NFR-006 | PCB design | 2 layers, standard low-cost fab design rules, IPC-2221 as guideline | Inspection (DRC + design review) | open |
-| NFR-007 | Alarm loudness | Buzzer rated ≥ 80 dB @ 10 cm per its datasheet (no SPL meter available — datasheet value only, not measured) | Inspection (datasheet) | open |
+| NFR-007 | Alarm loudness | Buzzer rated ≥ 80 dB @ 10 cm per its datasheet; the rating applies at the buzzer's nominal voltage — loudness below nominal (down to 2.0 V) is unquantified and accepted (architecture risk table). No SPL meter available — datasheet value only, not measured | Inspection (datasheet) | open |
 
 ## Learning Requirements
 
 | ID     | Learning objective | Evidence |
 | ------ | ------------------ | -------- |
-| LR-001 | Viewer understands that the water/probe path behaves as a variable resistance | Multimeter measurement of water resistance shown on camera |
+| LR-001 | Viewer understands that the water/probe path behaves as a variable resistance | Multimeter measurement of water resistance shown on camera; the DC reading drifts (electrode polarization) — the drift is anticipated in the script and used to introduce the electrolysis limitation (didactic notes in the series overview) |
 | LR-002 | Viewer understands how a voltage divider turns a resistance change into a usable voltage | LTspice sweep + matching breadboard measurement shown side by side |
 | LR-003 | Viewer can state the role of every fixed resistor in the final schematic | Dedicated video segment walking the schematic resistor by resistor |
 | LR-004 | Viewer sees the complete development flow: simulation → breadboard → fab-ready KiCad design (3D render) → soldered perfboard; no fabrication in v1 | Video chapters follow the phase order in `PROJECT.md` |
@@ -65,8 +68,19 @@ Verification wording follows the engineering-honesty terms: *Calculation*, *Simu
 - THT components only (brand decision DEC-011).
 - Safety: battery-powered SELV only, no mains connection anywhere in the project.
 - Probe electrolysis under DC excitation is an accepted v1 limitation (overview §Open Questions & Risks); it must be mentioned honestly in the video.
+- Test equipment: the multimeter bought before the breadboard phase must provide a µA current range with low burden voltage (needed for NFR-002). The FR-005 sweep must reach the 2 MΩ region — a standard 1 MΩ potentiometer needs a series resistor, or use a resistor decade.
 
 ## Open Points
 
 - A-001/A-002 (water conductivity, probe geometry) are **assumptions** until the breadboard-phase measurement; FR-001/FR-002 limits are provisional until then.
 - Release threshold and hysteresis (FR-004/FR-005) are architecture topics — defined at G2, verified against these requirements.
+
+## Post-G1 Changes
+
+G1 was approved on 2026-07-22 against the previous revision of this document. Changes on 2026-07-23 (project review findings; **G1 re-confirmed 2026-07-25** against this revision):
+
+- NFR-001: upper supply corner raised 3.2 V → 3.3 V (fresh-cell open-circuit voltage at µA loads).
+- NFR-003: defined as *total battery current* at the worst-case supply corner (was ambiguous between buzzer branch and battery draw).
+- NFR-007: rating point clarified — datasheet rating applies at nominal voltage; low-voltage loudness accepted as unquantified.
+- Derived sizing: minimum wet probe-path resistance (~0.3 kΩ) added; justifications for the NFR-003 and NFR-007 targets documented.
+- LR-001: DMM drift (electrode polarization) anticipated; §Constraints: test-equipment requirements (µA range, 2 MΩ sweep reach) added.

@@ -43,6 +43,11 @@ secrets/
 
 # Logs
 *.log
+# Exception: LTspice .log files carry .meas results (simulation evidence)
+!hardware/simulation/**/*.log
+
+# LTspice waveform data (large binaries — export plots to hardware/simulation/results/ instead)
+*.raw
 
 # KiCad temporary files
 *-backups/

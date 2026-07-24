@@ -6,7 +6,7 @@
 | ------------ | ------------ |
 | Project ID   | A1           |
 | Project type | hardware |
-| Status       | System architecture |
+| Status       | Simulation |
 | Version      | 0.1.0        |
 | Language     | Arabic       |
 
@@ -24,7 +24,7 @@ Complete once after initialization. Details: brand rules in the ancestor `mawjal
 
 - [x] Idea
 - [x] Requirements
-- [ ] System architecture
+- [x] System architecture
 - [ ] Simulation
 - [ ] Component selection
 - [ ] Breadboard prototype
@@ -45,10 +45,10 @@ Complete once after initialization. Details: brand rules in the ancestor `mawjal
 | Gate | Definition                     | Status |
 | ---- | ------------------------------ | ------ |
 | G0   | Project idea approved          | approved (2026-07-22) |
-| G1   | Requirements approved          | approved (2026-07-22) |
-| G2   | Architecture approved          | open   |
+| G1   | Requirements approved          | approved (2026-07-22); re-confirmed (2026-07-25) |
+| G2   | Architecture approved          | approved (2026-07-25) |
 | G3   | Schematic approved             | open   |
 | G4   | PCB design released (fab-ready; fabrication deferred to v2) | open   |
 | G5   | Bring-up completed             | open   |
 | G6   | Requirements validated         | open   |
-| G7   | Content published              | open   |
+| G7   | Content published (license selected 2026-07-24, see `LICENSE.md`) | open   |

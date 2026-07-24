@@ -3,7 +3,7 @@ project:
   name: "Water Leak Detector"
   slug: "water-leak-detector"
   type: "hardware"
-  status: "architecture"
+  status: "simulation"
   version: "0.1.0"
 
 content:
@@ -26,3 +26,7 @@ mechanical:
 repository:
   visibility: "public"
   default_branch: "main"
+
+licenses:
+  hardware: "CERN-OHL-W-2.0"
+  content: "CC-BY-SA-4.0"

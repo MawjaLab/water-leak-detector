@@ -1,4 +1,6 @@
-# Episode XX – TITLE
+# Episode XX – WORKING TITLE
+
+> "Episode XX" is internal file numbering only. The published video title must not contain an episode number and must work as a standalone search query (brand content rules).
 
 ## Learning Objective
 
