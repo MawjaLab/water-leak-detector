@@ -49,6 +49,9 @@ secrets/
 # LTspice waveform data (large binaries — export plots to hardware/simulation/results/ instead)
 *.raw
 
+# LTspice netlists generated from the .asc sources by tools/simulation/run-sim.sh
+hardware/simulation/*.net
+
 # KiCad temporary files
 *-backups/
 _autosave-*

@@ -1,1 +1,5 @@
 PyYAML>=6.0,<7.0
+
+# Simulation post-processing (tools/simulation/plot_sim*.py): parses the
+# LTspice ASCII .raw exports and renders the evidence plots.
+matplotlib>=3.8

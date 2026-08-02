@@ -44,6 +44,10 @@ No enclosure, no microcontroller, no connectivity.
 - **Manufacturing options**: no fabrication in v1. The layout still targets standard low-cost 2-layer fab capabilities so it could be ordered unchanged in a v2; vendor selection is deferred until then.
 - **Relevant standards**: no product standard mandated; IPC-2221 (generic printed board design) is used as the guideline for the PCB layout.
 
+## Decision History
+
+Every design decision and every change to one is recorded chronologically in [`decision-journal.md`](decision-journal.md), including the decisions that were later overturned and what overturned them. The working documents show the current state of a decision; the journal shows how it got there. It is the source for the development-journey narrative (LR-004).
+
 ## Open Questions & Risks
 
 - **Detection threshold**: the maximum probe resistance that must still trigger the alarm is undefined (tap water and distilled water differ by orders of magnitude in conductivity) — to be defined in the requirements phase.

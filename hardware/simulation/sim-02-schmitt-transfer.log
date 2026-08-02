@@ -1,0 +1,89 @@
+LTspice 26.0.2 for Windows
+Circuit: sim-02-schmitt-transfer.net
+Start Time: Sat Jul 25 19:31:19 2026
+Options:plotwinsize=0
+
+.step d=1 bf=40
+solver = Normal
+Maximum thread count: 8
+tnom = 27
+temp = 27
+method = trap
+AsciiRawFile = true
+Direct Newton iteration succeeded in finding operating point.
+
+.step d=2 bf=40
+Direct Newton iteration succeeded in finding operating point.
+
+.step d=3 bf=40
+Direct Newton iteration succeeded in finding operating point.
+
+.step d=4 bf=40
+Direct Newton iteration succeeded in finding operating point.
+
+.step d=5 bf=40
+Direct Newton iteration succeeded in finding operating point.
+
+.step d=6 bf=40
+Direct Newton iteration succeeded in finding operating point.
+
+.step d=7 bf=40
+Direct Newton iteration succeeded in finding operating point.
+
+.step d=8 bf=40
+Direct Newton iteration succeeded in finding operating point.
+
+.step d=9 bf=40
+Direct Newton iteration succeeded in finding operating point.
+
+.step d=10 bf=40
+Direct Newton iteration succeeded in finding operating point.
+
+.step d=11 bf=40
+Direct Newton iteration succeeded in finding operating point.
+
+.step d=12 bf=40
+Direct Newton iteration succeeded in finding operating point.
+
+.step d=1 bf=300
+Direct Newton iteration succeeded in finding operating point.
+
+.step d=2 bf=300
+Direct Newton iteration succeeded in finding operating point.
+
+.step d=3 bf=300
+Direct Newton iteration succeeded in finding operating point.
+
+.step d=4 bf=300
+Direct Newton iteration succeeded in finding operating point.
+
+.step d=5 bf=300
+Direct Newton iteration succeeded in finding operating point.
+
+.step d=6 bf=300
+Direct Newton iteration succeeded in finding operating point.
+
+.step d=7 bf=300
+Direct Newton iteration succeeded in finding operating point.
+
+.step d=8 bf=300
+Direct Newton iteration succeeded in finding operating point.
+
+.step d=9 bf=300
+Direct Newton iteration succeeded in finding operating point.
+
+.step d=10 bf=300
+Direct Newton iteration succeeded in finding operating point.
+
+.step d=11 bf=300
+Direct Newton iteration succeeded in finding operating point.
+
+.step d=12 bf=300
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 7.628 seconds.
+
+Files loaded:
+sim-02-schmitt-transfer.net
+<LTspice>\lib\cmp\standard.dio
+<LTspice>\lib\cmp\standard.bjt
+

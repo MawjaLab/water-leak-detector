@@ -1,0 +1,65 @@
+LTspice 26.0.2 for Windows
+Circuit: sim-04-hysteresis.net
+Start Time: Sat Jul 25 20:43:38 2026
+Options:plotwinsize=0
+
+.step csense=1e-12 ihum=0
+solver = Normal
+Maximum thread count: 8
+tnom = 27
+temp = 27
+method = trap
+AsciiRawFile = true
+Direct Newton iteration succeeded in finding operating point.
+
+.step csense=1e-08 ihum=0
+Direct Newton iteration succeeded in finding operating point.
+
+.step csense=1e-07 ihum=0
+Direct Newton iteration succeeded in finding operating point.
+
+.step csense=1e-06 ihum=0
+Direct Newton iteration succeeded in finding operating point.
+
+.step csense=1e-12 ihum=5e-07
+Direct Newton iteration succeeded in finding operating point.
+
+.step csense=1e-08 ihum=5e-07
+Direct Newton iteration succeeded in finding operating point.
+
+.step csense=1e-07 ihum=5e-07
+Direct Newton iteration succeeded in finding operating point.
+
+.step csense=1e-06 ihum=5e-07
+Direct Newton iteration succeeded in finding operating point.
+
+.step csense=1e-12 ihum=1e-06
+Direct Newton iteration succeeded in finding operating point.
+
+.step csense=1e-08 ihum=1e-06
+Direct Newton iteration succeeded in finding operating point.
+
+.step csense=1e-07 ihum=1e-06
+Direct Newton iteration succeeded in finding operating point.
+
+.step csense=1e-06 ihum=1e-06
+Direct Newton iteration succeeded in finding operating point.
+
+.step csense=1e-12 ihum=2e-06
+Direct Newton iteration succeeded in finding operating point.
+
+.step csense=1e-08 ihum=2e-06
+Direct Newton iteration succeeded in finding operating point.
+
+.step csense=1e-07 ihum=2e-06
+Direct Newton iteration succeeded in finding operating point.
+
+.step csense=1e-06 ihum=2e-06
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 11.635 seconds.
+
+Files loaded:
+sim-04-hysteresis.net
+<LTspice>\lib\cmp\standard.dio
+<LTspice>\lib\cmp\standard.bjt
+

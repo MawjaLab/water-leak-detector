@@ -1,0 +1,233 @@
+LTspice 26.0.2 for Windows
+Circuit: sim-07-rescale-study.net
+Start Time: Sun Aug  2 23:29:35 2026
+Options:plotwinsize=0
+
+.step case=1 vbat=2
+solver = Normal
+Maximum thread count: 8
+tnom = 27
+temp = 5
+method = trap
+AsciiRawFile = true
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=2 vbat=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=3 vbat=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=4 vbat=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=5 vbat=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=6 vbat=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=7 vbat=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=8 vbat=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=9 vbat=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=10 vbat=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=11 vbat=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=12 vbat=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=13 vbat=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=14 vbat=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=15 vbat=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=16 vbat=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=17 vbat=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=18 vbat=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=19 vbat=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=20 vbat=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=21 vbat=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=22 vbat=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=23 vbat=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=24 vbat=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=1 vbat=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=2 vbat=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=3 vbat=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=4 vbat=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=5 vbat=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=6 vbat=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=7 vbat=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=8 vbat=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=9 vbat=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=10 vbat=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=11 vbat=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=12 vbat=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=13 vbat=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=14 vbat=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=15 vbat=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=16 vbat=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=17 vbat=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=18 vbat=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=19 vbat=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=20 vbat=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=21 vbat=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=22 vbat=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=23 vbat=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=24 vbat=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=1 vbat=3.3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=2 vbat=3.3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=3 vbat=3.3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=4 vbat=3.3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=5 vbat=3.3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=6 vbat=3.3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=7 vbat=3.3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=8 vbat=3.3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=9 vbat=3.3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=10 vbat=3.3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=11 vbat=3.3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=12 vbat=3.3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=13 vbat=3.3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=14 vbat=3.3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=15 vbat=3.3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=16 vbat=3.3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=17 vbat=3.3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=18 vbat=3.3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=19 vbat=3.3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=20 vbat=3.3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=21 vbat=3.3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=22 vbat=3.3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=23 vbat=3.3
+Direct Newton iteration succeeded in finding operating point.
+
+.step case=24 vbat=3.3
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 16.898 seconds.
+
+Files loaded:
+sim-07-rescale-study.net
+<LTspice>\lib\cmp\standard.dio
+<LTspice>\lib\cmp\standard.bjt
+

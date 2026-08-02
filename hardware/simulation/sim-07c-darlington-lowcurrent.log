@@ -1,0 +1,185 @@
+LTspice 26.0.2 for Windows
+Circuit: sim-07c-darlington-lowcurrent.net
+Start Time: Mon Aug  3 00:20:32 2026
+Options:plotwinsize=0
+
+.step vbat=2 rbz=130
+solver = Normal
+Maximum thread count: 8
+tnom = 27
+temp = 5
+method = trap
+AsciiRawFile = true
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.1 rbz=130
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.2 rbz=130
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.3 rbz=130
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.4 rbz=130
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 rbz=130
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.6 rbz=130
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.7 rbz=130
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.8 rbz=130
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.9 rbz=130
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 rbz=130
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.1 rbz=130
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.2 rbz=130
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 rbz=130
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 rbz=1000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.1 rbz=1000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.2 rbz=1000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.3 rbz=1000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.4 rbz=1000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 rbz=1000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.6 rbz=1000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.7 rbz=1000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.8 rbz=1000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.9 rbz=1000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 rbz=1000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.1 rbz=1000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.2 rbz=1000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 rbz=1000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 rbz=1500
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.1 rbz=1500
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.2 rbz=1500
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.3 rbz=1500
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.4 rbz=1500
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 rbz=1500
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.6 rbz=1500
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.7 rbz=1500
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.8 rbz=1500
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.9 rbz=1500
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 rbz=1500
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.1 rbz=1500
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.2 rbz=1500
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 rbz=1500
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 rbz=3000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.1 rbz=3000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.2 rbz=3000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.3 rbz=3000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.4 rbz=3000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 rbz=3000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.6 rbz=3000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.7 rbz=3000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.8 rbz=3000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.9 rbz=3000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 rbz=3000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.1 rbz=3000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.2 rbz=3000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 rbz=3000
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 12.612 seconds.
+
+Files loaded:
+sim-07c-darlington-lowcurrent.net
+<LTspice>\lib\cmp\standard.dio
+<LTspice>\lib\cmp\standard.bjt
+
