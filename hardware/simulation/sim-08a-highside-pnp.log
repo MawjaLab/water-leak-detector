@@ -1,0 +1,188 @@
+LTspice 26.0.2 for Windows
+Circuit: sim-08a-highside-pnp.net
+Start Time: Tue Aug  4 19:14:30 2026
+Options:plotwinsize=0
+
+.step vbat=2 rbase=2200
+solver = Normal
+Maximum thread count: 8
+tnom = 27
+temp = 5
+method = trap
+AsciiRawFile = true
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.1 rbase=2200
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.2 rbase=2200
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.3 rbase=2200
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.4 rbase=2200
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 rbase=2200
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.6 rbase=2200
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.7 rbase=2200
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.8 rbase=2200
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.9 rbase=2200
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 rbase=2200
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.1 rbase=2200
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.2 rbase=2200
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 rbase=2200
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 rbase=4700
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.1 rbase=4700
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.2 rbase=4700
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.3 rbase=4700
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.4 rbase=4700
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 rbase=4700
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.6 rbase=4700
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.7 rbase=4700
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.8 rbase=4700
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.9 rbase=4700
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 rbase=4700
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.1 rbase=4700
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.2 rbase=4700
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 rbase=4700
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 rbase=10000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.1 rbase=10000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.2 rbase=10000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.3 rbase=10000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.4 rbase=10000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 rbase=10000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.6 rbase=10000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.7 rbase=10000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.8 rbase=10000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.9 rbase=10000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 rbase=10000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.1 rbase=10000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.2 rbase=10000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 rbase=10000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 rbase=22000
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step vbat=2.1 rbase=22000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.2 rbase=22000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.3 rbase=22000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.4 rbase=22000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 rbase=22000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.6 rbase=22000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.7 rbase=22000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.8 rbase=22000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.9 rbase=22000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 rbase=22000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.1 rbase=22000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.2 rbase=22000
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 rbase=22000
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 12.219 seconds.
+
+Files loaded:
+sim-08a-highside-pnp.net
+<LTspice>\lib\cmp\standard.dio
+<LTspice>\lib\cmp\standard.bjt
+

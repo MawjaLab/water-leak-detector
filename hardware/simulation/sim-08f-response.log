@@ -1,0 +1,457 @@
+LTspice 26.0.2 for Windows
+Circuit: sim-08f-response.net
+Start Time: Tue Aug  4 21:46:44 2026
+Options:plotwinsize=0
+
+.step vbat=2 temp=5° case=1
+solver = Normal
+Maximum thread count: 8
+tnom = 27
+temp = 5
+method = trap
+AsciiRawFile = true
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 temp=5° case=1
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=5° case=1
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=5° case=1
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=25° case=1
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 temp=25° case=1
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=25° case=1
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=25° case=1
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=40° case=1
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 temp=40° case=1
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=40° case=1
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=40° case=1
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=5° case=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 temp=5° case=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=5° case=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=5° case=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=25° case=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 temp=25° case=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=25° case=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=25° case=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=40° case=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 temp=40° case=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=40° case=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=40° case=2
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=5° case=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 temp=5° case=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=5° case=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=5° case=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=25° case=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 temp=25° case=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=25° case=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=25° case=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=40° case=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 temp=40° case=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=40° case=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=40° case=3
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=5° case=4
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 temp=5° case=4
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=5° case=4
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=5° case=4
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=25° case=4
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 temp=25° case=4
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=25° case=4
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=25° case=4
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=40° case=4
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 temp=40° case=4
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=40° case=4
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=40° case=4
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=5° case=5
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 temp=5° case=5
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=5° case=5
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=5° case=5
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=25° case=5
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 temp=25° case=5
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=25° case=5
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=25° case=5
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=40° case=5
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 temp=40° case=5
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=40° case=5
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=40° case=5
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=5° case=6
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step vbat=2.5 temp=5° case=6
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=5° case=6
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=5° case=6
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=25° case=6
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 temp=25° case=6
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=25° case=6
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=25° case=6
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=40° case=6
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 temp=40° case=6
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=40° case=6
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=40° case=6
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=5° case=7
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 temp=5° case=7
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=5° case=7
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=5° case=7
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=25° case=7
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 temp=25° case=7
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=25° case=7
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=25° case=7
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=40° case=7
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 temp=40° case=7
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=40° case=7
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=40° case=7
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=5° case=8
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 temp=5° case=8
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=5° case=8
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=5° case=8
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=25° case=8
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 temp=25° case=8
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=25° case=8
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=25° case=8
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=40° case=8
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 temp=40° case=8
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=40° case=8
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=40° case=8
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=5° case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 temp=5° case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=5° case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=5° case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=25° case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 temp=25° case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=25° case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=25° case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=40° case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 temp=40° case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=40° case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=40° case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=5° case=10
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 temp=5° case=10
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=5° case=10
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=5° case=10
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=25° case=10
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 temp=25° case=10
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=25° case=10
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=25° case=10
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=40° case=10
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 temp=40° case=10
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=40° case=10
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=40° case=10
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=5° case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 temp=5° case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=5° case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=5° case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=25° case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 temp=25° case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=25° case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=25° case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=40° case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 temp=40° case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=40° case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=40° case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=5° case=12
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
+Starting source stepping with srcstepmethod=0
+Source stepping succeeded in finding the operating point.
+
+
+.step vbat=2.5 temp=5° case=12
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=5° case=12
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=5° case=12
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=25° case=12
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 temp=25° case=12
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=25° case=12
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=25° case=12
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 temp=40° case=12
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.5 temp=40° case=12
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 temp=40° case=12
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 temp=40° case=12
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 77.247 seconds.
+
+Files loaded:
+sim-08f-response.net
+<LTspice>\lib\cmp\standard.dio
+<LTspice>\lib\cmp\standard.bjt
+

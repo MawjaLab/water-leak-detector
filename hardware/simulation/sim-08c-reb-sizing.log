@@ -1,0 +1,236 @@
+LTspice 26.0.2 for Windows
+Circuit: sim-08c-reb-sizing.net
+Start Time: Tue Aug  4 19:29:14 2026
+Options:plotwinsize=0
+
+.step vbat=2 rebv=1000 case=9
+solver = Normal
+Maximum thread count: 8
+tnom = 27
+temp = 5
+method = trap
+AsciiRawFile = true
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.2 rebv=1000 case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.4 rebv=1000 case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.6 rebv=1000 case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 rebv=1000 case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 rebv=1000 case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 rebv=2200 case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.2 rebv=2200 case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.4 rebv=2200 case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.6 rebv=2200 case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 rebv=2200 case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 rebv=2200 case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 rebv=4700 case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.2 rebv=4700 case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.4 rebv=4700 case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.6 rebv=4700 case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 rebv=4700 case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 rebv=4700 case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 rebv=10000 case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.2 rebv=10000 case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.4 rebv=10000 case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.6 rebv=10000 case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 rebv=10000 case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 rebv=10000 case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 rebv=22000 case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.2 rebv=22000 case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.4 rebv=22000 case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.6 rebv=22000 case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 rebv=22000 case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 rebv=22000 case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 rebv=47000 case=9
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step vbat=2.2 rebv=47000 case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.4 rebv=47000 case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.6 rebv=47000 case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 rebv=47000 case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 rebv=47000 case=9
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 rebv=1000 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.2 rebv=1000 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.4 rebv=1000 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.6 rebv=1000 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 rebv=1000 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 rebv=1000 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 rebv=2200 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.2 rebv=2200 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.4 rebv=2200 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.6 rebv=2200 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 rebv=2200 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 rebv=2200 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 rebv=4700 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.2 rebv=4700 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.4 rebv=4700 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.6 rebv=4700 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 rebv=4700 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 rebv=4700 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 rebv=10000 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.2 rebv=10000 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.4 rebv=10000 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.6 rebv=10000 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 rebv=10000 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 rebv=10000 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 rebv=22000 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.2 rebv=22000 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.4 rebv=22000 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.6 rebv=22000 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 rebv=22000 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 rebv=22000 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2 rebv=47000 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.2 rebv=47000 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.4 rebv=47000 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=2.6 rebv=47000 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3 rebv=47000 case=11
+Direct Newton iteration succeeded in finding operating point.
+
+.step vbat=3.3 rebv=47000 case=11
+Direct Newton iteration succeeded in finding operating point.
+Total elapsed time: 16.856 seconds.
+
+Files loaded:
+sim-08c-reb-sizing.net
+<LTspice>\lib\cmp\standard.dio
+<LTspice>\lib\cmp\standard.bjt
+

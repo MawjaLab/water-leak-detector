@@ -3,7 +3,7 @@ project:
   name: "Water Leak Detector"
   slug: "water-leak-detector"
   type: "hardware"
-  status: "simulation"
+  status: "component-selection"
   version: "0.1.0"
 
 content:

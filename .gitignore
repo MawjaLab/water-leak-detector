@@ -62,6 +62,9 @@ _autosave-*
 *.lck
 ~*
 
+# LibreOffice / OpenOffice lock files — they embed an absolute local path
+.~lock.*#
+
 # Temporary exports
 tmp/
 temp/
