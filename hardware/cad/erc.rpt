@@ -1,0 +1,20 @@
+ERC report (2026-08-11T08:19:54+0200, Encoding UTF8)
+
+***** Sheet /
+[lib_symbol_mismatch]: Symbol '2N3904' doesn't match copy in library 'Transistor_BJT'
+    ; warning
+    @(115.57 mm, 100.33 mm): Symbol Q1 [2N3904]
+[lib_symbol_mismatch]: Symbol '2N3904' doesn't match copy in library 'Transistor_BJT'
+    ; warning
+    @(149.86 mm, 100.33 mm): Symbol Q2 [2N3904]
+[lib_symbol_mismatch]: Symbol '2N3904' doesn't match copy in library 'Transistor_BJT'
+    ; warning
+    @(185.42 mm, 80.01 mm): Symbol Q3 [2N3904]
+[lib_symbol_mismatch]: Symbol '2N3904' doesn't match copy in library 'Transistor_BJT'
+    ; warning
+    @(185.42 mm, 105.41 mm): Symbol Q5 [2N3904]
+[lib_symbol_mismatch]: Symbol '2N3906' doesn't match copy in library 'Transistor_BJT'
+    ; warning
+    @(245.11 mm, 69.85 mm): Symbol Q4 [2N3906]
+
+ ** ERC messages: 5  Errors 0  Warnings 5
