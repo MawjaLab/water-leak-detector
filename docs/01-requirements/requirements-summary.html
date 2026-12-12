@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MawjaLab — A1 Water Leak Detector — Requirements Summary</title>
+<style>
+  :root{
+    --paper:#FAFAF7; --ink:#22262B; --copper:#B85C1F; --grey:#9AA0A6;
+    --rule:#D8D4CC; --surface:#F2EFEA;
+  }
+  @page{ size:A4; margin:12mm 12mm 10mm 12mm; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"IBM Plex Sans","Noto Sans",sans-serif;
+    font-weight:400; font-size:8.1pt; line-height:1.37;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  code,.mono,td.mono{ font-family:"IBM Plex Mono","DejaVu Sans Mono",monospace; }
+
+  /* ---------- brand header ---------- */
+  .brandbar{ display:flex; align-items:center; justify-content:space-between;
+             border-bottom:2px solid var(--copper); padding-bottom:5px; margin-bottom:10px; }
+  .lockup{ display:flex; align-items:center; gap:9px; }
+  .lockup svg{ width:34px; height:auto; display:block; }
+  .word{ font-size:14pt; font-weight:700; letter-spacing:-0.01em; }
+  .word .lab{ color:var(--copper); }
+  .ar{ font-family:"IBM Plex Sans Arabic","Noto Kufi Arabic",sans-serif;
+       font-size:11pt; color:var(--grey); direction:rtl; }
+
+  h1{ font-size:16pt; font-weight:700; margin:0 0 3px; letter-spacing:-0.01em; }
+  .sub{ color:var(--grey); font-size:8.1pt; margin:0 0 9px; }
+  .sub b{ color:var(--ink); font-weight:600; }
+
+  h2{ font-size:10pt; font-weight:700; margin:11px 0 5px; letter-spacing:-0.005em;
+      border-bottom:1px solid var(--rule); padding-bottom:2px;
+      break-after:avoid; page-break-after:avoid; break-inside:avoid; }
+  h2 .n{ color:var(--grey); font-weight:400; margin-right:7px; }
+  h2 .hint{ color:var(--grey); font-weight:400; font-size:7.4pt; margin-left:8px; }
+  p{ margin:0 0 6px; }
+  b,strong{ font-weight:600; }
+
+  /* ---------- tables ---------- */
+  table{ width:100%; border-collapse:collapse; margin:3px 0 6px; font-size:7.5pt; }
+  th{ text-align:left; font-weight:600; font-size:6.6pt; text-transform:uppercase;
+      letter-spacing:0.055em; color:var(--grey); border-bottom:1px solid var(--rule);
+      padding:2px 6px 2px 0; vertical-align:bottom; }
+  td{ padding:3px 6px 3px 0; border-bottom:1px solid #D8D4CC; vertical-align:top; }
+  tr:last-child td{ border-bottom:none; }
+  td.id{ font-family:"IBM Plex Mono",monospace; font-weight:600; white-space:nowrap; }
+  td.c,th.c{ text-align:center; }
+  .must{ font-weight:600; }
+  .should{ color:var(--grey); }
+  .st-open{ color:var(--grey); }
+  .st-met{ color:var(--copper); font-weight:600; }
+
+  /* ---------- key figures strip ---------- */
+  .keys{ display:flex; flex-wrap:wrap; gap:0; border:1px solid var(--copper);
+         border-radius:3px; overflow:hidden; margin:2px 0 9px; break-inside:avoid; }
+  .key{ flex:1 1 16%; padding:5px 9px; border-right:1px solid #D8D4CC; }
+  .key:last-child{ border-right:none; }
+  .key .kv{ font-family:"IBM Plex Mono",monospace; font-size:9.6pt; font-weight:600;
+            color:var(--copper); display:block; line-height:1.2; }
+  .key .kl{ font-size:6.7pt; text-transform:uppercase; letter-spacing:0.05em;
+            color:var(--grey); display:block; margin-top:2px; }
+  .key .kr{ font-size:7.1pt; color:var(--ink); display:block; margin-top:1px; }
+
+  /* ---------- boxes ---------- */
+  .plain{ background:var(--surface); border-radius:3px; padding:6px 10px; margin:6px 0 8px;
+          break-inside:avoid; }
+  .plain .cap{ font-size:6.8pt; font-weight:700; text-transform:uppercase;
+               letter-spacing:0.07em; color:var(--grey); margin-bottom:3px; }
+  .plain p:last-child{ margin-bottom:0; }
+  .plain ul{ margin:0; padding-left:14px; }
+  .plain li{ margin-bottom:2px; }
+  .plain li:last-child{ margin-bottom:0; }
+
+  ul.tight{ margin:0 0 6px; padding-left:14px; font-size:7.6pt; }
+  ul.tight li{ margin-bottom:2px; }
+  ul.tight li:last-child{ margin-bottom:0; }
+
+  .lead{ font-size:8.3pt; }
+  .note{ font-size:7.2pt; color:var(--grey); margin-top:-2px; }
+
+  /* The page footer is fixed at the bottom of the content box, so it would paint
+     over the last line of every page. .pagewrap's repeating <tfoot> reserves that
+     strip in the flow on every page — a negative offset does not work here, Chrome
+     drops such a footer out of its page box. */
+  .pagewrap{ width:100%; border-collapse:collapse; margin:0; font-size:inherit; }
+  .pagewrap > tbody > tr > td, .pagewrap > tfoot > tr > td{
+      padding:0; border:none; vertical-align:top; }
+  .footspace{ height:5mm; }
+
+  footer{ position:fixed; bottom:0; left:0; right:0; background:var(--paper);
+          font-size:6.7pt; color:var(--grey);
+          border-top:1px solid var(--rule); padding-top:3px;
+          display:flex; justify-content:space-between; }
+</style>
+</head>
+<body>
+
+<footer>
+  <span>MawjaLab · A1 Water Leak Detector · Requirements summary · 2026-08-12 · summary only — <code>requirements.md</code> governs</span>
+  <span>mawjalab.com · hello@mawjalab.com</span>
+</footer>
+
+<table class="pagewrap">
+<tfoot><tr><td><div class="footspace"></div></td></tr></tfoot>
+<tbody><tr><td>
+
+<div class="brandbar">
+  <div class="lockup">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 220" role="img" aria-label="MawjaLab">
+      <path d="M 45 110 H 68 C 86 18, 122 18, 142 110 C 162 202, 198 202, 216 110 L 216 40 H 290 V 180 H 364 V 110 H 387"
+            fill="none" stroke="#B85C1F" stroke-width="30" stroke-linecap="butt" stroke-linejoin="round"/>
+      <circle cx="36" cy="110" r="15.5" fill="none" stroke="#B85C1F" stroke-width="13"/>
+      <circle cx="396" cy="110" r="15.5" fill="none" stroke="#B85C1F" stroke-width="13"/>
+    </svg>
+    <span class="word">Mawja<span class="lab">Lab</span></span>
+  </div>
+  <span class="ar">موجة لاب</span>
+</div>
+
+<h1>Requirements — summary</h1>
+<p class="sub">
+  A1 Water Leak Detector · state of <b>2026-08-11</b> (D-012) · <b>G1 approved 2026-07-22</b>,
+  re-confirmed 2026-07-25 and 2026-08-04 ·
+  condensed from <b>docs/01-requirements/requirements.md</b> — reasoning, sources and full wording live there
+</p>
+
+<p class="lead">
+  A battery-powered detector that sounds a buzzer when water bridges two probes. Water is treated as a
+  <b>variable resistance</b>, not a switch: everything below follows from that. Verification wording uses the
+  engineering-honesty terms — <i>Calculation</i>, <i>Simulation</i>, <i>Inspection</i>, <i>Measurement</i>,
+  <i>Test</i>. <b>No requirement here is measured yet</b>; the bench phase has not started.
+</p>
+
+<div class="keys">
+  <div class="key"><span class="kv">≤ 200 kΩ</span><span class="kl">Trigger</span><span class="kr">FR-001</span></div>
+  <div class="key"><span class="kv">≥ 2 MΩ</span><span class="kl">Stays off</span><span class="kr">FR-002</span></div>
+  <div class="key"><span class="kv">2.5–3.3 V</span><span class="kl">Supply window</span><span class="kr">NFR-001 · 2×AA</span></div>
+  <div class="key"><span class="kv">≤ 250 µA</span><span class="kl">Standby</span><span class="kr">NFR-002 · ≥ 1 year</span></div>
+  <div class="key"><span class="kv">≤ 30 mA</span><span class="kl">Alarm</span><span class="kr">NFR-003 · battery total</span></div>
+  <div class="key"><span class="kv">≥ 80 dB</span><span class="kl">Loudness</span><span class="kr">NFR-007 · @ 10 cm</span></div>
+</div>
+
+<h2><span class="n">1</span>Functional requirements<span class="hint">all seven open — verification is bench Test</span></h2>
+<table>
+  <thead><tr><th style="width:8%">ID</th><th style="width:60%">Requirement</th><th style="width:10%">Priority</th><th style="width:22%">Verification</th></tr></thead>
+  <tbody>
+    <tr><td class="id">FR-001</td><td>Alarm triggers when the probe-path resistance falls to <b>≤ 200 kΩ</b></td><td class="must">Must</td><td>Test (resistor substitution, then tap water)</td></tr>
+    <tr><td class="id">FR-002</td><td>Alarm stays off at <b>≥ 2 MΩ</b> — false-alarm immunity (humidity, flux residue)</td><td class="must">Must</td><td>Test (resistor substitution)</td></tr>
+    <tr><td class="id">FR-003</td><td>Buzzer sounds continuously while the trigger condition holds</td><td class="must">Must</td><td>Test</td></tr>
+    <tr><td class="id">FR-004</td><td>Auto-reset ≤ 5 s after release; <b>no manual reset in v1</b> (D-001)</td><td class="must">Must</td><td>Test</td></tr>
+    <tr><td class="id">FR-005</td><td>No audible chatter when the resistance moves slowly through the threshold</td><td class="should">Should</td><td>Test (potentiometer sweep)</td></tr>
+    <tr><td class="id">FR-006</td><td>Full function standalone on battery — no lab supply, no external connection</td><td class="must">Must</td><td>Test</td></tr>
+    <tr><td class="id">FR-007</td><td>Alarm starts ≤ 1 s after water bridges the probes</td><td class="should">Should</td><td>Test</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">2</span>Non-functional requirements</h2>
+<table>
+  <thead><tr><th style="width:8%">ID</th><th style="width:15%">Property</th><th style="width:44%">Target</th><th style="width:17%">Verification</th><th style="width:16%">Status</th></tr></thead>
+  <tbody>
+    <tr><td class="id">NFR-001</td><td>Supply voltage</td><td>2×AA, 3.0 V nominal; <b>functional 2.5 … 3.3 V</b>. Lower corner raised from 2.0 V on 2026-08-04 (D-009). <b>Detection still holds down to 2.0 V</b> — it is the alarm that cannot be delivered below 2.5 V</td><td>Test (supply sweep)</td><td class="st-open">open</td></tr>
+    <tr><td class="id">NFR-002</td><td>Standby current</td><td>≤ 250 µA → ≥ 1 year on 2×AA</td><td>Measurement</td><td class="st-open">open</td></tr>
+    <tr><td class="id">NFR-003</td><td>Alarm current</td><td>≤ 30 mA <b>total battery current</b> over the whole supply range (worst case 3.3 V)</td><td>Measurement</td><td class="st-open">open</td></tr>
+    <tr><td class="id">NFR-004</td><td>Parts cost</td><td><b>Target, not a requirement</b> (demoted 2026-08-11, D-012 — nothing here is manufactured). &lt; $15.00 at Digi-Key, qty 1, components + perfboard, excluding cells, wire and solder. <b>Measured BOM: $12.81</b></td><td>Calculation — informational, no gate depends on it</td><td class="st-met">met (2026-08-09)</td></tr>
+    <tr><td class="id">NFR-005</td><td>Assembly technology</td><td>THT only (brand decision DEC-011, phase 1)</td><td>Inspection (BOM/schematic)</td><td class="st-open">open</td></tr>
+    <tr><td class="id">NFR-006</td><td>PCB design</td><td>2 layers, standard low-cost fab rules, IPC-2221 as guideline</td><td>Inspection (DRC + review)</td><td class="st-open">open</td></tr>
+    <tr><td class="id">NFR-007</td><td>Alarm loudness</td><td>Buzzer rated ≥ 80 dB @ 10 cm <b>at its nominal voltage</b>. Loudness down at 2.5 V is unquantified and accepted; no SPL meter available</td><td>Inspection (datasheet only)</td><td class="st-open">open</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">3</span>Where the numbers come from<span class="hint">Calculated unless marked otherwise</span></h2>
+<ul class="tight">
+  <li><b>200 kΩ trigger (FR-001).</b> Worst-case wet path from A-001/A-002: R = d/(σ·A) = <b>20 kΩ</b>, then a <b>×10 margin</b> for partial wetting, surface films and electrode effects.</li>
+  <li><b>250 µA standby (NFR-002).</b> 2200 mAh / 8760 h. <i>Simulated</i> worst case is <b>54.80 µA</b> (SIM-08g at the 2.0 V case, <b>below</b> the 2.5 V corner; in range the worst is 25.50 µA at 3.3 V) → ≈ 4.6 years to full discharge on the conservative figure, ≈ 3 years counting only the capacity above 1.25 V/cell.</li>
+  <li><b>30 mA alarm (NFR-003).</b> Keeps a stuck-wet alarm running ≈ 73 h on 2200 mAh, and sits in the rated range of 3 V active magnetic buzzers.</li>
+  <li><b>Minimum wet resistance ≈ 0.08 kΩ</b> — re-derived 2026-08-09 from the probe that was actually built (was ~0.3 kΩ). Nothing depends on it: R1 = 180 kΩ dominates the sense path either way (0.12 % of the divider).</li>
+</ul>
+
+<h2><span class="n">4</span>Assumptions — and which of them are still open</h2>
+<table>
+  <thead><tr><th style="width:8%">ID</th><th style="width:40%">Assumption</th><th style="width:52%">Status</th></tr></thead>
+  <tbody>
+    <tr><td class="id">A-001</td><td>Tap-water conductivity at the probes ≥ 50 µS/cm (worst case: very soft water)</td><td><b>Never measured, and it stays that way in v1</b> (D-012, 2026-08-11). This is now a stated limitation rather than an open task — see §6.</td></tr>
+    <tr><td class="id">A-002</td><td>Two conductors ~1 cm apart, ~1 cm² wetted area (cell constant ~1 cm⁻¹)</td><td><b>Superseded on geometry 2026-08-04.</b> The built probe is two flat coils, 10 mm gap, 4 mm immersion — cell constant ≥ 2.8 cm⁻¹, at least 3× the assumed value. Deliberately <b>not re-written</b>: one resistance reading carries two unknowns.</td></tr>
+    <tr><td class="id">A-003</td><td>Usable AA alkaline capacity ≥ 2200 mAh at ≤ 1 mA drain</td><td>Datasheet figures quote a 0.8–1.0 V/cell endpoint; NFR-001's corner is now 1.25 V/cell, so less is usable. Does not threaten NFR-002. The usable fraction stays an assumption until the cell datasheet is cited.</td></tr>
+    <tr><td class="id">A-004</td><td>Indoor use, 5–40 °C; only the probes get wet</td><td>Defines scope — no confirmation needed.</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">5</span>Decisions</h2>
+<table>
+  <thead><tr><th style="width:8%">ID</th><th style="width:30%">Decision</th><th style="width:62%">Justification and consequence</th></tr></thead>
+  <tbody>
+    <tr><td class="id">D-001</td><td>Auto-reset only — no latch, no manual reset in v1</td><td>The simplest topology keeps the episode focused on resistor roles. One fewer switch, no feedback path. → FR-004</td></tr>
+    <tr><td class="id">D-002</td><td>Supply is 2×AA (3.0 V nominal)</td><td>1.5 V is below the operating window of common switching elements and 3 V buzzers; more cells add cost and size for nothing. 3 V keeps everything safely SELV. → NFR-001</td></tr>
+    <tr><td class="id">D-003</td><td>Detection band: trigger ≤ 200 kΩ, no trigger ≥ 2 MΩ</td><td>Derived from A-001/A-002 with the ×10 margin. <b>Accepted as written for v1 on 2026-08-11 (D-012)</b> on binary evidence from the built probe — wet ≈ 13 … 79 kΩ over four sessions, dry OL — instead of being re-derived from a measured cell constant. <b>That is acceptance for the measured water, not validation in general.</b></td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">6</span>Open points and accepted limitations</h2>
+<div class="plain">
+  <div class="cap">Three things this document does not close</div>
+  <ul>
+    <li><b>Soft water (A-001) — an accepted v1 limitation, not a task.</b> The cell constant and the water's conductivity stay unmeasured. In A-001's worst-case soft water this probe would read ≈ 1.2 MΩ and <b>would not trigger at all</b>. This must be stated honestly in the video.</li>
+    <li><b>The alarm may cancel itself.</b> The probe carries ≈ 9 µA of DC while the alarm sounds. If electrode polarisation pushes the apparent resistance past the 700 kΩ release threshold, the Schmitt releases while water is still present (FR-003, FR-004). Headroom is 5.8×; observed drift to date is ≤ 2.3× against the 8.9× needed. <b>No simulation can find this</b> — the probe is modelled as pure ohmic. Moved to bring-up, where FR-003/FR-004 sound the alarm on a wet probe by construction.</li>
+    <li><b>Condensation / film false alarm (P-8) — the one bench test still ahead of G3.</b> The calculated trigger film is 7.9 µm at 500 µS/cm, possibly 2.8 µm. Affects FR-002 and, if it fails, the detection threshold. Procedure: <code>probe-measurement-protocol.md</code> §P-8.</li>
+  </ul>
+</div>
+
+<h2><span class="n">7</span>Changes after G1 approval<span class="hint">four post-approval changes; two with teeth</span></h2>
+<table>
+  <thead><tr><th style="width:13%">Date</th><th style="width:31%">Change</th><th style="width:56%">Effect on the gate</th></tr></thead>
+  <tbody>
+    <tr><td class="mono">2026-07-23</td><td>NFR-001 upper corner 3.2 → 3.3 V; NFR-003 defined as <i>total battery current</i>; NFR-007 rating point clarified</td><td>Review findings, wording and conditions. <b>G1 re-confirmed 2026-07-25.</b></td></tr>
+    <tr><td class="mono">2026-08-04</td><td><b>NFR-001 lower corner 2.0 → 2.5 V</b> (D-009)</td><td>The 2.0 V corner was never met by any version of the design, and it fails on the <i>rail</i> — which no driver choice fixes (SIM-06 … SIM-08). Cost to the user: the detector stops alarming at 1.25 V/cell instead of 1.0 V/cell, and does not announce that it has gone quiet. <b>G1 re-confirmed 2026-08-04.</b></td></tr>
+    <tr><td class="mono">2026-08-09</td><td>NFR-004 amended: "&lt; €3" → "&lt; $15.00 at a stated reference source" (D-011)</td><td>The first BOM ever priced against it came to $12.81 — 4.3× over. <b>The missing reference was the real defect</b>: the old wording named neither a quantity nor a source, so it was not testable at all.</td></tr>
+    <tr><td class="mono">2026-08-09</td><td>Minimum wet probe-path resistance ~0.3 kΩ → ~0.08 kΩ</td><td>The last live number still produced by the superseded geometry. A documentation defect, not a design change — no re-simulation, no gate consequence.</td></tr>
+    <tr><td class="mono">2026-08-11</td><td><b>NFR-004 demoted to a target; D-003's band accepted rather than re-derived</b> (D-012)</td><td>A scope decision: v1 is a no-fab learning build, so a per-unit cost budget has no addressee, and P-1…P-7 are dropped after four failed sessions. <b>The D-011 re-confirmation is withdrawn.</b> G1 is not reopened — no Must-level requirement changed its value, unit or verification method.</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">8</span>Constraints and learning objectives</h2>
+<table>
+  <thead><tr><th style="width:50%">Constraints</th><th style="width:50%">Learning requirements (why the project exists)</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>
+        <ul class="tight" style="margin-bottom:0">
+          <li>THT components only (DEC-011).</li>
+          <li>Battery-powered SELV only — <b>no mains connection anywhere</b>.</li>
+          <li>No fabrication in v1; IPC-2221 as guideline.</li>
+          <li>Probe electrolysis under DC excitation is an accepted v1 limitation and must be named honestly in the video.</li>
+          <li>Test equipment: the multimeter needs a µA range with low burden voltage (NFR-002); the FR-005 sweep must reach 2 MΩ.</li>
+        </ul>
+      </td>
+      <td>
+        <ul class="tight" style="margin-bottom:0">
+          <li><b>LR-001</b> — the water/probe path behaves as a variable resistance. Evidence: multimeter on camera; the DC reading drifts, and the drift introduces the electrolysis limitation.</li>
+          <li><b>LR-002</b> — a voltage divider turns a resistance change into a usable voltage. Evidence: LTspice sweep beside the breadboard measurement.</li>
+          <li><b>LR-003</b> — the viewer can state the role of <i>every</i> fixed resistor. Evidence: a dedicated resistor-by-resistor segment.</li>
+          <li><b>LR-004</b> — the complete flow: simulation → breadboard → fab-ready KiCad design → soldered perfboard. <b>No fabrication in v1.</b></li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="note">
+  This is a condensed view for review and for the video script. It adds nothing to the requirements and decides nothing.
+  Where it disagrees with <code>docs/01-requirements/requirements.md</code>, that document governs.
+</p>
+
+</td></tr></tbody>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MawjaLab — A1 Water Leak Detector — Component Selection Summary</title>
+<style>
+  :root{
+    --paper:#FAFAF7; --ink:#22262B; --copper:#B85C1F; --grey:#9AA0A6;
+    --rule:#D8D4CC; --surface:#F2EFEA;
+  }
+  @page{ size:A4; margin:12mm 12mm 10mm 12mm; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"IBM Plex Sans","Noto Sans",sans-serif;
+    font-weight:400; font-size:8.1pt; line-height:1.37;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  code,.mono,td.mono{ font-family:"IBM Plex Mono","DejaVu Sans Mono",monospace; }
+
+  .brandbar{ display:flex; align-items:center; justify-content:space-between;
+             border-bottom:2px solid var(--copper); padding-bottom:5px; margin-bottom:10px; }
+  .lockup{ display:flex; align-items:center; gap:9px; }
+  .lockup svg{ width:34px; height:auto; display:block; }
+  .word{ font-size:14pt; font-weight:700; letter-spacing:-0.01em; }
+  .word .lab{ color:var(--copper); }
+  .ar{ font-family:"IBM Plex Sans Arabic","Noto Kufi Arabic",sans-serif;
+       font-size:11pt; color:var(--grey); direction:rtl; }
+
+  h1{ font-size:16pt; font-weight:700; margin:0 0 3px; letter-spacing:-0.01em; }
+  .sub{ color:var(--grey); font-size:8.1pt; margin:0 0 9px; }
+  .sub b{ color:var(--ink); font-weight:600; }
+
+  h2{ font-size:10pt; font-weight:700; margin:11px 0 5px; letter-spacing:-0.005em;
+      border-bottom:1px solid var(--rule); padding-bottom:2px;
+      break-after:avoid; page-break-after:avoid; break-inside:avoid; }
+  h2 .n{ color:var(--grey); font-weight:400; margin-right:7px; }
+  h2 .hint{ color:var(--grey); font-weight:400; font-size:7.4pt; margin-left:8px; }
+  p{ margin:0 0 6px; }
+  b,strong{ font-weight:600; }
+
+  table{ width:100%; border-collapse:collapse; margin:3px 0 6px; font-size:7.5pt; }
+  th{ text-align:left; font-weight:600; font-size:6.6pt; text-transform:uppercase;
+      letter-spacing:0.055em; color:var(--grey); border-bottom:1px solid var(--rule);
+      padding:2px 6px 2px 0; vertical-align:bottom; }
+  td{ padding:3px 6px 3px 0; border-bottom:1px solid #D8D4CC; vertical-align:top; }
+  tr:last-child td{ border-bottom:none; }
+  td.id{ font-family:"IBM Plex Mono",monospace; font-weight:600; white-space:nowrap; }
+  td.num,th.num{ text-align:right; white-space:nowrap; font-family:"IBM Plex Mono",monospace; }
+  tfoot.total td{ font-weight:600; border-top:1.5px solid var(--ink); border-bottom:none; padding-top:5px; }
+  .pass{ color:var(--copper); font-weight:600; }
+  .bench{ color:var(--grey); font-weight:600; }
+
+  .keys{ display:flex; flex-wrap:wrap; gap:0; border:1px solid var(--copper);
+         border-radius:3px; overflow:hidden; margin:2px 0 9px; break-inside:avoid; }
+  .key{ flex:1 1 16%; padding:5px 9px; border-right:1px solid #D8D4CC; }
+  .key:last-child{ border-right:none; }
+  .key .kv{ font-family:"IBM Plex Mono",monospace; font-size:9.6pt; font-weight:600;
+            color:var(--copper); display:block; line-height:1.2; }
+  .key .kl{ font-size:6.7pt; text-transform:uppercase; letter-spacing:0.05em;
+            color:var(--grey); display:block; margin-top:2px; }
+  .key .kr{ font-size:7.1pt; color:var(--ink); display:block; margin-top:1px; }
+
+  .plain{ background:var(--surface); border-radius:3px; padding:6px 10px; margin:6px 0 8px;
+          break-inside:avoid; }
+  .plain .cap{ font-size:6.8pt; font-weight:700; text-transform:uppercase;
+               letter-spacing:0.07em; color:var(--grey); margin-bottom:3px; }
+  .plain p:last-child{ margin-bottom:0; }
+
+  .callout{ border:1px solid var(--copper); border-radius:3px; background:#F2EFEA;
+            padding:7px 10px; margin:7px 0 9px; break-inside:avoid; }
+  .callout .cap{ font-size:6.8pt; font-weight:700; text-transform:uppercase;
+                 letter-spacing:0.07em; color:var(--copper); margin-bottom:3px; }
+  .callout p:last-child{ margin-bottom:0; }
+
+  ul.tight{ margin:0 0 6px; padding-left:14px; font-size:7.6pt; }
+  ul.tight li{ margin-bottom:2px; }
+  ul.tight li:last-child{ margin-bottom:0; }
+
+  .eq{ font-family:"IBM Plex Mono",monospace; font-size:8pt; background:var(--surface);
+       border-radius:3px; padding:5px 9px; margin:5px 0 7px; break-inside:avoid; }
+
+  .lead{ font-size:8.3pt; }
+  .note{ font-size:7.2pt; color:var(--grey); margin-top:-2px; }
+
+  .pagewrap{ width:100%; border-collapse:collapse; margin:0; font-size:inherit; }
+  .pagewrap > tbody > tr > td, .pagewrap > tfoot > tr > td{
+      padding:0; border:none; vertical-align:top; }
+  .footspace{ height:5mm; }
+
+  footer{ position:fixed; bottom:0; left:0; right:0; background:var(--paper);
+          font-size:6.7pt; color:var(--grey);
+          border-top:1px solid var(--rule); padding-top:3px;
+          display:flex; justify-content:space-between; }
+</style>
+</head>
+<body>
+
+<footer>
+  <span>MawjaLab · A1 Water Leak Detector · Component selection summary · 2026-08-12 · summary only — the selection documents govern</span>
+  <span>mawjalab.com · hello@mawjalab.com</span>
+</footer>
+
+<table class="pagewrap">
+<tfoot><tr><td><div class="footspace"></div></td></tr></tfoot>
+<tbody><tr><td>
+
+<div class="brandbar">
+  <div class="lockup">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 220" role="img" aria-label="MawjaLab">
+      <path d="M 45 110 H 68 C 86 18, 122 18, 142 110 C 162 202, 198 202, 216 110 L 216 40 H 290 V 180 H 364 V 110 H 387"
+            fill="none" stroke="#B85C1F" stroke-width="30" stroke-linecap="butt" stroke-linejoin="round"/>
+      <circle cx="36" cy="110" r="15.5" fill="none" stroke="#B85C1F" stroke-width="13"/>
+      <circle cx="396" cy="110" r="15.5" fill="none" stroke="#B85C1F" stroke-width="13"/>
+    </svg>
+    <span class="word">Mawja<span class="lab">Lab</span></span>
+  </div>
+  <span class="ar">موجة لاب</span>
+</div>
+
+<h1>Component selection — summary</h1>
+<p class="sub">
+  A1 Water Leak Detector · limits <b>L-1 … L-9</b>, buzzer criteria <b>BZ-01 … BZ-16</b> ·
+  <b>phase closed 2026-08-11 (D-012)</b>, BOM frozen · condensed from
+  <b>component-acceptance-limits.md</b>, <b>buzzer-selection-spec.md</b> and <b>component-selection-results.md</b>
+</p>
+
+<p class="lead">
+  The worksheet says which datasheet numbers to look up; the acceptance limits say <b>what each number is allowed to
+  be</b>; the results record what the datasheets actually said. Everything below is <i>Inspected</i> where it comes
+  from a datasheet and <i>Calculated</i> where it is derived from one — <b>nothing is measured.</b> Each figure names
+  its document, revision and page in the source records.
+</p>
+
+<div class="keys">
+  <div class="key"><span class="kv">34.4 mV</span><span class="kl">Shared budget</span><span class="kr">D1 + Q4 + BZ1</span></div>
+  <div class="key"><span class="kv">4 of 9</span><span class="kl">Closed by inspection</span><span class="kr">L-4, L-5, L-6, L-8</span></div>
+  <div class="key"><span class="kv">5 of 9</span><span class="kl">Bench only</span><span class="kr">L-1,2,3,7,9</span></div>
+  <div class="key"><span class="kv">$12.81</span><span class="kl">BOM total</span><span class="kr">Digi-Key, qty 1</span></div>
+  <div class="key"><span class="kv">61 %</span><span class="kl">Buzzer + board</span><span class="kr">of the BOM cost</span></div>
+  <div class="key"><span class="kv">6 %</span><span class="kl">Eight resistors</span><span class="kr">the focus topic</span></div>
+</div>
+
+<h2><span class="n">1</span>The whole alarm chain reduces to one equation<span class="hint">and it reproduces the 360-run result</span></h2>
+<div class="eq">V_BAT,min = V_min(BZ1) + 0.200 V + V_F(D1) + V_CE(sat)(Q4)</div>
+<p>
+  With the modelled worst-case values (2.00 + 0.200 + 0.2105 + 0.0551) this returns <b>2.466 V</b>, which on the
+  0.1 V supply grid is the <b>2.5 V corner SIM-08g reports over 360 runs</b>. That agreement is the whole licence for
+  what follows: <b>a datasheet number can be converted into a corner voltage without re-running LTspice.</b>
+  Every millivolt added to the sum moves the corner by one millivolt, ~1:1.
+</p>
+<div class="callout">
+  <div class="cap">What the limits showed that the simulation write-ups did not</div>
+  <p>SIM-08 reported margins run by run. Read as limits, the same data separates into two groups that behave
+  completely differently. <b>Three parameters share one budget of 34.4 mV</b> — Q4's V<sub>CE(sat)</sub>, D1's
+  V<sub>F</sub> and BZ1's minimum operating voltage. Not 34.4 mV each: <b>34.4 mV between them</b>, because all three
+  sit in the same series chain against the same margin, and any one may take more only if another takes less.
+  <b>The other six limits have margins between 4× and 85×.</b> This was invisible before, because no document had
+  ever added the three drops together and compared the sum to the requirement — each looked comfortable against its
+  own model value.</p>
+</div>
+
+<h2><span class="n">2</span>The nine limits, and where each one landed</h2>
+<table>
+  <thead><tr><th style="width:7%">Limit</th><th style="width:15%">Part / parameter</th><th style="width:16%">Hard limit</th><th style="width:12%">Datasheet</th><th style="width:12%">Margin</th><th style="width:38%">Verdict</th></tr></thead>
+  <tbody>
+    <tr><td class="id">L-4</td><td>BZ1 V_min</td><td class="num">≤ 2.034 V</td><td class="num">2.0 V</td><td class="num">34 mV</td><td class="pass">PASS — Rev F, p. 1. The number the whole corner rests on</td></tr>
+    <tr><td class="id">L-5</td><td>Q4 h_FE @ 3.2 mA</td><td class="num">≥ 7</td><td class="num">≥ 80</td><td class="num">≥ 11×</td><td class="pass">PASS — β was never a risk for Q4, exactly as predicted</td></tr>
+    <tr><td class="id">L-6</td><td>Q4 off-state leakage</td><td class="num">≤ 106 µA</td><td class="num">50 nA</td><td class="num">0.13 %</td><td class="pass">PASS on the transistor's share. Board surface leakage is excluded by construction and stays a bench item</td></tr>
+    <tr><td class="id">L-8</td><td>BZ1 alarm current</td><td class="num">≤ 29.3 mA</td><td class="num">9 mA max</td><td class="num">32 % used</td><td class="pass">PASS <b>on the datasheet maximum</b> — no graph reading and no operating-point argument needed</td></tr>
+    <tr><td class="id">L-2</td><td>Q4 V_CE(sat) @ 3.2 mA</td><td class="num">≤ 89.5 mV</td><td class="num">250 mV<br>@ 10 mA</td><td class="num">2.8× over</td><td class="bench">BENCH — the only guaranteed number is 2.8× over the limit at 3.1× the current, and the curve that reaches 3.2 mA is a <i>Typical</i></td></tr>
+    <tr><td class="id">L-3</td><td>D1 V_F @ 3.6 mA</td><td class="num">≤ 244.9 mV</td><td class="num">450 mV<br>@ 1.0 A</td><td class="num">1.8× over</td><td class="bench">BENCH, and worse — <b>the curve's axis stops at 10 mA</b>, above the operating point, so it cannot be read at all</td></tr>
+    <tr><td class="id">L-1</td><td>D1 + Q4 together</td><td class="num">≤ 300 mV</td><td>—</td><td class="num">34.4 mV</td><td class="bench">BENCH — the master limit; only the sum is binding, and both halves are bench items</td></tr>
+    <tr><td class="id">L-7</td><td>Darlington floor</td><td class="num">I_base ≥ ~40 µA</td><td>—</td><td class="num">~0.75 V</td><td class="bench">BENCH, <b>demoted</b> — the floor may be 0.75 V above its modelled value before Q4 leaves saturation</td></tr>
+    <tr><td class="id">L-9</td><td>Q1/Q2 β @ 10–20 µA</td><td class="num">≤ 250 µA total</td><td>—</td><td class="num">~10×</td><td class="bench">BENCH — <b>below the range manufacturers characterise</b>, so inspection was never going to close it. Costs endurance, not compliance</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">3</span>The headline result: the design is verifiable where it has margin<span class="hint">and unverifiable where it is tight</span></h2>
+<table>
+  <thead><tr><th style="width:22%">Part</th><th style="width:14%">Design point</th><th style="width:26%">Lowest specified maximum</th><th style="width:14%">Current ratio</th><th style="width:24%">Over its limit by</th></tr></thead>
+  <tbody>
+    <tr><td>Q4 — 2N3906 V_CE(sat)</td><td class="num">3.2 mA</td><td class="num">250 mV @ 10 mA</td><td class="num">3.1×</td><td class="num">2.8×</td></tr>
+    <tr><td>D1 — 1N5817 V_F</td><td class="num">3.6 mA</td><td class="num">450 mV @ 1.0 A</td><td class="num"><b>278×</b></td><td class="num">1.8×</td></tr>
+  </tbody>
+</table>
+<p>
+  <b>Every part in the 34.4 mV budget specifies its maxima only at currents this design never uses</b>, and the reason
+  is structural rather than accidental: guaranteed numbers live at the top of a part's range, where drops are large
+  and a maximum is cheap to promise, while typical curves reach part of the way down and stop. This design runs two
+  to three orders of magnitude lower — 3.2 mA in a 200 mA transistor, 3.6 mA in a 1 A rectifier.
+  <b>Nobody specifies a 1 A Schottky at 3.6 mA — except that the part was chosen precisely for its low drop, which
+  is the property that goes unspecified at its own operating point.</b>
+</p>
+<p>
+  <b>L-4 is the exception, and why is instructive: a minimum operating voltage is a stated <i>row</i>; a saturation
+  voltage and a forward drop are <i>curves</i>.</b> The limits that closed are rows; the limits that did not are curves.
+</p>
+<div class="callout">
+  <div class="cap">Stated without softening</div>
+  <p><b>D-009's headline claim — NFR-001's lower corner is 2.5 V — is <i>Simulated</i>, and component selection cannot
+  raise it to <i>Inspected</i>.</b> The corner becomes a bring-up measurement: three voltages at one operating point
+  (V_F across D1, V_CE across Q4, V across BZ1) with a meter the project already owns. That measurement was always
+  on the list. What changed is that it is now the <i>only</i> route to the number, not a confirmation of a datasheet
+  argument. That is a real finding rather than a gap in the work.</p>
+</div>
+
+<h2><span class="n">4</span>The buzzer: nine candidates, and the search that needed a different question</h2>
+<table>
+  <thead><tr><th style="width:22%">Part</th><th style="width:12%">Technology</th><th style="width:10%">Active</th><th style="width:10%">V_min</th><th style="width:46%">Rejected on</th></tr></thead>
+  <tbody>
+    <tr><td>CLS0271M-L152</td><td>speaker, 8 Ω</td><td>no</td><td class="num">—</td><td>Passive against a DC output — FR-003 fails by construction; 8 Ω against a 1 kΩ model</td></tr>
+    <tr><td>AT-1220-TT-11-R · GT-111P</td><td>magnetic</td><td>no</td><td class="num">—</td><td>Passive — rated in Vpk / Vo-p, with a coil resistance and a rated drive frequency</td></tr>
+    <tr><td>GMD0955YB</td><td>magnetic</td><td><b>yes</b></td><td class="num">1.5 V</td><td>Current — 50 mA max, ≈ 16 mA at 3 V, against a ≤ 3 mA budget</td></tr>
+    <tr><td>PT-2707 · AT-2440 · AT-1740</td><td>piezo</td><td>no</td><td class="num">—</td><td>Passive — each datasheet specifies its own external drive (function generator, square wave)</td></tr>
+    <tr><td>ASI09N40MTRQ</td><td>not stated</td><td><b>yes</b></td><td class="num">2.5 V</td><td>SMD against NFR-005; a 5 V part run at half its rating; V_min unreachable</td></tr>
+    <tr><td><b>AI-3035-TWT-3V-R</b></td><td><b>piezo</b></td><td><b>yes</b></td><td class="num"><b>2.0 V</b></td><td><b>Nothing categorical — it passed every criterion and failed on 50 mV of headroom.</b> Selected the next day as D-010, with no new information about the part, only about the circuit around it</td></tr>
+  </tbody>
+</table>
+<div class="plain">
+  <div class="cap">The reusable results from the search, which cost nine datasheets to learn</div>
+  <ul class="tight">
+    <li><b>Product naming does not separate active from passive.</b> "SPEAKER", "Transducer" and "GT MAGNETIC BUZZER" were all passive; the one active magnetic part was identified only by 有源 on a Chinese-language sheet.</li>
+    <li><b>The reliable tells:</b> a <b>VDC</b> rating rather than Vp-p/Vpk · <b>no</b> element-impedance spec (coil resistance or capacitance) · <b>no</b> rated frequency for a drive to supply · a battery and ammeter in the measurement setup rather than a function generator.</li>
+    <li><b>The cheapest tell of all is the prefix:</b> PUI Audio's <code>AI-</code> = Audio <b>Indicator</b> (internally driven), <code>AT-</code> = Audio <b>Transducer</b> (externally driven). It costs no reading at all, and it is what actually decided this part.</li>
+    <li><b>Read current at the operating voltage, not the rated voltage.</b> AI-3035's 9 mA headline is quoted at 3 V <i>applied to the buzzer</i>, which this circuit never delivers. Read the headline and the part looks 3× over; read the curve at the real operating point and it passes.</li>
+    <li><b>The tell table has a documented false positive.</b> AI-3035's own p. 1 fixture drawing shows a function generator — the <i>passive</i> tell — on an unambiguously active part. Four of the five tells are <b>specifications</b>, which a manufacturer states per part; this one is an <b>illustration</b>, which a manufacturer draws once and reuses across a family. Weight them accordingly.</li>
+  </ul>
+</div>
+
+<h2><span class="n">5</span>The frozen BOM<span class="hint">Digi-Key, quantity 1, checked 2026-08-09 — the reference is part of the figure</span></h2>
+<table>
+  <thead><tr><th style="width:9%">Ref</th><th style="width:5%">Qty</th><th style="width:47%">Part</th><th style="width:12%" class="num">@1</th><th style="width:12%" class="num">Line</th><th style="width:15%" class="num">Share</th></tr></thead>
+  <tbody>
+    <tr><td class="id">BZ1</td><td class="num">1</td><td>AI-3035-TWT-3V-R (PUI Audio) — piezo indicator, 2–5 VDC, 100 dB</td><td class="num">$4.29</td><td class="num">$4.29</td><td class="num">33 %</td></tr>
+    <tr><td class="id">PCB1</td><td class="num">1</td><td>DKS-SOLDERBREAD-02 — 81.3 × 50.8 mm double-sided perfboard</td><td class="num">$3.49</td><td class="num">$3.49</td><td class="num">27 %</td></tr>
+    <tr><td class="id">BT1</td><td class="num">1</td><td>Keystone 2462 — 2×AA holder, PC pin, <b>no switch</b> (D-005)</td><td class="num">$1.40</td><td class="num">$1.40</td><td class="num">11 %</td></tr>
+    <tr><td class="id">Q1–Q3, Q5</td><td class="num">4</td><td>2N3904BU (onsemi, TO-92) — Schmitt pair and Darlington pre-driver</td><td class="num">$0.28</td><td class="num">$1.12</td><td class="num">9 %</td></tr>
+    <tr><td class="id">J1</td><td class="num">1</td><td>OSTVN02A150 — 2-position terminal block, 2.54 mm</td><td class="num">$0.94</td><td class="num">$0.94</td><td class="num">7 %</td></tr>
+    <tr><td class="id">R1–R8</td><td class="num">8</td><td><b>Carbon film 1/4 W ±5 % — the focus topic of the whole episode</b></td><td class="num">$0.10</td><td class="num"><b>$0.80</b></td><td class="num"><b>6 %</b></td></tr>
+    <tr><td class="id">Q4</td><td class="num">1</td><td>2N3906BU (onsemi, TO-92) — high-side PNP switch</td><td class="num">$0.27</td><td class="num">$0.27</td><td class="num">2 %</td></tr>
+    <tr><td class="id">Csense</td><td class="num">1</td><td>100 nF ±10 % 50 V X7R radial</td><td class="num">$0.28</td><td class="num">$0.28</td><td class="num">2 %</td></tr>
+    <tr><td class="id">D1</td><td class="num">1</td><td>1N5817-T (DO-41) — reverse-battery protection (D-007)</td><td class="num">$0.22</td><td class="num">$0.22</td><td class="num">2 %</td></tr>
+  </tbody>
+  <tfoot class="total"><tr><td colspan="4">TOTAL, quantity 1 — 10 lines, 20 pieces</td><td class="num">$12.81</td><td class="num">100 %</td></tr></tfoot>
+</table>
+<p>
+  <b>The buzzer and the perfboard are 61 % of the cost, and each one alone exceeds the old €3 budget. The eight
+  resistors — the focus topic of the entire episode — are 6 %.</b> The parts the project is <i>about</i> are nearly
+  free; the money is in the transducer and the substrate. That inversion was invisible until someone added the lines up.
+</p>
+<p class="note">
+  Excluded per NFR-004's scope: the two AA cells, hookup wire and solder. One in-scope line is unpriced — the probe
+  electrode wire, a few centimetres off a 40 m spool, recorded rather than estimated.
+  <b>Quantity 1 at a broadline distributor is close to the most expensive way to buy these parts</b> — the priced
+  lines fall 20–73 % at quantity 10. $15.00 is a <i>verifiable ceiling</i>, not a claim about what the circuit is
+  worth, and it must not be quoted as "this project costs $15" without its condition attached.
+</p>
+
+<h2><span class="n">6</span>What the phase closed, and what it left on the bench</h2>
+<table>
+  <thead><tr><th style="width:26%">Item</th><th style="width:74%">Status</th></tr></thead>
+  <tbody>
+    <tr><td><b>NFR-004</b></td><td>Failed as written (4.3× over) — but the deeper defect was that it named <b>neither a quantity nor a source</b>, so it was never testable. Amended to "&lt; $15.00 at a stated reference source" (D-011), <b>met with $2.19 spare</b>, then <b>demoted to a stated target</b> by D-012 because nothing here is manufactured. <b>A number without its measurement condition is not a specification</b></td></tr>
+    <tr><td><b>NFR-007's low-corner concession</b></td><td>Partly discharged <i>for free</i>. The architecture recorded loudness at 2.5 V as unquantified; p. 2 plots SPL against supply, giving ≈ <b>3 dB down at the corner</b> → ≈ 97 dB against the required 80 dB. Quoted as a <i>difference</i> because the graph's axis says 30 cm while the spec says 10 cm — <b>a difference between two points on one curve does not depend on which distance the axis means.</b> No SPL meter needs buying</td></tr>
+    <tr><td><b>The five bench limits</b></td><td>L-1, L-2, L-3, L-7, L-9 — <b>one meter, one board, one afternoon.</b> Neither L-7 nor L-9 is load-bearing, both have ~10× margin, and neither can be closed by any datasheet, so they ride along at no extra cost</td></tr>
+    <tr><td><b>Buzzer turn-on inrush</b></td><td>Not specified, as expected. MA-002 models a piezo as 690 Ω; a capacitive load's inrush raises Q4's instantaneous drop against <b>34.4 mV of collective spare</b>, not the 234 mV of raw headroom it looks like</td></tr>
+    <tr><td><b>Build items carried forward</b></td><td>BZ1's <b>15 mm pin pitch is off the 2.54 mm grid</b> — 0.12 mm of splay per pin puts it on. It is polarised with only "+" marked, and a reversed active indicator is silent, which reads at bring-up as a dead circuit. <b>No 2N3904 datasheet is on file</b> (open point 25): confirm the pinout from its own drawing before soldering — the 2N3906's C–B–E order does not transfer, and a perfboard gives no second chance</td></tr>
+  </tbody>
+</table>
+
+<p class="note">
+  Condensed view for review and for the video script. It adds no analysis and decides nothing. Where it disagrees
+  with <code>component-acceptance-limits.md</code>, <code>buzzer-selection-spec.md</code> or
+  <code>component-selection-results.md</code>, those govern.
+</p>
+
+</td></tr></tbody>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>MawjaLab — A1 Water Leak Detector — القرارات في لمحة</title>
+<style>
+  :root{
+    --paper:#FAFAF7; --ink:#22262B; --copper:#B85C1F; --grey:#9AA0A6;
+    --rule:#D8D4CC; --surface:#F2EFEA;
+  }
+  @page{ size:A4; margin:13mm 12mm 10mm 12mm; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"IBM Plex Sans Arabic","Noto Kufi Arabic",sans-serif;
+    font-weight:400; font-size:8.5pt; line-height:1.62;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  /* Latin technical terms and values: isolated LTR runs, no invisible bidi marks */
+  .en{ direction:ltr; unicode-bidi:isolate; font-family:"IBM Plex Sans",sans-serif; }
+  .v{ direction:ltr; unicode-bidi:isolate; font-family:"IBM Plex Mono",monospace;
+      font-size:0.93em; }
+
+  .brandbar{ display:flex; align-items:center; justify-content:space-between;
+             border-bottom:2px solid var(--copper); padding-bottom:5px; margin-bottom:10px; }
+  .lockup{ display:flex; align-items:center; gap:9px; direction:ltr; }
+  .lockup svg{ width:34px; height:auto; display:block; }
+  .word{ font-family:"IBM Plex Sans",sans-serif; font-size:14pt; font-weight:700; }
+  .word .lab{ color:var(--copper); }
+  .arname{ font-size:11pt; color:var(--grey); }
+
+  h1{ font-size:16pt; font-weight:700; margin:0 0 4px; line-height:1.45; }
+  .sub{ color:var(--grey); font-size:8.2pt; margin:0 0 9px; line-height:1.65; }
+  .sub b{ color:var(--ink); font-weight:600; }
+
+  h2{ font-size:10.5pt; font-weight:700; margin:12px 0 5px;
+      border-bottom:1px solid var(--rule); padding-bottom:2px;
+      break-after:avoid; page-break-after:avoid; break-inside:avoid; }
+  h2 .n{ color:var(--grey); font-weight:400; margin-left:9px;   /* RTL: gap faces the text */
+         font-family:"IBM Plex Mono",monospace; font-size:8.5pt;
+         direction:ltr; unicode-bidi:isolate; }
+  h2 .hint{ color:var(--grey); font-weight:400; font-size:7.6pt; margin-right:9px; }
+  p{ margin:0 0 6px; }
+  b,strong{ font-weight:600; }
+  .lead{ font-size:8.8pt; }
+
+  table{ width:100%; border-collapse:collapse; margin:3px 0 6px; font-size:7.7pt; }
+  th{ text-align:start; font-weight:600; font-size:7pt;
+      color:var(--grey); border-bottom:1px solid var(--rule);
+      padding:2px 0 2px 7px; vertical-align:bottom; }
+  td{ padding:3.5px 0 3.5px 7px; border-bottom:1px solid #D8D4CC; vertical-align:top;
+      line-height:1.55; }
+  tr:last-child td{ border-bottom:none; }
+  .ok{ color:var(--copper); font-weight:600; }
+  .open{ color:var(--grey); }
+
+  .keys{ display:flex; flex-wrap:wrap; gap:0; border:1px solid var(--copper);
+         border-radius:3px; overflow:hidden; margin:2px 0 9px; break-inside:avoid; }
+  .key{ flex:1 1 16%; padding:5px 9px; border-left:1px solid #D8D4CC; }
+  .key:last-child{ border-left:none; }
+  .key .kv{ font-family:"IBM Plex Mono",monospace; font-size:9.6pt; font-weight:600;
+            color:var(--copper); display:block; line-height:1.25;
+            direction:ltr; unicode-bidi:isolate; text-align:right; }
+  .key .kl{ font-size:7pt; color:var(--grey); display:block; margin-top:2px; }
+  .key .kr{ font-size:7.2pt; color:var(--ink); display:block; margin-top:1px; }
+
+  .plain{ background:var(--surface); border-radius:3px; padding:6px 10px; margin:6px 0 8px;
+          break-inside:avoid; }
+  .plain .cap{ font-size:7pt; font-weight:700; color:var(--grey); margin-bottom:3px; }
+  .plain p:last-child{ margin-bottom:0; }
+
+  .callout{ border:1px solid var(--copper); border-radius:3px; background:#F2EFEA;
+            padding:7px 10px; margin:7px 0 9px; break-inside:avoid; }
+  .callout .cap{ font-size:7pt; font-weight:700; color:var(--copper); margin-bottom:3px; }
+  .callout p:last-child{ margin-bottom:0; }
+
+  .note{ font-size:7.4pt; color:var(--grey); margin-top:-2px; line-height:1.6; }
+
+  .pagewrap{ width:100%; border-collapse:collapse; margin:0; font-size:inherit; }
+  .pagewrap > tbody > tr > td, .pagewrap > tfoot > tr > td{
+      padding:0; border:none; vertical-align:top; }
+  .footspace{ height:6mm; }
+
+  footer{ position:fixed; bottom:0; left:0; right:0; background:var(--paper);
+          font-size:6.9pt; color:var(--grey);
+          border-top:1px solid var(--rule); padding-top:3px;
+          display:flex; justify-content:space-between; }
+  footer .lat{ direction:ltr; unicode-bidi:isolate; font-family:"IBM Plex Sans",sans-serif; }
+</style>
+</head>
+<body>
+
+<footer>
+  <span>MawjaLab · A1 Water Leak Detector · القرارات في لمحة · 2026-08-12 · ملخّص فقط — المرجع هو <span class="v">decision-journal.md</span></span>
+  <span class="lat">mawjalab.com · hello@mawjalab.com</span>
+</footer>
+
+<table class="pagewrap">
+<tfoot><tr><td><div class="footspace"></div></td></tr></tfoot>
+<tbody><tr><td>
+
+<div class="brandbar">
+  <div class="lockup">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 220" role="img" aria-label="MawjaLab">
+      <path d="M 45 110 H 68 C 86 18, 122 18, 142 110 C 162 202, 198 202, 216 110 L 216 40 H 290 V 180 H 364 V 110 H 387"
+            fill="none" stroke="#B85C1F" stroke-width="30" stroke-linecap="butt" stroke-linejoin="round"/>
+      <circle cx="36" cy="110" r="15.5" fill="none" stroke="#B85C1F" stroke-width="13"/>
+      <circle cx="396" cy="110" r="15.5" fill="none" stroke="#B85C1F" stroke-width="13"/>
+    </svg>
+    <span class="word">Mawja<span class="lab">Lab</span></span>
+  </div>
+  <span class="arname">موجة لاب</span>
+</div>
+
+<h1>القرارات في لمحة</h1>
+<p class="sub">
+  <span class="en">A1 Water Leak Detector</span> · <span class="v">D-001 … D-012</span>، البوابات
+  <span class="v">G0 … G7</span>، <span class="v">25</span> نقطة مفتوحة · الحالة بتاريخ <b><span class="v">2026-08-11</span></b> ·
+  مدخل إلى <b><span class="v">decision-journal.md</span></b> (<span class="v">877</span> سطرًا)، وهو يبقى السجل الكامل —
+  يُضاف إليه ولا يُعاد كتابته
+</p>
+
+<p class="lead">
+  الوثائق العاملة تُظهر الحالة <i>الراهنة</i> لكل قرار. أمّا السجل فيُظهر <b>كيف وصل كل قرار إلى ما هو عليه: ما الذي
+  كان يُعتقد أولًا، وما الدليل الذي غيّره، وكم كلّف ذلك.</b> وهو موجود لأن رحلة التطوير هي المنتج هنا، لا الدائرة
+  وحدها (<span class="v">LR-004</span>). <b>ولا شيء في السجل يُغلق متطلبًا</b>، والقرار الموسوم
+  <i>مُحاكى</i> (<span class="en">Simulated</span>) يعني أن التصميم يستحق البناء، لا أنه يعمل.
+</p>
+
+<div class="plain">
+  <div class="cap">ملاحظة عن اللغة</div>
+  <p>النص عربي، والمصطلحات التقنية تبقى بالإنجليزية ولا تُكتب بحروف عربية — قاعدة من قواعد الهوية، وسببها عملي: هذه هي
+  الكلمات نفسها التي ستقرؤها في الـ <span class="en">datasheet</span> وفي <span class="en">KiCad</span>. كذلك تبقى
+  المعرّفات (<span class="v">D-009</span>، <span class="v">SIM-08</span>، <span class="v">FR-001</span>) والقيم
+  والوحدات بالحروف اللاتينية، لأنها فضاء تتبّع واحد لا يُترجم.</p>
+</div>
+
+<div class="keys">
+  <div class="key"><span class="kv">12</span><span class="kl">قرارًا</span><span class="kr"><span class="v">D-001 … D-012</span></span></div>
+  <div class="key"><span class="kv">4</span><span class="kl">تغييرات بعد G1</span><span class="kr">اثنان ذوا أثر</span></div>
+  <div class="key"><span class="kv">11</span><span class="kl">حالة نقض</span><span class="kr">بالدليل لا بالرأي</span></div>
+  <div class="key"><span class="kv">7</span><span class="kl">أنماط مسمّاة</span><span class="kr">مادة <span class="v">LR-004</span></span></div>
+  <div class="key"><span class="kv">4</span><span class="kl">نقاط حاجبة</span><span class="kr">من <span class="v">25</span> · <span class="v">13</span> مغلقة</span></div>
+  <div class="key"><span class="kv">1</span><span class="kl">اختبار قبل G3</span><span class="kr"><span class="v">P-8</span>، سلبي</span></div>
+</div>
+
+<h2><span class="n">1</span>سجل القرارات</h2>
+<table>
+  <thead><tr><th style="width:7%">المعرّف</th><th style="width:11%">التاريخ</th><th style="width:34%">القرار</th><th style="width:48%">الحالة والنتيجة</th></tr></thead>
+  <tbody>
+    <tr><td><span class="v">D-001</span></td><td><span class="v">2026-07-22</span></td><td>عودة تلقائية فقط — بلا تثبيت للإنذار وبلا إعادة ضبط يدوية في <span class="v">v1</span></td><td>قائم. مفتاح أقل وبلا مسار تغذية راجعة. أبسط طوبولوجيا تُبقي الحلقة مركّزة على وظائف الـ <span class="en">resistors</span> ← <span class="v">FR-004</span></td></tr>
+    <tr><td><span class="v">D-002</span></td><td><span class="v">2026-07-22</span></td><td>التغذية بطاريتان <span class="v">AA</span>، <span class="v">3.0 V</span> اسميًا</td><td>قائم. جهد <span class="v">1.5 V</span> دون نطاق تشغيل عناصر التبديل الشائعة وأجهزة الـ <span class="en">buzzer</span> العاملة على <span class="v">3 V</span>؛ و<span class="v">3 V</span> تُبقي كل شيء ضمن <span class="en">SELV</span> الآمن ← <span class="v">NFR-001</span></td></tr>
+    <tr><td><span class="v">D-003</span></td><td><span class="v">2026-07-22</span></td><td>نطاق الكشف: يُطلق عند <span class="v">200 kΩ</span> فأقل، ولا يُطلق عند <span class="v">2 MΩ</span> فأكثر</td><td><b>قُبِل كما هو لأجل <span class="v">v1</span> (<span class="v">D-012</span>).</b> أُجيب طرفاه بالقياس <i>لهذا الـ <span class="en">probe</span> في هذا الماء</i> — مبلَّل <span class="v">13…79 kΩ</span>، جاف <span class="v">OL</span>. <b>قبول لا تحقّق:</b> إعادة الاشتقاق من <span class="en">cell constant</span> مقيس أُسقطت من النطاق</td></tr>
+    <tr><td><span class="v">D-004</span></td><td><span class="v">2026-07-25</span></td><td>الكشف عند العتبة بدائرة <span class="en">Schmitt trigger</span> مبنية على اثنين من الـ <span class="en">transistors</span> مقترنَي المشع، بلا دوائر متكاملة</td><td>قائم. يعظّم الموضوع المحوري — لكل <span class="en">resistor</span> دور يمكن تسميته. <b>وخطر انجراف <span class="v">V_BE</span> المقبول أُبطل بـ <span class="v">SIM-06</span></b>: النطاق ثابت عند كل الأركان، لأن <span class="v">R_trigger</span> نسبة مقاومات على قضيب واحد</td></tr>
+    <tr><td><span class="v">D-005</span></td><td><span class="v">2026-07-25</span></td><td>لا مفتاح تشغيل؛ إدخال البطاريات هو ما يشغّل الجهاز</td><td>قائم. المفتاح يزيد الكلفة ويضيف قطعة بلا قيمة تعليمية — لكنه يجعل الإدخال المعكوس <b>فعلًا متوقَّعًا من المستخدم</b>، وهذا ما أنتج <span class="v">D-007</span></td></tr>
+    <tr><td><span class="v">D-006</span></td><td><span class="v">2026-07-25</span></td><td>توزيع ميزانية تيار الانتظار على الفروع الدائمة التشغيل</td><td>مؤكَّد على المجموع وعلى صفَّي الانحياز والاستشعار (بهوامش <span class="v">3.6×</span> و<span class="v">20×</span> و<span class="v">53×</span>). <b>وصف الـ <span class="en">driver</span> أُعيد فتحه بـ <span class="v">SIM-06</span></b> وحُسم بـ <span class="v">D-008</span> و<span class="v">D-009</span></td></tr>
+    <tr><td><span class="v">D-007</span></td><td><span class="v">2026-07-25</span></td><td>حماية من عكس البطارية: <span class="en">Schottky</span> على التوالي بين البطارية والقضيب</td><td>قائم. <b>أول قرار خارج الترتيب في المشروع</b> — خطة المحاكاة كانت قد عرّفت <span class="v">D-006</span> قبله. <b>وكلفته لم تظهر إلا لاحقًا:</b> نحو <span class="v">0.19–0.21 V</span> عند تيار الإنذار، وهي مساهم مباشر في سقوط ركن الـ <span class="v">2.0 V</span>. القرار صحيح، ولم يكن مجانيًا</td></tr>
+    <tr><td><span class="v">D-008</span></td><td><span class="v">2026-08-03</span></td><td>الـ <span class="en">driver</span> يبقى <span class="en">Darlington</span>، والـ <span class="en">buzzer</span> يصير <span class="en">piezo</span> نشطًا منخفض التيار</td><td>نصف الخيار الذي اختاره المالك نجا من أدلّته نفسها: الـ <span class="en">NPN</span> المفرد رفضه <span class="v">SIM-07</span>، أمّا الـ <span class="en">piezo</span> منخفض التيار <b>فلم يحتج أي تغيير في المخطّط</b>. والـ <span class="en">Darlington</span> صار الآن <i>مرحلة قيادة تمهيدية</i> لا مفتاحًا (<span class="v">D-009</span>)</td></tr>
+    <tr><td><span class="v">D-009</span></td><td><span class="v">2026-08-04</span></td><td><b>اعتماد مفتاح <span class="en">PNP</span> عالي الجانب؛ ورفع الحدّ الأدنى في <span class="v">NFR-001</span> من <span class="v">2.0 V</span> إلى <span class="v">2.5 V</span></b></td><td>يستعيد <span class="v">0.65…0.69 V</span>. <b>وأُعيد تأكيد <span class="v">G1</span> واعتماد <span class="v">G2</span> في اليوم نفسه.</b> الثمن: نوع <span class="en">transistor</span> ثانٍ، ومقاومتان، وانخفاض الاحتمال من <span class="v">38</span> يومًا إلى <span class="v">17</span>، ووضع فشل جديد صُمّم للخروج منه لكنه صار دائمًا في الطوبولوجيا</td></tr>
+    <tr><td><span class="v">D-010</span></td><td><span class="v">2026-08-04</span></td><td>اختيار الـ <span class="en">buzzer</span>: <span class="v">AI-3035-TWT-3V-R</span></td><td>رُفض في <span class="v">2026-08-03</span> واختير في <span class="v">2026-08-04</span> — <b>دون أي معلومة جديدة عن القطعة، بل عن الدائرة المحيطة بها وحدها</b></td></tr>
+    <tr><td><span class="v">D-011</span></td><td><span class="v">2026-08-09</span></td><td>تعديل <span class="v">NFR-004</span>: من «أقل من <span class="v">€3</span>» إلى «أقل من <span class="v">$15.00</span> لدى مصدر مرجعي محدَّد»</td><td>مُحقَّق عند <span class="v">$12.81</span>. <b>والمرجع هو الإصلاح الجوهري لا الرقم</b> — إذ لم تذكر الصياغة القديمة كمية ولا مصدرًا، فلم تكن قابلة للتحقّق أصلًا. وسُحب طلب إعادة تأكيد <span class="v">G1</span> بـ <span class="v">D-012</span></td></tr>
+    <tr><td><span class="v">D-012</span></td><td><span class="v">2026-08-11</span></td><td><b>إعادة ضبط النطاق:</b> برنامج الـ <span class="en">probe</span> يخرج من النطاق، و<span class="v">NFR-004</span> يصير هدفًا، وإعادة تأكيد البوابات تقتصر على تغييرات <span class="en">Must</span> الوظيفية</td><td>حُكم من المالك، لا نتيجة تقنية — انظر <span class="v">§6</span></td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">2</span>البوابات</h2>
+<table>
+  <thead><tr><th style="width:8%">البوابة</th><th style="width:24%">التعريف</th><th style="width:68%">الحالة</th></tr></thead>
+  <tbody>
+    <tr><td><span class="v">G0</span></td><td>اعتماد فكرة المشروع</td><td class="ok">معتمدة <span class="v">2026-07-22</span></td></tr>
+    <tr><td><span class="v">G1</span></td><td>اعتماد المتطلبات</td><td class="ok">معتمدة <span class="v">2026-07-22</span> · أُعيد تأكيدها <span class="v">2026-07-25</span> · وأُعيد تأكيدها <span class="v">2026-08-04</span> (<span class="v">D-009</span>). <span class="open">وطلب إعادة التأكيد الخاص بـ <span class="v">D-011</span> <b>سُحب</b> في <span class="v">2026-08-11</span>.</span> ومن هنا لا تُفتح <span class="v">G1</span> و<span class="v">G2</span> إلا لتغيير في متطلب وظيفي من مستوى <span class="en">Must</span></td></tr>
+    <tr><td><span class="v">G2</span></td><td>اعتماد المعمارية</td><td class="ok">معتمدة <span class="v">2026-07-25</span> · وأُعيد اعتمادها <span class="v">2026-08-04</span> <span class="open">مقابل النسخة الحاملة لكتلة المفتاح عالي الجانب، ووضع الفشل بمضاعفة β، والـ <span class="en">buzzer</span> الذي ثبّته <span class="v">D-010</span></span></td></tr>
+    <tr><td><span class="v">G3</span></td><td>اعتماد المخطّط</td><td class="open"><b>مفتوحة.</b> رُسم المخطّط <span class="v">v0.1</span> في <span class="v">2026-08-11</span> وقُوبل بـ <span class="v">SIM-08g</span>. والباقي: <b><span class="v">P-8</span></b>، وإسناد الـ <span class="en">footprints</span>، وخمسة تنبيهات <span class="en">ERC</span> شكلية. أمّا مصالحة <span class="v">A-002</span> و<span class="v">D-003</span> <b>فأُسقطت من النطاق</b> ولم تُنجز</td></tr>
+    <tr><td><span class="v">G4 … G6</span></td><td>إطلاق الـ <span class="en">PCB</span> · التشغيل الأول · التحقّق من المتطلبات</td><td class="open">مفتوحة</td></tr>
+    <tr><td><span class="v">G7</span></td><td>نشر المحتوى</td><td class="open">مفتوحة — وشرط الرخصة أُغلق في <span class="v">2026-07-24</span> (<span class="v">CERN-OHL-W-2.0</span> و<span class="v">CC-BY-SA-4.0</span>)</td></tr>
+  </tbody>
+</table>
+<p class="note">
+  درس المشروع نفسه، من <span class="v">2026-07-23</span>: <b>البوابة المعتمدة ليست وثيقة مجمّدة — بل نقطة تفتيش يمكن
+  إعادة فتحها مع مبرّر.</b> كُتب ذلك عن خمس تصحيحات تحريرية؛ وفي <span class="v">2026-08-04</span> استُعملت الآلية
+  نفسها لأمر ذي أثر. <b>والبوابات أدّت وظيفتها بإعادة فتحها لا بصمودها.</b>
+</p>
+
+<h2><span class="n">3</span>قرارات نقضتها الأدلة</h2>
+<table>
+  <thead><tr><th style="width:28%">ما تقرّر</th><th style="width:24%">ما الذي نقضه</th><th style="width:48%">لماذا كانت الإجابة الأولى خاطئة</th></tr></thead>
+  <tbody>
+    <tr><td><span class="v">R_part = 620 kΩ</span> (<span class="v">SIM-01</span>)</td><td><span class="v">R_part = 180 kΩ</span> (<span class="v">SIM-02</span>)</td><td>صحيح للـ <span class="en">divider</span> وحده؛ ومع وصل الـ <span class="en">Schmitt</span> صار <span class="v">R_part</span> يضبط أيضًا مستوى الخرج المنخفض</td></tr>
+    <tr><td>تحميل عقدة الاستشعار هو القيد المُلزِم (<span class="v">SIM-01</span>)</td><td>انزياح <span class="v">0.3 %</span> مقيسًا (<span class="v">SIM-02</span>)</td><td>تيار القاعدة لا يكبر إلا <i>بعد</i> التبديل، حيث يعمّق الإشباع بدل أن يزحزح العتبة</td></tr>
+    <tr><td>مقاومة تصريف صغيرة لـ <span class="v">Rbe</span> (العُرف)</td><td><span class="v">Rbe = 220 kΩ</span> (<span class="v">SIM-05</span>)</td><td>تعمل <span class="v">Rbe</span> بوصفها تنكيسًا للمشع ضد التوصيل تحت العتبة، لا مصرفًا للتسريب</td></tr>
+    <tr><td>التقطّع مسألة طوبولوجيا (<span class="v">SIM-04</span> كما خُطّط)</td><td>التقطّع مسألة اضطراب (<span class="v">SIM-04</span> كما نُفّذ)</td><td>التدرّج شبه الساكن غير المضطرب لا يمكن أن يتقطّع أصلًا</td></tr>
+    <tr><td><span class="v">TC 1</span> و<span class="v">TC 2</span> لا تؤثّران في ملف الإنذار (<span class="v">SIM-06</span> كما خُطّط)</td><td><span class="v">TC 2</span> هي أسوأ حالة في وضع الإطفاء (<span class="v">SIM-06</span> كما نُفّذ)</td><td>صحيح لطور الإنذار، خاطئ لطور الإطفاء. <b>قائمة الحالات تتبع البيانات لا الخطة</b></td></tr>
+    <tr><td>رُفض الـ <span class="en">NPN</span> المفرد على أساس القيادة (<span class="v">SIM-05</span>)</td><td>رُفض على أساس وضع الإطفاء (<span class="v">SIM-07</span>)</td><td>القيادة سبب حقيقي لكنه غير مُلزِم؛ فمستوى الخرج المنخفض يقع على جهد تشغيل الـ <span class="en">NPN</span></td></tr>
+    <tr><td>هامش <span class="v">×10</span> يحمي نطاق الكشف (<span class="v">D-003</span>)</td><td>استُهلك الهامش في معظمه (قياس <span class="v">2026-08-02</span>)</td><td>تقدير المساحة المبلَّلة في <span class="v">A-002</span> كان متفائلًا نحو <span class="v">5×</span> لسلك <span class="v">0.60 mm</span></td></tr>
+    <tr><td>جهد التشغيل الأدنى للـ <span class="en">buzzer</span> يحدّد ركن <span class="v">NFR-001</span> (<span class="v">SIM-07</span>)</td><td>هبوط الـ <span class="en">driver</span> البالغ نحو <span class="v">0.97 V</span> هو ما يحدّده (<span class="v">2026-08-03</span>)</td><td>صحيح حرفيًا وعديم الفائدة عمليًا: أفضل <span class="en">piezo</span> نشط من نوع <span class="en">THT</span> يبلغ <span class="v">2.0 V</span> ويترك مع ذلك <span class="v">50 mV</span> عند التغذية الاسمية</td></tr>
+    <tr><td>لا مرشّح لـ <span class="en">driver</span> يشبع ويمكن لهذا الـ <span class="en">Schmitt</span> إطفاؤه (<span class="v">2026-08-03</span>)</td><td>الـ <span class="en">PNP</span> عالي الجانب هو ذلك المرشّح (<span class="v">SIM-08</span>)</td><td><b>رفض <span class="v">SIM-07</span> حُجّة عن مفتاح <i>مرجعه الأرضي</i>. وقُرئ بوصفه حُجّة عن المفاتيح عمومًا</b></td></tr>
+    <tr><td>أرضية الـ <span class="en">Darlington</span> حاملة للحمل بعد <span class="v">D-009</span></td><td>قد تخطئ بـ <span class="v">0.75 V</span> دون أثر (<span class="v">L-7</span>)</td><td>صحيح أن الأرضية تضبط قيادة <span class="v">Q4</span>؛ وغير صحيح أن القيادة شحيحة — β المفروضة عند الركن <span class="v">6.7</span> مقابل حدّ أدنى لـ <span class="v">h_FE</span> نحو <span class="v">80</span></td></tr>
+    <tr><td><span class="v">Reb ≳ 5·Rb3</span> يحمي وضع الإطفاء (تنبّؤ)</td><td>الزوج المجمَّد يخالف القاعدة وينجح في <span class="v">360</span> تشغيلة (<span class="v">F-1</span>)</td><td>اشتُقّت القاعدة عند <span class="v">Rb3 = 1 kΩ</span> واحتفظت بثابتها بعد انتقال <span class="v">Rb3</span> إلى <span class="v">2.2 kΩ</span>. <b>متحفّظة لا خاطئة — لكنها كُتبت بصيغة قيد</b></td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">4</span>الأنماط السبعة المسمّاة<span class="hint">المادة التي وُجدت سلسلة الفيديو لعرضها</span></h2>
+<table>
+  <thead><tr><th style="width:6%">#</th><th style="width:36%">النمط</th><th style="width:58%">أين ظهر</th></tr></thead>
+  <tbody>
+    <tr><td><span class="v">1</span></td><td><b>القيد الذي تُنبّئ بأنه المُلزِم لم يكن هو المُلزِم</b> — ست مرات</td><td>تحميل عقدة الاستشعار · التقطّع بوصفه طوبولوجيا · <span class="v">TC 4</span> مقابل <span class="v">TC 2</span> · قيادة الـ <span class="en">NPN</span> المفرد · <span class="v">TC 4</span> مقابل <span class="v">TC 1</span> في الاستجابة · جهد الـ <span class="en">buzzer</span> مقابل وضع الإطفاء. ولم تُلتقط أي منها إلا لأن العمل كان يُبلّغ عن القيد الفعلي إلى جانب المتنبَّأ به</td></tr>
+    <tr><td><span class="v">2</span></td><td><b>الحُجّة تُنسب إلى الاسم الخطأ</b></td><td>أثبت <span class="v">SIM-07</span> شيئًا عن المفاتيح <i>ذات المرجع الأرضي</i> فحُفظ بوصفه حقيقة عن <i>المفاتيح</i>؛ وأثبت البحث عن الـ <span class="en">buzzer</span> شيئًا عن <i>القطع التسع المفحوصة</i> فسُمع بوصفه حقيقة عن <i>السوق</i>. وكلفت كل منهما جولة. والعلامة واحدة: <b>نتيجة سلبية تُذكر دون القيد الذي جعلها صحيحة</b></td></tr>
+    <tr><td><span class="v">3</span></td><td><b>الجملة تعمّر أكثر من الرقم الذي كُتبت عنه</b></td><td>احتفظت قاعدة النسبة بثابتها بعد تغيّر <span class="v">Rb3</span> (<span class="v">F-1</span>)؛ واحتفظ هامش <span class="v">Reb</span> بنقطة تشغيله بعد انتقال الركن (<span class="v">F-2</span>)؛ واحتفظت أرضية الـ <span class="en">Darlington</span> بوصف «حاملة للحمل» بعد استبدال الطوبولوجيا التي جعلتها كذلك (<span class="v">L-7</span>). <b>ولا شيء فيه ينكسر</b> — الدائرة تعمل والمحاكاة تنجح والوثيقة وحدها خاطئة. ومع ذلك يصل إلى <span class="v">G3</span>، <b>لأن البوابة قراءةٌ لوثائق</b></td></tr>
+    <tr><td><span class="v">4</span></td><td><b>الافتراض المكتوب في النموذج ليس هو الافتراض المتحقَّق منه على الطاولة</b></td><td>قيس الـ <span class="en">probe</span> الثاني طافيًا عند السطح، في نظام الغشاء الرقيق، مقابل تنبّؤ وُضع للماء العميق. وثيقة الهندسة <i>تنصّ</i> على شرط الصلاحية؛ ولم يتحقّق أحد منه مقابل الترتيب الفيزيائي، لأن الترتيب كان موروثًا لا مختارًا</td></tr>
+    <tr><td><span class="v">5</span></td><td><b>الإجراء لا يضبط إلا المتغيّرات التي يسمّيها</b></td><td>كان البروتوكول قد أُعيدت كتابته خصّيصًا لمنع الفشل السابق — قاعدة المكوث، وضابطان، وتحفّظ على قيمة المستوي — ومع ذلك جرت الجلسة التالية على عتاد موروث. <b>و<span class="v">P-7</span> لا يقول قط <i>أي جسم يُوصَل</i></b>؛ يقول «الـ <span class="en">probe</span>»، ويفترض أن ذلك بديهي</td></tr>
+    <tr><td><span class="v">6</span></td><td><b>المتطلب آمن الحذف بقدر اكتمال مبرّره المكتوب</b></td><td>حُذف اشتراط الوعاء المسطّح القاع لأن سببه المذكور سقط. وكان له <b>وظيفة ثانية لم يكتبها أحد</b>: في وعاء منحنٍ ينتهي الماء والـ <span class="en">probe</span> المسطّح في مكانين مختلفين. اتّبع المالك التعليمات المبسّطة اتّباعًا صحيحًا، والتعليمات أسقطت السطر الوحيد الذي كان سينقذ الجلسة</td></tr>
+    <tr><td><span class="v">7</span></td><td><b>فحص ما قبل التشغيل جيّد بقدر العطل الذي كُتب لالتقاطه</b></td><td>يفحص اختبار الاستمرارية التوصيل <i>على امتداد</i> السلك — وقد كُتب لالتقاط قطب مكسور — وهو صامت عن التوصيل <i>بين</i> السلكين، وهو العطل الذي ظهر فعلًا. وكلا الفحصين يكلّف لمسة واحدة؛ ولم يُنَصّ إلا على أحدهما</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">5</span>النقاط المفتوحة — <span class="v">25</span>، مُعاد تجميعها بحسب كلفة كل منها</h2>
+<p>
+  أُعيد التجميع في <span class="v">2026-08-11</span>. <b>ولم يُحذف صف ولم يُعَد كتابة نصّ صف بفعل التجميع نفسه</b> —
+  العناوين تقول ما تكلّفه كل نقطة الآن، وهو ما لم يعد جدول مسطّح من <span class="v">24</span> صفًا يوصله.
+</p>
+<table>
+  <thead><tr><th style="width:6%">#</th><th style="width:39%">حاجبة — تقرّر بوابة</th><th style="width:18%">تحجب</th><th style="width:37%">تحتاج</th></tr></thead>
+  <tbody>
+    <tr><td><span class="v">13</span></td><td><b>عتبة الإنذار الكاذب بالغشاء محسوبة ولم تُختبر</b> — الـ <span class="en">probe</span> المبني يُطلق على طبقة منتظمة سماكتها <span class="v">7.9 µm</span> عند <span class="v">500 µS/cm</span>، وربما <span class="v">2.8 µm</span></td><td><span class="v">FR-002</span>، <b><span class="v">G3</span></b></td><td><b><span class="v">P-8</span></b> — الاختبار الوحيد الذي أبقاه <span class="v">D-012</span>. سلبي وغير مراقَب، ويجري بينما يُرسم المخطّط</td></tr>
+    <tr><td><span class="v">21</span></td><td><b>لا يمكن إغلاق <span class="v">L-1</span> و<span class="v">L-2</span> و<span class="v">L-3</span> بأي <span class="en">datasheet</span></b>، وتنضم إليها <span class="v">L-7</span> و<span class="v">L-9</span> — وهي الحدود التي تتقاسم ميزانية الـ <span class="v">34.4 mV</span></td><td>بقاء ركن الـ <span class="v">2.5 V</span> <i>مُحاكى</i></td><td>لا شيء لدى الموزّع. <b>جلسة تشغيل أوّل واحدة</b>: ثلاثة جهود عند نقطة تشغيل واحدة، بأجهزة يملكها المشروع</td></tr>
+    <tr><td><span class="v">4</span></td><td><b>الـ <span class="en">buzzer</span> مقاومة في كل محاكاة</b> (<span class="v">MA-002</span>) — والقطعة الحقيقية حمل تبديلي</td><td><span class="v">G5</span>، التشغيل الأول</td><td>تيار الاندفاع يأكل من <span class="v">34.4 mV</span> من الفائض المشترك، لا من <span class="v">234 mV</span> كما يبدو. ولا <span class="en">datasheet</span> يغلقه</td></tr>
+    <tr><td><span class="v">9</span></td><td><b>قد يُلغي الإنذار نفسه تحت تيار مستمر مستدام</b> — الاستقطاب يرفع المقاومة الظاهرة فوق عتبة التحرير <span class="v">700 kΩ</span></td><td><span class="v">FR-003</span>، <span class="v">FR-004</span>، <b><span class="v">G5</span></b> (كانت <span class="v">G3</span>)</td><td><b>خُفّضت إلى ملاحظة عند التشغيل الأول.</b> <span class="v">FR-003</span> و<span class="v">FR-004</span> اختباران يُصدحان الإنذار على <span class="en">probe</span> مبلَّل بحكم البناء. الانحراف الملحوظ لا يتجاوز <span class="v">2.3×</span> مقابل <span class="v">8.9×</span> اللازمة. <b>ولا محاكاة تكشفه</b> — <span class="v">MA-003</span> يستبعد الآلية</td></tr>
+  </tbody>
+</table>
+<p>
+  <b>وثماني نقاط أخرى مسجّلة لكنها غير حاجبة</b> — أسئلة حقيقية لا بوابة خلفها، كُتبت كي لا يخلط قارئ لاحق بين حدّ
+  معروف وسهو، وكي يعرف الإصدار الثاني من أين يبدأ. وأكبرها <b><span class="v">H-1</span></b>: هل الـ
+  <span class="v">62 kΩ</span> في الـ <span class="en">probe</span> حدّ سطح بيني ثابت لا هندسة؟
+  <b>وثلاث عشرة نقطة مغلقة</b>، كل منها بدليل إغلاقها ونصّها الأصلي محفوظًا للأثر.
+</p>
+
+<h2><span class="n">6</span>إعادة ضبط النطاق (<span class="v">D-012</span>) — وما كلّفته</h2>
+<p>
+  <b>المُطلِق ليس نتيجة تقنية.</b> بل حُكم المالك بأن المشروع انحرف من مشروع تعلّم إلى برنامج منتج، والسجل يسنده:
+  منذ <span class="v">2026-08-05</span> أنتجت المرحلة <span class="en">probe</span> واحدًا مبنيًا، وأربع جلسات قياس
+  فاشلة، وأربعًا وعشرين نقطة مفتوحة، بينما المراحل الثلاث التي وُجدت السلسلة لتعليمها — المخطّط، و<span class="en">KiCad</span>،
+  والـ <span class="en">PCB</span> — لم تكن قد بدأت.
+</p>
+<div class="plain">
+  <div class="cap">ما لم يُقطع عمدًا، لأنه هو المنتج</div>
+  <p>المحاكاة الثماني، وسجل القرارات، وجدول حالات النقض، والسجل نفسه — كلها تبقى كما هي. رفض <span class="v">SIM-07</span>
+  للـ <span class="en">NPN</span> المفرد، واستعادة <span class="v">SIM-08</span> لـ <span class="v">0.65 V</span> بمفتاح
+  عالي الجانب، واكتشاف <span class="v">F-1</span> لقاعدة تستبعد القيم التي كُتبت لحمايتها — <b>هذه هي الحلقات.</b>
+  ولا شيء يحذف محاكاة أو قرارًا أو قياسًا جرى فعلًا.</p>
+</div>
+<div class="callout">
+  <div class="cap">ما كلّفه القطع، بصراحة</div>
+  <p>ثلاثة أمور تتوقّف عن كونها معلومة في <span class="v">v1</span>: <b>الـ <span class="en">cell constant</span>
+  للـ <span class="en">probe</span></b>، و<b>موصلية ماء الاختبار</b>، و<b>هل ينتقل <span class="v">D-003</span> إلى ماء
+  آخر</b>. ويبقى <span class="v">H-1</span> فرضية. ويبقى التحريض المتناوب فكرة للإصدار الثاني. ويبقى
+  <span class="v">FR-001</span> و<span class="v">FR-002</span> <i>مفتوحَين</i>، ويُتحقَّق منهما عند التشغيل الأول
+  باستبدال مقاومات ثم بماء الصنبور — وهو ما كانت طريقة تحقّقهما تشير إليه دائمًا، وهو بالضبط ما حاولت الجلسات الأربع
+  اختصاره.</p>
+</div>
+
+<p class="note">
+  هذه نسخة مختصرة للمراجعة ولنص الفيديو. لا تضيف شيئًا إلى السجل ولا تقرّر شيئًا. وحيث تختلف عن
+  <span class="v">docs/00-project-overview/decision-journal.md</span>، فذلك الملف هو المرجع — وهو الذي يُضاف إليه ولا
+  يُعاد كتابته. <b>وهذه النسخة العربية ملف مستقل عن <span class="v">decisions-summary.pdf</span> الإنجليزية</b> —
+  لا آلية تُبقيهما متطابقتين، فأي تعديل في إحداهما يجب أن يُجرى في الأخرى.
+</p>
+
+</td></tr></tbody>
+</table>
+
+</body>
+</html>

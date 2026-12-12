@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MawjaLab — A1 Water Leak Detector — Decisions at a Glance</title>
+<style>
+  :root{
+    --paper:#FAFAF7; --ink:#22262B; --copper:#B85C1F; --grey:#9AA0A6;
+    --rule:#D8D4CC; --surface:#F2EFEA;
+  }
+  @page{ size:A4; margin:12mm 12mm 10mm 12mm; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"IBM Plex Sans","Noto Sans",sans-serif;
+    font-weight:400; font-size:8.1pt; line-height:1.37;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  code,.mono,td.mono{ font-family:"IBM Plex Mono","DejaVu Sans Mono",monospace; }
+
+  .brandbar{ display:flex; align-items:center; justify-content:space-between;
+             border-bottom:2px solid var(--copper); padding-bottom:5px; margin-bottom:10px; }
+  .lockup{ display:flex; align-items:center; gap:9px; }
+  .lockup svg{ width:34px; height:auto; display:block; }
+  .word{ font-size:14pt; font-weight:700; letter-spacing:-0.01em; }
+  .word .lab{ color:var(--copper); }
+  .ar{ font-family:"IBM Plex Sans Arabic","Noto Kufi Arabic",sans-serif;
+       font-size:11pt; color:var(--grey); direction:rtl; }
+
+  h1{ font-size:16pt; font-weight:700; margin:0 0 3px; letter-spacing:-0.01em; }
+  .sub{ color:var(--grey); font-size:8.1pt; margin:0 0 9px; }
+  .sub b{ color:var(--ink); font-weight:600; }
+
+  h2{ font-size:10pt; font-weight:700; margin:11px 0 5px; letter-spacing:-0.005em;
+      border-bottom:1px solid var(--rule); padding-bottom:2px;
+      break-after:avoid; page-break-after:avoid; break-inside:avoid; }
+  h2 .n{ color:var(--grey); font-weight:400; margin-right:7px; }
+  h2 .hint{ color:var(--grey); font-weight:400; font-size:7.4pt; margin-left:8px; }
+  p{ margin:0 0 6px; }
+  b,strong{ font-weight:600; }
+
+  table{ width:100%; border-collapse:collapse; margin:3px 0 6px; font-size:7.5pt; }
+  th{ text-align:left; font-weight:600; font-size:6.6pt; text-transform:uppercase;
+      letter-spacing:0.055em; color:var(--grey); border-bottom:1px solid var(--rule);
+      padding:2px 6px 2px 0; vertical-align:bottom; }
+  td{ padding:3px 6px 3px 0; border-bottom:1px solid #D8D4CC; vertical-align:top; }
+  tr:last-child td{ border-bottom:none; }
+  td.id{ font-family:"IBM Plex Mono",monospace; font-weight:600; white-space:nowrap; }
+  td.num,th.num{ text-align:right; white-space:nowrap; font-family:"IBM Plex Mono",monospace; }
+  .ok{ color:var(--copper); font-weight:600; }
+  .open{ color:var(--grey); }
+
+  .keys{ display:flex; flex-wrap:wrap; gap:0; border:1px solid var(--copper);
+         border-radius:3px; overflow:hidden; margin:2px 0 9px; break-inside:avoid; }
+  .key{ flex:1 1 16%; padding:5px 9px; border-right:1px solid #D8D4CC; }
+  .key:last-child{ border-right:none; }
+  .key .kv{ font-family:"IBM Plex Mono",monospace; font-size:9.6pt; font-weight:600;
+            color:var(--copper); display:block; line-height:1.2; }
+  .key .kl{ font-size:6.7pt; text-transform:uppercase; letter-spacing:0.05em;
+            color:var(--grey); display:block; margin-top:2px; }
+  .key .kr{ font-size:7.1pt; color:var(--ink); display:block; margin-top:1px; }
+
+  .plain{ background:var(--surface); border-radius:3px; padding:6px 10px; margin:6px 0 8px;
+          break-inside:avoid; }
+  .plain .cap{ font-size:6.8pt; font-weight:700; text-transform:uppercase;
+               letter-spacing:0.07em; color:var(--grey); margin-bottom:3px; }
+  .plain p:last-child{ margin-bottom:0; }
+
+  .callout{ border:1px solid var(--copper); border-radius:3px; background:#F2EFEA;
+            padding:7px 10px; margin:7px 0 9px; break-inside:avoid; }
+  .callout .cap{ font-size:6.8pt; font-weight:700; text-transform:uppercase;
+                 letter-spacing:0.07em; color:var(--copper); margin-bottom:3px; }
+  .callout p:last-child{ margin-bottom:0; }
+
+  ul.tight{ margin:0 0 6px; padding-left:14px; font-size:7.6pt; }
+  ul.tight li{ margin-bottom:2px; }
+  ul.tight li:last-child{ margin-bottom:0; }
+
+  .lead{ font-size:8.3pt; }
+  .note{ font-size:7.2pt; color:var(--grey); margin-top:-2px; }
+
+  .pagewrap{ width:100%; border-collapse:collapse; margin:0; font-size:inherit; }
+  .pagewrap > tbody > tr > td, .pagewrap > tfoot > tr > td{
+      padding:0; border:none; vertical-align:top; }
+  .footspace{ height:5mm; }
+
+  footer{ position:fixed; bottom:0; left:0; right:0; background:var(--paper);
+          font-size:6.7pt; color:var(--grey);
+          border-top:1px solid var(--rule); padding-top:3px;
+          display:flex; justify-content:space-between; }
+</style>
+</head>
+<body>
+
+<footer>
+  <span>MawjaLab · A1 Water Leak Detector · Decisions at a glance · 2026-08-12 · summary only — decision-journal.md governs</span>
+  <span>mawjalab.com · hello@mawjalab.com</span>
+</footer>
+
+<table class="pagewrap">
+<tfoot><tr><td><div class="footspace"></div></td></tr></tfoot>
+<tbody><tr><td>
+
+<div class="brandbar">
+  <div class="lockup">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 220" role="img" aria-label="MawjaLab">
+      <path d="M 45 110 H 68 C 86 18, 122 18, 142 110 C 162 202, 198 202, 216 110 L 216 40 H 290 V 180 H 364 V 110 H 387"
+            fill="none" stroke="#B85C1F" stroke-width="30" stroke-linecap="butt" stroke-linejoin="round"/>
+      <circle cx="36" cy="110" r="15.5" fill="none" stroke="#B85C1F" stroke-width="13"/>
+      <circle cx="396" cy="110" r="15.5" fill="none" stroke="#B85C1F" stroke-width="13"/>
+    </svg>
+    <span class="word">Mawja<span class="lab">Lab</span></span>
+  </div>
+  <span class="ar">موجة لاب</span>
+</div>
+
+<h1>Decisions at a glance</h1>
+<p class="sub">
+  A1 Water Leak Detector · <b>D-001 … D-012</b>, gates <b>G0 … G7</b>, 25 open points · state of <b>2026-08-11</b> ·
+  an entry point to <b>decision-journal.md</b> (877 lines), which stays the full record —
+  it is appended to, never rewritten
+</p>
+
+<p class="lead">
+  The working documents show the <i>current</i> state of a decision. The journal shows <b>how each decision got
+  there: what was believed first, what evidence changed it, and what it cost.</b> It exists because the development
+  journey is the product here, not only the circuit (LR-004). <b>Nothing in the journal closes a requirement</b>, and
+  a decision marked <i>Simulated</i> means the design is worth building, not that it works.
+</p>
+
+<div class="keys">
+  <div class="key"><span class="kv">12</span><span class="kl">Decisions</span><span class="kr">D-001 … D-012</span></div>
+  <div class="key"><span class="kv">4</span><span class="kl">Post-G1 changes</span><span class="kr">two with teeth</span></div>
+  <div class="key"><span class="kv">11</span><span class="kl">Reversals</span><span class="kr">by evidence, not opinion</span></div>
+  <div class="key"><span class="kv">7</span><span class="kl">Named patterns</span><span class="kr">the LR-004 material</span></div>
+  <div class="key"><span class="kv">4</span><span class="kl">Blocking points</span><span class="kr">of 25 · 13 closed</span></div>
+  <div class="key"><span class="kv">1</span><span class="kl">Test before G3</span><span class="kr">P-8, passive</span></div>
+</div>
+
+<h2><span class="n">1</span>The decision register</h2>
+<table>
+  <thead><tr><th style="width:7%">ID</th><th style="width:10%">Date</th><th style="width:36%">Decision</th><th style="width:47%">Status and consequence</th></tr></thead>
+  <tbody>
+    <tr><td class="id">D-001</td><td class="mono">2026-07-22</td><td>Auto-reset only — no latching alarm, no manual reset in v1</td><td>Holds. One fewer switch, no feedback path. The simplest topology keeps the episode focused on resistor roles → FR-004</td></tr>
+    <tr><td class="id">D-002</td><td class="mono">2026-07-22</td><td>Supply is 2×AA, 3.0 V nominal</td><td>Holds. 1.5 V is below the operating window of common switching elements and 3 V buzzers; 3 V keeps everything safely SELV → NFR-001</td></tr>
+    <tr><td class="id">D-003</td><td class="mono">2026-07-22</td><td>Detection band: trigger ≤ 200 kΩ, no trigger ≥ 2 MΩ</td><td><b>Accepted as written for v1 (D-012).</b> Both sides answered by measurement <i>for this probe in this water</i> — wet ≈ 13…79 kΩ, dry OL. <b>Acceptance, not validation:</b> the re-derivation from a measured cell constant is descoped</td></tr>
+    <tr><td class="id">D-004</td><td class="mono">2026-07-25</td><td>Threshold detection is a discrete two-BJT emitter-coupled Schmitt trigger; no ICs</td><td>Holds. Maximises the focus topic — every resistor has a nameable role. <b>The accepted V_BE-drift risk was discharged by SIM-06</b>: the band holds at every corner, because R_trigger is a resistor ratio on one rail</td></tr>
+    <tr><td class="id">D-005</td><td class="mono">2026-07-25</td><td>No power switch; inserting the batteries powers the device</td><td>Holds. A switch adds cost and a part with no learning value — but it makes reverse insertion a <b>foreseeable user action</b>, which is what produced D-007</td></tr>
+    <tr><td class="id">D-006</td><td class="mono">2026-07-25</td><td>Standby budget allocation across the always-on branches</td><td>Confirmed on total, bias and sense rows (3.6× / 20× / 53× under). <b>Driver row reopened by SIM-06</b> and settled by D-008/D-009. Worst total 54.80 µA at the 2.0 V case below the corner (25.50 µA at 3.3 V in range) against a ≤ 200 µA planned total</td></tr>
+    <tr><td class="id">D-007</td><td class="mono">2026-07-25</td><td>Reverse-battery protection: series Schottky between battery and rail</td><td>Holds. <b>The first out-of-order decision</b> — the simulation plan had already defined D-006. <b>Cost, visible only later:</b> ~0.19–0.21 V at alarm current, a direct contributor to the 2.0 V failure. Correct, and not free</td></tr>
+    <tr><td class="id">D-008</td><td class="mono">2026-08-03</td><td>Driver stays a Darlington; the buzzer becomes a low-current active piezo</td><td>Half of the owner's chosen option survived its own evidence: the single NPN was rejected by SIM-07, the low-current piezo needed <b>no schematic change at all</b>. The Darlington is now the <i>pre-driver</i>, not the switch (D-009)</td></tr>
+    <tr><td class="id">D-009</td><td class="mono">2026-08-04</td><td><b>High-side PNP switch adopted; NFR-001's lower corner amended 2.0 V → 2.5 V</b></td><td>Recovers 0.65…0.69 V. <b>G1 re-confirmed and G2 re-approved the same day.</b> Price: a second transistor type, two resistors, endurance ≈ 38 d → ≈ 17 d, and a new failure mode that is designed out but permanent in the topology</td></tr>
+    <tr><td class="id">D-010</td><td class="mono">2026-08-04</td><td>Buzzer selected: AI-3035-TWT-3V-R</td><td>Rejected 2026-08-03, selected 2026-08-04 — <b>with no new information about the part, only about the circuit around it</b></td></tr>
+    <tr><td class="id">D-011</td><td class="mono">2026-08-09</td><td>NFR-004 amended: "&lt; €3" → "&lt; $15.00 at a stated reference source"</td><td>Met at $12.81. <b>The reference was the substantive fix, not the number</b> — as written the requirement named neither quantity nor source and could not be verified at all. Its G1 re-confirmation was withdrawn by D-012</td></tr>
+    <tr><td class="id">D-012</td><td class="mono">2026-08-11</td><td><b>Scope reset:</b> the probe programme is descoped, NFR-004 becomes a target, gate re-confirmation is limited to functional Must-level changes</td><td>An owner judgement, not a technical finding — see §6</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">2</span>Gates</h2>
+<table>
+  <thead><tr><th style="width:7%">Gate</th><th style="width:26%">Definition</th><th style="width:67%">Status</th></tr></thead>
+  <tbody>
+    <tr><td class="id">G0</td><td>Project idea approved</td><td class="ok">approved 2026-07-22</td></tr>
+    <tr><td class="id">G1</td><td>Requirements approved</td><td class="ok">approved 2026-07-22 · re-confirmed 2026-07-25 · re-confirmed 2026-08-04 (D-009). <span class="open">The D-011 re-confirmation was <b>withdrawn</b> 2026-08-11.</span> From here G1 and G2 reopen <b>only</b> for a change to a functional Must-level requirement</td></tr>
+    <tr><td class="id">G2</td><td>Architecture approved</td><td class="ok">approved 2026-07-25 · re-approved 2026-08-04 <span class="open">against the revision carrying the high-side switch block, its β-multiplication failure mode and the buzzer fixed by D-010</span></td></tr>
+    <tr><td class="id">G3</td><td>Schematic approved</td><td class="open"><b>open.</b> Schematic v0.1 drawn 2026-08-11 and checked against SIM-08g. Remaining: <b>P-8</b>, footprint assignment, and 5 cosmetic ERC warnings. The A-002/D-003 reconciliation was <b>descoped</b> rather than completed</td></tr>
+    <tr><td class="id">G4 … G6</td><td>PCB released · bring-up · requirements validated</td><td class="open">open</td></tr>
+    <tr><td class="id">G7</td><td>Content published</td><td class="open">open — licence precondition closed 2026-07-24 (CERN-OHL-W-2.0 + CC-BY-SA-4.0)</td></tr>
+  </tbody>
+</table>
+<p class="note">
+  The project's own lesson, from 2026-07-23: <b>an approved gate is not a frozen document — it is a checkpoint that
+  can be reopened with justification.</b> That was written about five editorial corrections; on 2026-08-04 the same
+  mechanism was used for something with teeth. <b>The gates did their job precisely by being reopened rather than by holding.</b>
+</p>
+
+<h2><span class="n">3</span>Reversals — where a well-reasoned decision was overturned by evidence</h2>
+<table>
+  <thead><tr><th style="width:27%">What was decided</th><th style="width:25%">What overturned it</th><th style="width:48%">Why the first answer was wrong</th></tr></thead>
+  <tbody>
+    <tr><td>R_part = 620 kΩ (SIM-01)</td><td>R_part = 180 kΩ (SIM-02)</td><td>Correct for the divider alone; with the Schmitt attached, R_part also sets the output low level</td></tr>
+    <tr><td>Sense-node loading is the binding constraint (SIM-01)</td><td>0.3 % shift measured (SIM-02)</td><td>The base current only grows <i>after</i> the switch, where it deepens saturation instead of moving the threshold</td></tr>
+    <tr><td>Small bleed resistor for Rbe (convention)</td><td>Rbe = 220 kΩ (SIM-05)</td><td>Rbe works as emitter degeneration against sub-threshold conduction, not as a leakage drain</td></tr>
+    <tr><td>Chatter is a topology question (SIM-04 as planned)</td><td>Chatter is a disturbance question (SIM-04 as run)</td><td>An undisturbed quasi-static ramp cannot chatter at all</td></tr>
+    <tr><td>TC 1/TC 2 cannot matter in the alarm file (SIM-06 as planned)</td><td>TC 2 is the worst off-state case (SIM-06 as run)</td><td>Right for the alarm phase, wrong for the off-state phase. <b>The case list follows the data, not the plan</b></td></tr>
+    <tr><td>Single NPN rejected on drive (SIM-05)</td><td>Single NPN rejected on off-state (SIM-07)</td><td>Drive was real but not binding; the Schmitt's V_OL sits on the NPN's turn-on</td></tr>
+    <tr><td>The ×10 margin protects the detection band (D-003)</td><td>Margin largely consumed (measurement, 2026-08-02)</td><td>A-002's wetted-area estimate was ~5× optimistic for 0.60 mm wire</td></tr>
+    <tr><td>The buzzer's V_min decides NFR-001's corner (SIM-07)</td><td>The driver's ~0.97 V drop decides it (2026-08-03)</td><td>Literally true and practically useless: the best THT active piezo reaches 2.0 V and still leaves 50 mV at nominal supply</td></tr>
+    <tr><td>No candidate exists for a driver that both saturates and can be turned off (2026-08-03)</td><td>A high-side PNP is that candidate (SIM-08)</td><td><b>SIM-07's rejection is an argument about a <i>ground-referenced</i> switch. It was read as an argument about switches</b></td></tr>
+    <tr><td>The Darlington floor is load-bearing after D-009</td><td>It may be 0.75 V wrong without consequence (L-7)</td><td>True that the floor sets Q4's drive; not true that the drive is scarce — forced β at the corner is 6.7 against an h_FE minimum of ~80</td></tr>
+    <tr><td><code>Reb ≳ 5·Rb3</code> protects the off state (prediction)</td><td>The frozen pair violates the rule and passes 360 runs (F-1)</td><td>The rule was derived at Rb3 = 1 kΩ and kept its constant when Rb3 moved to 2.2 kΩ. <b>Conservative, not wrong — but written as a constraint</b></td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">4</span>The seven named patterns<span class="hint">the material the video series exists to show</span></h2>
+<table>
+  <thead><tr><th style="width:6%">#</th><th style="width:36%">Pattern</th><th style="width:58%">Where it showed up</th></tr></thead>
+  <tbody>
+    <tr><td class="id">1</td><td><b>The constraint that was predicted to bind was not the one that did</b> — six times</td><td>Sense-node loading · chatter as topology · TC 4 vs TC 2 · the single NPN's drive · TC 4 vs TC 1 on response · the buzzer voltage vs the off state. Each was caught only because the work reported what actually bound alongside what was predicted to</td></tr>
+    <tr><td class="id">2</td><td><b>An argument gets attached to the wrong noun</b></td><td>SIM-07 proved something about <i>low-side</i> switches and it was filed as a fact about <i>switches</i>; the buzzer search proved something about <i>the nine parts screened</i> and it was heard as a fact about <i>the market</i>. Both cost a round. The tell is the same: <b>a negative result stated without the qualifier that made it true</b></td></tr>
+    <tr><td class="id">3</td><td><b>A sentence outlives the number it was written about</b></td><td>The ratio rule kept its constant after Rb3 changed (F-1); the Reb margin kept its operating point after the corner moved (F-2); the Darlington floor kept the word "load-bearing" after the topology that made it so was replaced (L-7). <b>Nothing about it breaks</b> — the circuit works, the simulation passes, only the document is wrong. It reaches G3 anyway, <b>because a gate is a reading of documents</b></td></tr>
+    <tr><td class="id">4</td><td><b>An assumption written into a model is not the same as an assumption checked against the bench</b></td><td>The v2 probe was measured floating at the surface, in the thin-film regime, against a prediction made for deep water. The geometry document <i>states</i> the validity condition; nobody checked it against the physical arrangement, because the arrangement was inherited rather than chosen</td></tr>
+    <tr><td class="id">5</td><td><b>A procedure only controls the variables it names</b></td><td>The protocol had been rewritten specifically to prevent the previous failure — dwell rule, two controls, a caveat on the plateau — and the next session still ran on inherited hardware. <b>P-7 never says <i>which object to connect</i></b>; it says "the probe", and takes for granted that this is obvious</td></tr>
+    <tr><td class="id">6</td><td><b>A requirement is only as safely removable as its written justification is complete</b></td><td>The flat-bottomed-container requirement was dropped because its stated reason had lapsed. It had a <b>second function nobody had written down</b>: in a curved vessel the pool and a flat probe end up in different places. The owner followed the simplified instructions correctly, and the instructions omitted the one line that would have saved the session</td></tr>
+    <tr><td class="id">7</td><td><b>A pre-flight check is only as good as the failure it was written to catch</b></td><td>The continuity check tests conduction <i>along</i> a wire — written to catch a broken electrode — and is silent about conduction <i>between</i> wires, which is the fault that turned up. Both checks take one probe touch; only one was ever specified</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">5</span>Open points — 25, regrouped by what each one costs</h2>
+<p>
+  Regrouped 2026-08-11. <b>No row was deleted and no row text was rewritten by the regrouping itself</b> — the
+  headings say what each item now costs, which is what a flat table of 24 rows had stopped communicating.
+</p>
+<table>
+  <thead><tr><th style="width:7%">#</th><th style="width:38%">Blocking — these decide a gate</th><th style="width:20%">Blocks</th><th style="width:35%">Needs</th></tr></thead>
+  <tbody>
+    <tr><td class="id">13</td><td><b>The film false-alarm threshold is calculated, never tested</b> — the built probe triggers on a uniform 7.9 µm layer at 500 µS/cm, possibly 2.8 µm</td><td>FR-002, <b>G3</b></td><td><b>P-8</b> — the one bench test D-012 kept. Passive, unattended, runs while the schematic is drafted</td></tr>
+    <tr><td class="id">21</td><td><b>L-1, L-2, L-3 cannot be closed by any datasheet</b>, and L-7 and L-9 join them — the limits sharing the 34.4 mV budget</td><td>NFR-001's 2.5 V corner staying <i>Simulated</i></td><td>Nothing at a distributor. <b>One bring-up session</b>: three voltages at one operating point, with meters the project already owns</td></tr>
+    <tr><td class="id">4</td><td><b>The buzzer is a resistor in every simulation</b> (MA-002) — a real active piezo is a switching load</td><td>G5, bring-up</td><td>The inrush eats into 34.4 mV of collective spare, not the 234 mV it looks like. No datasheet closes it</td></tr>
+    <tr><td class="id">9</td><td><b>The alarm may cancel itself under sustained DC</b> — polarisation lifting the apparent probe resistance past the 700 kΩ release threshold</td><td>FR-003, FR-004, <b>G5</b> (was G3)</td><td><b>Demoted to a bring-up observation.</b> FR-003/FR-004 sound the alarm on a wet probe by construction, so it surfaces there. Observed drift ≤ 2.3× against the 8.9× needed. <b>No simulation can find it</b> — MA-003 excludes the mechanism</td></tr>
+  </tbody>
+</table>
+<p>
+  <b>Eight more are recorded but not blocking</b> — real questions with no gate behind them, written down so a later
+  reader does not mistake a known limit for an oversight, and so v2 knows where to start. The largest is
+  <b>H-1</b>: whether the probe's ~62 kΩ is a fixed interface term rather than geometry.
+  <b>Thirteen are closed</b>, each with the evidence that closed it and the original text kept for the trail.
+</p>
+
+<h2><span class="n">6</span>D-012 — the scope reset, and what it cost</h2>
+<p>
+  <b>The trigger is not a technical finding.</b> It is the owner's judgement that the project had drifted from a
+  learning project into a product programme, and the record supports it: since 2026-08-05 the phase produced one
+  built probe, four failed measurement sessions and twenty-four open points, while the three phases the series
+  exists to teach — schematic, KiCad, PCB — had not started.
+</p>
+<div class="plain">
+  <div class="cap">What is deliberately not cut, because it is the product</div>
+  <p>The eight simulations, the decision register, the reversals table and the journal stay exactly as they are.
+  SIM-07 rejecting the single NPN, SIM-08 recovering 0.65 V with a high-side switch, F-1 finding a rule that excluded
+  the values it was written to protect — <b>those are the episodes.</b> Nothing removes a simulation, a decision or a
+  measurement that was actually made.</p>
+</div>
+<div class="callout">
+  <div class="cap">What the cut costs, stated plainly</div>
+  <p>Three things stop being knowable in v1: <b>the probe's cell constant</b>, <b>the test water's conductivity</b>,
+  and <b>whether D-003 transfers beyond this tap water</b>. H-1 stays a hypothesis. AC excitation stays a v2 idea.
+  FR-001 and FR-002 remain <i>open</i> and are verified at bring-up by resistor substitution and then tap water —
+  which is where their verification method always pointed, and is exactly what the four sessions were trying to
+  short-circuit.</p>
+</div>
+<p class="note">
+  Condensed view for review and for the video script. It adds nothing to the record and decides nothing. Where it
+  disagrees with <code>docs/00-project-overview/decision-journal.md</code>, that document governs — it is the one
+  that is appended to and never rewritten.
+</p>
+
+</td></tr></tbody>
+</table>
+
+</body>
+</html>

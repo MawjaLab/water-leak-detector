@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>MawjaLab — A1 Water Leak Detector — كيف تعمل الدائرة</title>
+<style>
+  :root{
+    --paper:#FAFAF7; --ink:#22262B; --copper:#B85C1F; --grey:#9AA0A6;
+    --rule:#D8D4CC; --surface:#F2EFEA;
+  }
+  @page{ size:A4; margin:15mm 14mm 18mm 14mm; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"IBM Plex Sans Arabic","Noto Kufi Arabic",sans-serif;
+    font-weight:400; font-size:9pt; line-height:1.75;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  /* Latin technical terms and values: isolated LTR runs, no invisible bidi marks */
+  .en{ direction:ltr; unicode-bidi:isolate; font-family:"IBM Plex Sans",sans-serif; }
+  .v{ direction:ltr; unicode-bidi:isolate; font-family:"IBM Plex Mono",monospace;
+      font-size:0.93em; }
+
+  .brandbar{ display:flex; align-items:center; justify-content:space-between;
+             border-bottom:2px solid var(--copper); padding-bottom:6px; margin-bottom:14px; }
+  .lockup{ display:flex; align-items:center; gap:9px; direction:ltr; }
+  .lockup svg{ width:34px; height:auto; display:block; }
+  .word{ font-family:"IBM Plex Sans",sans-serif; font-size:14pt; font-weight:700; }
+  .word .lab{ color:var(--copper); }
+  .arname{ font-size:11pt; color:var(--grey); }
+
+  h1{ font-size:17pt; font-weight:700; margin:0 0 4px; line-height:1.5; }
+  .sub{ color:var(--grey); font-size:8.8pt; margin:0 0 13px; line-height:1.7; }
+  .sub b{ color:var(--ink); font-weight:600; }
+
+  h2{ font-size:11.5pt; font-weight:700; margin:17px 0 7px;
+      border-bottom:1px solid var(--rule); padding-bottom:4px;
+      break-after:avoid; page-break-after:avoid; break-inside:avoid; }
+  h2 .n{ color:var(--grey); font-weight:400; margin-left:9px;   /* RTL: gap faces the text */
+         font-family:"IBM Plex Mono",monospace; font-size:9pt;
+         direction:ltr; unicode-bidi:isolate; }
+  p{ margin:0 0 7px; }
+  b,strong{ font-weight:600; }
+  .lead{ font-size:9.6pt; }
+
+  table{ width:100%; border-collapse:collapse; margin:6px 0 10px; font-size:8.2pt; }
+  th{ text-align:start; font-weight:600; font-size:7.2pt;
+      color:var(--grey); border-bottom:1px solid var(--rule);
+      padding:3px 0 3px 7px; vertical-align:bottom; }
+  td{ padding:5px 0 5px 7px; border-bottom:1px solid #D8D4CC; vertical-align:top;
+      line-height:1.65; }
+  tr:last-child td{ border-bottom:none; }
+  th.num{ text-align:end; padding-inline-start:7px; }
+  td.num{ text-align:end; padding-inline-start:7px; white-space:nowrap;
+          direction:ltr; unicode-bidi:isolate; font-family:"IBM Plex Mono",monospace; }
+  .ref{ font-family:"IBM Plex Mono",monospace; font-weight:600; white-space:nowrap;
+        direction:ltr; unicode-bidi:isolate; }
+
+  /* resistors carry the copper mark — this document is about resistance */
+  .R{ color:var(--copper); font-weight:600; direction:ltr; unicode-bidi:isolate;
+      font-family:"IBM Plex Mono",monospace; }
+  .rbox{ break-inside:avoid; page-break-inside:avoid;
+         border-inline-start:3px solid var(--copper);
+         padding-inline-start:10px; margin:10px 0; }
+  .rbox h4{ font-size:9.4pt; font-weight:700; margin:0 0 4px; line-height:1.6; }
+  .rbox p{ margin:0 0 5px; }
+  .rbox p:last-child{ margin-bottom:0; }
+  .rbox .swing{ font-size:8pt; background:var(--surface); border-radius:3px;
+                padding:5px 8px; margin-top:6px; line-height:1.7; }
+
+  .group{ break-inside:avoid; page-break-inside:avoid; margin:0 0 6px; }
+  .ghead{ background:var(--surface); border:1px solid var(--rule); border-radius:3px;
+          padding:6px 10px; margin-bottom:7px; }
+  .ghead .gname{ font-size:10.4pt; font-weight:700; }
+  .ghead .gname .tag{ font-family:"IBM Plex Mono",monospace; font-size:7.6pt;
+                      color:var(--grey); font-weight:400; margin-inline-start:9px;
+                      direction:ltr; unicode-bidi:isolate; }
+  .ghead .gjob{ font-size:8.6pt; margin-top:2px; }
+
+  .callout{ border:1px solid var(--copper); border-radius:3px; background:#F2EFEA;
+            padding:8px 11px; margin:10px 0 12px; break-inside:avoid; }
+  .callout .cap{ font-size:7.4pt; font-weight:700; color:var(--copper); margin-bottom:4px; }
+  .callout p:last-child{ margin-bottom:0; }
+
+  .plain{ background:var(--surface); border-radius:3px; padding:8px 11px; margin:9px 0 11px;
+          break-inside:avoid; }
+  .plain .cap{ font-size:7.4pt; font-weight:700; color:var(--grey); margin-bottom:4px; }
+  .plain p:last-child{ margin-bottom:0; }
+
+  .eq{ direction:ltr; text-align:left; font-family:"IBM Plex Mono",monospace;
+       font-size:8.6pt; background:var(--surface);
+       border-radius:3px; padding:7px 10px; margin:7px 0 9px; break-inside:avoid; }
+
+  figure{ margin:8px 0 12px; break-inside:avoid; page-break-inside:avoid; }
+  figure svg{ width:100%; height:auto; display:block; direction:ltr; }
+  figcaption{ font-size:7.8pt; color:var(--grey); margin-top:5px; line-height:1.7; }
+
+  footer{ position:fixed; bottom:0; left:0; right:0; background:var(--paper);
+          font-size:7pt; color:var(--grey);
+          border-top:1px solid var(--rule); padding-top:3px;
+          display:flex; justify-content:space-between; }
+  footer .lat{ direction:ltr; font-family:"IBM Plex Sans",sans-serif; }
+</style>
+</head>
+<body>
+
+<footer>
+  <span>MawjaLab · A1 Water Leak Detector · كيف تعمل الدائرة · Rev 0.1 · 2026-08-11</span>
+  <span class="lat">mawjalab.com · hello@mawjalab.com</span>
+</footer>
+
+<div class="brandbar">
+  <div class="lockup">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 220" role="img" aria-label="MawjaLab">
+      <path d="M 45 110 H 68 C 86 18, 122 18, 142 110 C 162 202, 198 202, 216 110 L 216 40 H 290 V 180 H 364 V 110 H 387"
+            fill="none" stroke="#B85C1F" stroke-width="30" stroke-linecap="butt" stroke-linejoin="round"/>
+      <circle cx="36" cy="110" r="15.5" fill="none" stroke="#B85C1F" stroke-width="13"/>
+      <circle cx="396" cy="110" r="15.5" fill="none" stroke="#B85C1F" stroke-width="13"/>
+    </svg>
+    <span class="word">Mawja<span class="lab">Lab</span></span>
+  </div>
+  <span class="arname">موجة لاب</span>
+</div>
+
+<h1>كيف تعمل الدائرة — ووظيفة كل <span class="en">resistor</span> فيها</h1>
+<p class="sub">
+  <span class="en">A1 Water Leak Detector</span> · <span class="v">Rev 0.1</span> · <span class="v">2026-08-11</span> ·
+  ست مجموعات من المكوّنات، وثمانية <span class="en">resistors</span> ·
+  كل القيم <b>مُحاكاة (Simulated)</b> من <span class="v">SIM-02 … SIM-08g</span>، ولا شيء منها مقيس ·
+  وثيقة مرافقة لـ <span class="v">bom-detailed.pdf</span> وللـ <span class="en">schematic</span>
+</p>
+
+<p class="lead">
+  الـ <span class="en">BOM</span> يقول ماذا تشتري. وهذه الوثيقة تقول لماذا يوجد كل مكوّن، مجموعةً مجموعة وقطعةً قطعة —
+  ومعظم صفحاتها مخصّص للـ <span class="en">resistors</span> الثمانية، لأنها في هذه الدائرة ليست مكوّنات مساعدة، بل
+  <b>هي التصميم نفسه</b>. الـ <span class="en">transistors</span> الخمسة ليست إلا مفاتيح؛ أمّا كل عتبة، وكل تيار، وكل
+  قرار تتّخذه الدائرة، فتحدّده قيمة <span class="en">resistor</span>.
+</p>
+
+<div class="plain">
+  <div class="cap">ملاحظة عن اللغة</div>
+  <p>النص عربي، والمصطلحات التقنية تبقى بالإنجليزية ولا تُكتب بحروف عربية — هذه قاعدة من قواعد الهوية، وسببها عملي:
+  هذه هي الكلمات نفسها التي ستقرؤها في الـ <span class="en">datasheet</span> وفي <span class="en">KiCad</span>.
+  كذلك تبقى المعرّفات (<span class="v">R1</span>، <span class="v">Q4</span>، <span class="v">FR-001</span>) والقيم
+  والوحدات بالحروف اللاتينية، <b>ويبقى المخطّط في الصفحة التالية بالإنجليزية</b> لأن الرسومات والعناوين داخل الأدوات
+  الحقيقية إنجليزية.</p>
+</div>
+
+<h2><span class="n">1</span>الفكرة التي بُنيت عليها الدائرة كلها: الماء مقاومة، وليس مفتاحًا</h2>
+<p>
+  يبدو للوهلة الأولى أن كاشف التسرّب يحتاج إلى تلامس يُغلقه الماء. لكنه لا يعمل هكذا، والسبب هو أول ما يستحق التعليم
+  هنا: <b>الماء يوصّل الكهرباء، لكن توصيلًا رديئًا، وبمقدار متغيّر.</b> فماء الصنبور بين قطبين معدنيين هو
+  <span class="en">resistor</span> تعتمد قيمته على <span class="en">conductivity</span> الماء، وعلى مساحة المعدن
+  المبتلّة، وعلى ما يجري كيميائيًا عند سطح المعدن.
+</p>
+<p>
+  وعلى هذا الـ <span class="en">probe</span> تحديدًا، بقياس امتدّ على أربع جلسات: <b><span class="v">OL</span>
+  (دائرة مفتوحة) عند الجفاف، و<span class="v">13 … 79 kΩ</span> عند البلل.</b> ليست صفرًا، وليست
+  <span class="en">short</span>، بل مقاومة — ومقاومة لا نتحكّم في قيمتها الدقيقة تحكّمًا كاملًا.
+</p>
+<div class="callout">
+  <div class="cap">ولهذا صُمّمت الدائرة على هذا الشكل</div>
+  <p>كل ما يأتي بعد ذلك ينبع من هذه الحقيقة وحدها. فلو أعطى الماء <span class="en">short</span> نظيفًا لكان المشروع
+  مصباحًا ومفتاحًا لا أكثر. ولأن الماء يعطي مقاومة غير مؤكّدة، تحتاج الدائرة إلى ثلاثة أشياء: (أ) وسيلة
+  <b>لتحويل المقاومة إلى جهد</b>، (ب) وسيلة <b>لاتخاذ قرار عند عتبة</b> دون أن تتذبذب حين تقترب القيمة من العتبة،
+  (ج) <b><span class="en">current gain</span> كافٍ</b> للانتقال من ميكروأمبيرات القرار إلى مِلّي أمبيرات الصوت.
+  <b>وهذه الاحتياجات الثلاثة هي بالضبط المجموعات الثلاث الوسطى في الدائرة.</b></p>
+</div>
+
+<h2><span class="n">2</span>سلسلة الإشارة: ست مجموعات، والكمّية الفيزيائية تتغيّر عند كل حدّ</h2>
+<p>
+  أوضح طريقة لاستيعاب هذه الدائرة هي تتبّع <i>نوع</i> الكمّية التي تحملها الإشارة في كل مرحلة. فهي تبدأ مقاومةً وتنتهي
+  صوتًا، وكل مجموعة تؤدّي تحويلًا واحدًا فقط.
+</p>
+
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 586" direction="ltr" role="img"
+     aria-label="Signal chain: probe to buzzer in six groups">
+  <style>
+    .bx{ fill:#F2EFEA; stroke:#D8D4CC; stroke-width:1.4; }
+    .gn{ font:600 13px "IBM Plex Sans",sans-serif; fill:#22262B; }
+    .gp{ font:400 10.5px "IBM Plex Sans",sans-serif; fill:#22262B; }
+    .rr{ font:600 10.5px "IBM Plex Mono",monospace; fill:#B85C1F; }
+    .qt{ font:600 10px "IBM Plex Sans",sans-serif; fill:#22262B; letter-spacing:0.06em; }
+    .qv{ font:400 9.5px "IBM Plex Mono",monospace; fill:#9AA0A6; }
+    .arw{ stroke:#22262B; stroke-width:1.4; fill:none; }
+    .gtag{ font:400 9px "IBM Plex Mono",monospace; fill:#9AA0A6; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#22262B"/>
+    </marker>
+  </defs>
+
+  <rect class="bx" x="14" y="6" width="392" height="52" rx="3"/>
+  <text class="gn" x="28" y="26">Probe E1 / E2  +  J1</text>
+  <text class="gp" x="28" y="45">two bare conductors, 5.08 mm apart, that water bridges</text>
+  <text class="gtag" x="392" y="26" text-anchor="end">G1</text>
+  <line class="arw" x1="210" y1="58" x2="210" y2="86" marker-end="url(#a)"/>
+  <text class="qt" x="430" y="70">RESISTANCE</text>
+  <text class="qv" x="430" y="84">OL dry · 13…79 kΩ wet</text>
+
+  <rect class="bx" x="14" y="90" width="392" height="52" rx="3"/>
+  <text class="gn" x="28" y="110">Sense divider — <tspan class="rr">R1</tspan> 180 k <tspan class="gp">+ C1 100 n</tspan></text>
+  <text class="gp" x="28" y="129">turns an unknown resistance into a voltage the next stage can judge</text>
+  <text class="gtag" x="392" y="110" text-anchor="end">G2</text>
+  <line class="arw" x1="210" y1="142" x2="210" y2="170" marker-end="url(#a)"/>
+  <text class="qt" x="430" y="154">VOLTAGE</text>
+  <text class="qv" x="430" y="168">0.053 V dry · 1.016 V wet</text>
+
+  <rect class="bx" x="14" y="174" width="392" height="60" rx="3"/>
+  <text class="gn" x="28" y="194">Schmitt trigger — Q1 Q2 + <tspan class="rr">R2 R3 R4 R5</tspan></text>
+  <text class="gp" x="28" y="212">compares against a threshold, and refuses to change its mind near it</text>
+  <text class="gp" x="28" y="227">trigger 428 kΩ · release 700 kΩ</text>
+  <text class="gtag" x="392" y="194" text-anchor="end">G3</text>
+  <line class="arw" x1="210" y1="234" x2="210" y2="262" marker-end="url(#a)"/>
+  <text class="qt" x="430" y="246">A DECISION</text>
+  <text class="qv" x="430" y="260">0.48 V or 2.98 V</text>
+
+  <rect class="bx" x="14" y="266" width="392" height="52" rx="3"/>
+  <text class="gn" x="28" y="286">Pre-driver — Q3 Q5 Darlington + <tspan class="rr">R6</tspan> 220 k</text>
+  <text class="gp" x="28" y="305">multiplies a microamp decision into enough current to drive a switch</text>
+  <text class="gtag" x="392" y="286" text-anchor="end">G4</text>
+  <line class="arw" x1="210" y1="318" x2="210" y2="346" marker-end="url(#a)"/>
+  <text class="qt" x="430" y="330">CURRENT</text>
+  <text class="qv" x="430" y="344">µA in → 379 µA of base drive</text>
+
+  <rect class="bx" x="14" y="350" width="392" height="60" rx="3"/>
+  <text class="gn" x="28" y="370">High-side switch — <tspan class="rr">R7</tspan> 2.2 k, <tspan class="rr">R8</tspan> 4.7 k + Q4</text>
+  <text class="gp" x="28" y="388">connects the buzzer to the rail while losing as little voltage as possible</text>
+  <text class="gp" x="28" y="403">55 mV lost across Q4, worst case</text>
+  <text class="gtag" x="392" y="370" text-anchor="end">G5</text>
+  <line class="arw" x1="210" y1="410" x2="210" y2="438" marker-end="url(#a)"/>
+  <text class="qt" x="430" y="422">SWITCHED RAIL</text>
+  <text class="qv" x="430" y="436">2.234 V at the buzzer</text>
+
+  <rect class="bx" x="14" y="442" width="392" height="52" rx="3"/>
+  <text class="gn" x="28" y="462">Load — BZ1 active piezo indicator</text>
+  <text class="gp" x="28" y="481">makes its own tone from DC; needs no drive waveform</text>
+  <text class="gtag" x="392" y="462" text-anchor="end">G6</text>
+  <line class="arw" x1="210" y1="494" x2="210" y2="512" marker-end="url(#a)"/>
+  <text class="qt" x="430" y="504">SOUND</text>
+  <text class="qv" x="430" y="518">≈ 97 dB at the low corner</text>
+
+  <line x1="14" y1="530" x2="666" y2="530" stroke="#D8D4CC" stroke-width="1" stroke-dasharray="3 3"/>
+  <rect class="bx" x="14" y="542" width="392" height="34" rx="3" stroke-dasharray="4 3"/>
+  <text class="gn" x="28" y="562">Power — BT1 2×AA + D1 1N5817</text>
+  <text class="gtag" x="392" y="562" text-anchor="end">G0</text>
+  <text class="qv" x="430" y="558">not a stage — it feeds</text>
+  <text class="qv" x="430" y="571">every group above</text>
+</svg>
+<figcaption>سلسلة الإشارة من الأعلى إلى الأسفل، واللون النحاسي يميّز الـ <span class="en">resistors</span>.
+جهود العُقد <b>مُحاكاة</b> عند <span class="v">V_BAT = 3.0 V</span> و<span class="v">β = 40</span>
+(<span class="v">SIM-02</span>)؛ أمّا أرقام سلسلة القيادة فهي أسوأ حالة عند ركن <span class="v">2.5 V</span>
+(<span class="v">SIM-08g</span>). المخطّط بالإنجليزية عمدًا، كما تُكتب الرسومات في الأدوات الحقيقية.</figcaption>
+</figure>
+
+<h2><span class="n">3</span>مجموعةً مجموعة</h2>
+
+<div class="group">
+  <div class="ghead">
+    <div class="gname">مصدر الطاقة <span class="tag">G0 · BT1, D1</span></div>
+    <div class="gjob">توفير <span class="en">rail</span> للدائرة، والنجاة من تركيب البطارية بالمقلوب.</div>
+  </div>
+  <table>
+    <thead><tr><th style="width:9%">المكوّن</th><th style="width:18%">ما هو</th><th style="width:73%">وظيفته هنا</th></tr></thead>
+    <tbody>
+      <tr><td class="ref">BT1</td><td>حامل بطاريتَي <span class="v">AA</span>، بلا مفتاح</td><td><span class="v">3.0 V</span> اسميًا، و<b>لا يوجد مفتاح تشغيل</b> بقرار مقصود (<span class="v">D-005</span>): تركيب البطاريتين هو ما يشغّل الجهاز. هذا يحذف قطعة ويحذف معها نمط عطل — لكنه يجعل تركيب البطارية بالمقلوب فعلًا متوقّعًا من المستخدم، وهذا وحده هو سبب وجود <span class="v">D1</span>.</td></tr>
+      <tr><td class="ref">D1</td><td><span class="en">Schottky</span> نوع <span class="v">1N5817</span> على التوالي</td><td>حماية من عكس البطارية (<span class="v">D-007</span>). في الاتجاه الأمامي يمرّر التغذية و<b>يكلّف نحو <span class="v">210 mV</span></b>. وفي الاتجاه العكسي يحجب، فلا ترى الدائرة إلا تسريبًا مقداره نحو <span class="v">4 µA</span> عند <span class="v">3 V</span>، مقابل <span class="v">25 µA</span> تسحبها الدائرة أصلًا. واختير <span class="en">Schottky</span> لا <span class="en">silicon diode</span> لأن هبوط الأخير (<span class="v">0.6 V</span>) كان سيلتهم ميزانية الجهد المنخفض كلها.</td></tr>
+    </tbody>
+  </table>
+  <p><b>الـ <span class="en">rail</span> هو ما تشتغل عليه كل المجموعات الأخرى</b>، وهو ليس جهد البطارية، بل جهد
+  البطارية ناقص هبوط <span class="v">D1</span>. وهذا الفرق بالذات هو سبب وجود ما يسمّى في هذا المشروع
+  «ميزانية الـ <span class="v">34.4 mV</span>»: هبوط <span class="v">D1</span> يُدفع قبل أن يستفيد منه أي شيء آخر.</p>
+</div>
+
+<div class="group">
+  <div class="ghead">
+    <div class="gname">الـ <span class="en">probe</span> <span class="tag">G1 · E1, E2, J1</span></div>
+    <div class="gjob">تحويل وجود الماء إلى مقاومة.</div>
+  </div>
+  <table>
+    <thead><tr><th style="width:9%">المكوّن</th><th style="width:18%">ما هو</th><th style="width:73%">وظيفته هنا</th></tr></thead>
+    <tbody>
+      <tr><td class="ref">E1 E2</td><td>سلك نحاس مطليّ بالفضة، <span class="v">0.60 mm</span></td><td>سلكان متجاوران على شكل دبّوس شعر، المسافة بينهما <span class="v">5.08 mm</span>، وطول التقابل <span class="v">30 mm</span>، ويوضعان <b>مستلقيَين</b> لا عموديَّين. الماء الذي يجسر بينهما هو إشارة الدخل. والمعدن المبتلّ هو <b>الفضة</b>، وهذا مهمّ في حديث الـ <span class="en">electrolysis</span>: زوج <span class="v">Ag/AgCl</span> من أفضل الأزواج سلوكًا في هذا الباب.</td></tr>
+      <tr><td class="ref">J1</td><td><span class="en">screw terminal</span> بموضعين</td><td>يُدخل الـ <span class="en">probe</span> إلى اللوحة ويسمح باستبداله. ولأن العقدة خلفه تعمل عند <span class="v">180 kΩ</span>، فإن <b>أي تسريب عبر هذا الموصّل لا يمكن تمييزه عن الماء</b> — ولهذا فإن نظافة اللوحة متطلّب حقيقي لا مجرد ترتيب.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="group">
+  <div class="ghead">
+    <div class="gname">مقسّم القياس <span class="tag">G2 · R1 (Rpart), C1 (Csense)</span></div>
+    <div class="gjob">تحويل مقاومة مجهولة إلى جهد — وهو التحويل الذي بُنيت عليه الدائرة كلها.</div>
+  </div>
+  <p>الـ <span class="en">rail</span> والـ <span class="en">probe</span> و<span class="R">R1</span> يشكّلون
+  <span class="en">voltage divider</span>. الـ <span class="en">probe</span> هو الطرف العلوي، و<span class="R">R1</span>
+  هو الطرف السفلي، فيكون الجهد عند عقدة القياس:</p>
+  <div class="eq">V(sense) = V(rail) &times; R1 / (R_probe + R1)</div>
+  <p>عند الجفاف تكون <span class="v">R_probe</span> لا نهائية عمليًا، فتستقرّ العقدة قرب الأرضي —
+  <b><span class="v">0.053 V</span></b> في المحاكاة. وعند البلل تهبط <span class="v">R_probe</span> فيرتفع الجهد: عند
+  <span class="v">100 kΩ</span> يبلغ <b><span class="v">1.016 V</span></b>. هذا هو التحويل كله. وكل ما بعد هذه النقطة
+  صار مسألة جهد لا مسألة مقاومة.</p>
+</div>
+
+<div class="rbox">
+  <h4><span class="R">R1</span> — <span class="v">Rpart</span>، <span class="v">180 kΩ</span> · الـ <span class="en">resistor</span> الذي يقرّر ما الذي يُعدّ «بللًا»</h4>
+  <p><b>ما الذي تضبطه قيمته.</b> موضع العتبة <i>بدلالة مقاومة الـ <span class="en">probe</span></i>. فالـ
+  <span class="en">Schmitt</span> يتبدّل عند جهد ثابت، ودور <span class="R">R1</span> هو ترجمة ذلك الجهد إلى كمّية ماء.
+  قيمة أكبر لـ <span class="R">R1</span> تعني بلوغ العتبة عند مقاومة <i>أعلى</i> للـ <span class="en">probe</span>،
+  أي حساسية أعلى. وقيمة أصغر تعني حساسية أقل.</p>
+  <p><b>ولماذا <span class="v">180 kΩ</span> وليس أكثر.</b> هذه أكثر قيمة تستحق التعليم في الدائرة، لأنها
+  <b>تغيّرت بعد أول محاكاة</b>. فقد اختارت <span class="v">SIM-01</span> قيمة <span class="v">620 kΩ</span> بحساب
+  المقسّم وحده، سعيًا إلى أكبر فصل جهدي بين نقطتَي المرجع. ثم ركّبت <span class="v">SIM-02</span> طبقة الـ
+  <span class="en">Schmitt</span> فتبيّن أن <span class="R">R1</span> لا يضبط الحساسية فقط، بل <b>يثبّت أيضًا جهد
+  العتبة، وذلك الجهد ينتقل أثره حتى مستوى الخرج المنخفض</b>. وعتبة من فئة <span class="v">620 kΩ</span> تضع خرج الـ
+  <span class="en">Schmitt</span> «المنخفض» قرب <span class="v">1.3 V</span>، وهو ما لا يعتبره أي
+  <span class="en">driver</span> مرجعُه الأرضي إطفاءً. والنزول إلى <span class="v">180 kΩ</span> يكلّف نحو
+  <span class="v">25 %</span> من الفصل الجهدي، ويشتري خرجًا تستطيع الطبقة التالية استعماله فعلًا.</p>
+  <div class="swing"><b>الدرس الذي يستحق الحفظ:</b> قد يكون اختيار <span class="en">resistor</span> صحيحًا لطبقة واحدة
+  وخاطئًا للدائرة. <span class="R">R1</span> لم يُحدَّد بالمقسّم، بل بما تحتاجه <i>الطبقة التي تليه</i>.</div>
+</div>
+
+<div class="rbox" style="border-inline-start-color:#D8D4CC">
+  <h4>C1 — <span class="v">Csense</span>، <span class="v">100 nF</span> · ليس <span class="en">resistor</span>، لكنه من هذه المجموعة</h4>
+  <p>العقدة عالية الممانعة تلتقط ضجيج الشبكة. و<span class="v">C1</span> يصرفه أرضًا: يشتري
+  <b>خفضًا بمقدار <span class="v">5×</span></b> في الالتقاط، والأهم أنه يضمن <b>انتقالًا واحدًا نظيفًا في الخرج</b> عند
+  كل مستوى اضطراب جُرّب — فبدونه تُنتج الدائرة انتقالات متعدّدة متى بلغ الالتقاط <span class="v">2 µA</span>. وثمنه
+  <span class="v">2.9 ms</span> من زمن الاستجابة، أي <span class="v">0.3 %</span> من ميزانية الثانية الواحدة، مع إزاحة
+  العتبات بأقل من <span class="v">2 %</span>.</p>
+  <p><b>أبقِ مكانه على اللوحة حتى لو تبيّن أن بيئتك هادئة.</b> فمكان غير مأهول لا يكلّف شيئًا، أمّا مكان مفقود فلا
+  يمكن إضافته بعد تصنيع اللوحة.</p>
+</div>
+
+<div class="group">
+  <div class="ghead">
+    <div class="gname">العتبة — <span class="en">emitter-coupled Schmitt trigger</span> <span class="tag">G3 · Q1, Q2, R2, R3, R4, R5</span></div>
+    <div class="gjob">اتخاذ القرار، ثم التمسّك به بينما يتأرجح الدخل قرب العتبة.</div>
+  </div>
+  <p>يتشارك اثنان من الـ <span class="en">transistors</span> في <span class="en">emitter resistor</span> واحد. قاعدة
+  <span class="v">Q1</span> هي عقدة القياس، وقاعدة <span class="v">Q2</span> عند مرجع ثابت يضبطه مقسّم. والذي تعلو قاعدته
+  يأخذ تيار الـ <span class="en">emitter</span> المشترك — فالزوج إذن <span class="en">comparator</span>. والحيلة التي
+  تجعله <span class="en">Schmitt</span> هي أن <b>تيار مجمّع <span class="v">Q1</span> يمرّ في الـ
+  <span class="en">resistor</span> نفسه الذي يولّد مرجع <span class="v">Q2</span></b>، فيُبعد التبدّلُ العتبةَ عن الدخل.
+  وهذه <span class="en">positive feedback</span>، وهي مصدر الـ <span class="en">hysteresis</span>.</p>
+  <p>والنتيجة في هذه الدائرة: <b>تشغيل عند <span class="v">428 kΩ</span> من مقاومة الـ <span class="en">probe</span>،
+  وإطلاق عند <span class="v">700 kΩ</span></b> — بنسبة <span class="v">1.64</span>. أي أن الماء يجب أن يجفّ بقدر ملموس
+  دون نقطة التشغيل قبل أن يسكت الإنذار، وهذا ما يمنع الـ <span class="en">buzzer</span> من التقطّع مع اتّساع البِركة.</p>
+</div>
+
+<div class="rbox">
+  <h4><span class="R">R2</span> — <span class="v">Rc1</span>، <span class="v">470 kΩ</span> و<span class="R">R3</span> — <span class="v">Rb</span>، <span class="v">300 kΩ</span> · مقسّم المرجع</h4>
+  <p><b>ما الذي تضبطه قيمتهما.</b> جهد قاعدة <span class="v">Q2</span>، ومنه العتبة التي تُقارَن بها عقدة القياس. ودون
+  تحميل يضعان العقدة عند <span class="v">R3/(R2+R3) = 39 %</span> من الـ <span class="en">rail</span>؛ ومع تحميل تيار
+  قاعدة <span class="v">Q2</span> تُقاس <b><span class="v">0.977 V</span></b> في حالة الجفاف. والفرق بين هذين الرقمين
+  <i>هو</i> تيار القاعدة، مرئيًّا.</p>
+  <p><b>ولماذا قيمتان بهذا الكبر.</b> هذه السلسلة موصولة على البطارية دائمًا، فتيارها يُدفع أربعًا وعشرين ساعة في اليوم:
+  <span class="v">470 k + 300 k</span> تسحب <b><span class="v">3.3 µA</span></b>. ولو صغّرناهما عشر مرّات لحصلنا على
+  مرجع أمتن بثمن <span class="v">33 µA</span> — أي أكثر من ميزانية الاستهلاك الساكن كلها التي تحقّقها الدائرة فعلًا.</p>
+  <p><b>وما ثمن هذا البخل.</b> إن الـ <span class="v">3.3 µA</span> نفسها هي كل تيار القاعدة المتاح لتبديل
+  <span class="v">Q2</span>. وهذا هو التوتّر المركزي في الدائرة كلها: <b>المقاومة العالية توفّر البطارية وتجوّع
+  القيادة</b> — والفاتورة تصل عند <span class="R">R4</span>.</p>
+</div>
+
+<div class="rbox">
+  <h4><span class="R">R4</span> — <span class="v">Rc2</span>، <span class="v">150 kΩ</span> · حِمل مجمّع <span class="v">Q2</span>، والقيمة التي تثبّت الخرج «المنخفض»</h4>
+  <p><b>ما الذي تضبطه.</b> مدى إشباع <span class="v">Q2</span>، ومنه مقدار انخفاض خرج الـ <span class="en">Schmitt</span>.
+  فمستوى الخرج المنخفض هو جهد الـ <span class="en">emitter</span> زائد هبوط <span class="v">Q2</span> بين المجمّع
+  والباعث، ولا يقترب من الأرضي إلا إذا <i>أُشبع</i> <span class="v">Q2</span> — وإشباعه يكلّف تيار قاعدة يجب أن توفّره
+  سلسلة الـ <span class="v">3.3 µA</span>.</p>
+  <p><b>المسح، ولماذا فازت <span class="v">150 kΩ</span>.</b> مُسحت هذه القيمة وحدها عبر أربعة مرشّحين، فحسمت ثلاثة
+  أمور دفعةً واحدة:</p>
+  <table>
+    <thead><tr><th style="width:12%" class="num">R4</th><th style="width:24%">الخرج المنخفض</th><th style="width:22%">تشتّت نقطة التشغيل مع β</th><th style="width:21%">نسبة الـ hysteresis</th><th style="width:21%" class="num">الاستهلاك الساكن</th></tr></thead>
+    <tbody>
+      <tr><td class="num">82 kΩ</td><td><span class="v">1.28 V</span> — يبقى <span class="v">Q2</span> في المنطقة النشطة</td><td class="num">10.4 %</td><td class="num">1.73</td><td class="num">25.1 µA</td></tr>
+      <tr><td class="num">110 kΩ</td><td><span class="v">0.70 V</span></td><td class="num">7.8 %</td><td class="num">1.73</td><td class="num">25.1 µA</td></tr>
+      <tr><td class="num"><b>150 kΩ</b></td><td><b><span class="v">0.48 V</span> — يُشبَع <span class="v">Q2</span></b></td><td class="num"><b>1.7 %</b></td><td class="num">1.64</td><td class="num"><b>21.2 µA</b></td></tr>
+      <tr><td class="num">220 kΩ</td><td><span class="v">0.36 V</span></td><td class="num">0.2 %</td><td><span class="v">1.44</span> — دون الحدّ الإرشادي</td><td class="num">16.7 µA</td></tr>
+    </tbody>
+  </table>
+  <div class="swing"><b>اقرأ العمود الثاني في مقابل الثالث.</b> إشباع <span class="v">Q2</span> لا يخفض الخرج فحسب، بل
+  يجعل مستوى الخرج <b>مستقلًّا عن كسب الـ <span class="en">transistor</span></b>، وهذا هو ما يُسقِط حساسية نقطة التشغيل
+  لـ β من <span class="v">10.4 %</span> إلى <span class="v">1.7 %</span>. قيمة <span class="en">resistor</span> واحدة
+  اشترت دائرة لا تكاد تبالي بأيّ <span class="en">transistor</span> تلحمه فيها. والمضيّ أبعد
+  (<span class="v">220 kΩ</span>) يبدأ بدفع الثمن من الـ <span class="en">hysteresis</span>، ولهذا توقّف المسح عند ما
+  توقّف عنده.</div>
+</div>
+
+<div class="rbox">
+  <h4><span class="R">R5</span> — <span class="v">Re</span>، <span class="v">24 kΩ</span> · مقاومة الباعث المشتركة، ومصدر الـ <span class="en">hysteresis</span></h4>
+  <p><b>ما الذي تفعله.</b> هي العنصر الذي يتشاركه الـ <span class="en">transistors</span>، والمشاركة هي ما يجعل الزوج
+  متجدّدًا. وتستقرّ عقدة الباعث عند <b><span class="v">0.424 V</span></b> جفافًا و<b><span class="v">0.431 V</span></b>
+  بللًا — أي إنها لا تكاد تتحرّك، لأن الـ <span class="en">transistor</span> الموصِّل يمسكها عند هبوط
+  <span class="en">base–emitter</span> واحد تحت قاعدته. و<span class="R">R5</span> تضبط مقدار التيار الذي تحمله تلك
+  العقدة، ومنه قوة إبعاد الـ <span class="en">transistor</span> الموصِّل للعتبة عن الدخل.</p>
+  <p><b>وما الذي تشتريه قيمتها.</b> الـ <span class="en">hysteresis</span>: <b><span class="v">165 mV</span> عند عقدة
+  القياس</b>، وهي التي تصير الفجوة <span class="v">428 kΩ / 700 kΩ</span> بدلالة مقاومة الـ <span class="en">probe</span>.
+  فقيمة أصغر ترفع تيار الباعث فتُحدّ التبدّل لكنها تستهلك بطارية أكثر؛ وقيمة أكبر تضيّق الـ
+  <span class="en">hysteresis</span> حتى يصير متطلّب منع التقطّع (<span class="v">FR-005</span>) في خطر.</p>
+  <p>و<span class="R">R5</span> هي أيضًا صاحبة أعلى تبديد في أسوأ حالة ضمن مجموعة التيار المنخفض —
+  <b><span class="v">454 µW</span></b> مقابل قطعة بتصنيف <span class="v">250 mW</span>، أي أقل من تصنيفها بـ
+  <span class="v">550×</span>.</p>
+</div>
+
+<div class="plain">
+  <div class="cap">والـ transistors، إتمامًا للصورة</div>
+  <p><b><span class="v">Q1</span> (<span class="v">2N3904</span>)</b> هو جانب الدخل: قاعدته عقدة القياس.
+  و<b><span class="v">Q2</span> (<span class="v">2N3904</span>)</b> هو جانب المرجع وهو الخرج. في حالة الجفاف
+  <b>يوصّل <span class="v">Q2</span></b> (<span class="v">16.7 µA</span>، مُشبَعًا عند <span class="v">58 mV</span>)
+  ويكون الخرج منخفضًا؛ وفي حالة البلل <b>يوصّل <span class="v">Q1</span></b> ويرتفع الخرج. ولا يهمّ كسب أيّ منهما
+  كثيرًا، وهذا مقصود: نقطة التشغيل تتحرّك <span class="v">1.7 %</span> عبر مدى <span class="v">7.5×</span> من β، وهي
+  الخاصية التي اختيرت <span class="R">R4</span> من أجلها.</p>
+</div>
+
+<div class="group">
+  <div class="ghead">
+    <div class="gname">طبقة القيادة الأولى — <span class="en">Darlington pair</span> <span class="tag">G4 · Q3, Q5, R6</span></div>
+    <div class="gjob">تحويل قرار اتُّخذ بالميكروأمبير إلى تيار يكفي لتشغيل مفتاح.</div>
+  </div>
+  <p>خرج الـ <span class="en">Schmitt</span> لا يعطي إلا ميكروأمبيرات قليلة — فهو عقدة يسحبها
+  <span class="v">150 kΩ</span> إلى الأعلى. والـ <span class="en">buzzer</span> يحتاج مِلّي أمبيرات. والـ
+  <span class="en">Darlington pair</span> (اثنان من الـ <span class="en">transistors</span>، الأول يغذّي قاعدة الثاني) يضرب كسبيهما،
+  وهو أرخص طريقة لعبور هذه الفجوة دون إضافة <span class="en">IC</span>.</p>
+</div>
+
+<div class="rbox">
+  <h4><span class="R">R6</span> — <span class="v">Rbe</span>، <span class="v">220 kΩ</span> · الـ <span class="en">resistor</span> الذي تفشل معه القاعدة الشائعة</h4>
+  <p><b>الدور في الكتب.</b> <span class="en">resistor</span> من العقدة الوسطى للـ <span class="en">Darlington</span>
+  إلى الأرضي، يصرّف تسريب الـ <span class="en">transistor</span> الأول كي لا يشغّل الثاني. والنصيحة المعتادة:
+  <i>اجعله صغيرًا ليصرّف التسريب بسرعة.</i></p>
+  <p><b>ولماذا تلك النصيحة خاطئة هنا.</b> لأنها تفترض <span class="en">driver</span> عنده مِلّي أمبيرات فائضة. وهذا
+  عنده ميكروأمبيرات. فـ <span class="R">R6</span> صغيرة كانت ستسرق قيادةً لا تحتملها الميزانية. ولذلك جُعل
+  <span class="R">R6</span> <b>كبيرًا</b>، وهو يكسب قوته بطريقة ثانية: في حالة السكون يعمل
+  <b><span class="en">emitter degeneration</span></b> لـ <span class="v">Q3</span> — إذ إن التيار دون العتبة الذي
+  يدفعه مستوى الخرج غير الصفري تمامًا إلى قاعدة <span class="v">Q3</span> يولّد على <span class="R">R6</span> جهدًا
+  يُطرح من جهد <span class="en">base–emitter</span> الخاص به، فيخنق ذلك التيار <i>أُسّيًّا</i>. فيتحسّن تيار السكون
+  وقيادة حالة الإنذار معًا كلّما كبر <span class="R">R6</span>، وهذا غير معتاد، ولهذا مُسح ولم يُفترض.</p>
+  <p><b>ومع ذلك يؤدّي وظيفة التسريب:</b> تسريب مجمّع نموذجي مقداره <span class="v">50 nA</span> لا يولّد على
+  <span class="v">220 kΩ</span> إلا <span class="v">11 mV</span> — وهو بعيد جدًا عن التشغيل. وهذا الجزء
+  <b>محسوب (Calculated)</b> من رقم في الـ <span class="en">datasheet</span> لا مُحاكى: فنموذج الـ
+  <span class="en">transistor</span> لا يحمل حدّ تسريب أصلًا.</p>
+  <div class="swing"><b>الدرس الذي يستحق الحفظ:</b> كل قاعدة عملية تحمل افتراضاتها صامتة. «<span class="en">resistor</span>
+  صغير للتصريف» نصيحة صحيحة لـ <span class="en">driver</span> عنده تيار فائض، وخاطئة هنا — والسبيل الوحيد لاكتشاف ذلك
+  كان مسح القيمة وقراءة ما حدث فعلًا.</div>
+</div>
+
+<div class="group">
+  <div class="ghead">
+    <div class="gname">المفتاح العلوي — <span class="en">high-side switch</span> <span class="tag">G5 · R7, R8, Q4</span></div>
+    <div class="gjob">وصل الـ <span class="en">buzzer</span> بالـ <span class="en">rail</span> مع إهدار أقل قدر ممكن من البطارية.</div>
+  </div>
+  <p>وُجدت هذه المجموعة بسبب إخفاق. فالتصميم الأول وضع الـ <span class="en">buzzer</span> <i>تحت</i> الـ
+  <span class="en">Darlington</span>، مفتوحًا إلى الأرضي. وهذا يعمل كهربائيًا، لكن أرضية إشباع الـ
+  <span class="en">Darlington</span> مع هبوط <span class="v">D1</span> كانت تنفق نحو <b><span class="v">0.97 V</span></b>
+  من تغذية <span class="v">3 V</span> قبل أن يرى الـ <span class="en">buzzer</span> شيئًا — ولا يوجد
+  <span class="en">datasheet</span> لأي <span class="en">buzzer</span> يصلح مشكلةً في الـ <span class="en">driver</span>.
+  ونقلُ المفتاح إلى <b>الجانب العلوي</b>، كـ <span class="en">PNP</span> بين الـ <span class="en">rail</span> والحِمل،
+  استعاد <b><span class="v">0.65 V</span></b>. وهذا ما وضع ركن التغذية الصالح عند <span class="v">2.5 V</span> بدل نحو
+  <span class="v">3.0 V</span>.</p>
+  <p>ويُشغَّل الـ <span class="en">PNP</span> بسحب قاعدته <i>دون</i> باعثه. والـ <span class="en">Darlington</span> هو
+  من يسحبها، عبر <span class="R">R7</span>؛ بينما يمسكها <span class="R">R8</span> عاليةً حين يكون الـ
+  <span class="en">Darlington</span> مطفأً.</p>
+</div>
+
+<div class="rbox">
+  <h4><span class="R">R7</span> — <span class="v">Rb3</span>، <span class="v">2.2 kΩ</span> · تضبط قوة تشغيل المفتاح</h4>
+  <p><b>ما الذي تضبطه.</b> تيار قاعدة <span class="v">Q4</span> — <b><span class="v">379 µA</span></b> عند أسوأ ركن،
+  مقابل تيار مجمّع <span class="v">3.2 mA</span>، أي كسب مفروض نحو <span class="v">7</span>. وهذا إشباع عميق عن قصد:
+  فكلّما قُيد <span class="v">Q4</span> بقوة أكبر انخفض هبوطه بين المجمّع والباعث، وذلك الهبوط يُقتطع مباشرة من جهد الـ
+  <span class="en">buzzer</span>.</p>
+  <p><b>والحساسية في رقم واحد:</b></p>
+  <div class="eq">dI_base / dV_floor = &minus;1 / R7 = &minus;455 µA per volt</div>
+  <p>أي كم من القيادة يُفقد إن كانت أرضية الـ <span class="en">Darlington</span> أعلى مما في النموذج. ويمكن للقيادة أن
+  تهبط من <span class="v">379 µA</span> إلى نحو <span class="v">40 µA</span> قبل أن يصير الإشباع في خطر حقيقي —
+  <b>أي إن الأرضية قد تكون أسوأ من النموذج بـ <span class="v">0.75 V</span> والدائرة تظلّ تعمل.</b> وهذه الحسبة وحدها
+  حوّلت قلقًا مفتوحًا إلى هامش.</p>
+  <p><b>ولماذا <span class="v">2.2 kΩ</span> لا <span class="v">1 kΩ</span>.</b> اختيرت <span class="v">1 kΩ</span>
+  أولًا لميزة أظهرتها عند <span class="v">2.0 V</span> — وهو جهد تبيّن أن التصميم لا يعمل عنده أصلًا. وبإعادة التشغيل
+  عند الركن الموجود فعلًا، تبلغ <span class="v">2.2 kΩ</span> الركنَ نفسه بتيار إنذار <b>أقل بنسبة
+  <span class="v">13–15 %</span></b>. و<span class="R">R7</span> هي أيضًا صاحبة أعلى تبديد على اللوحة:
+  <b><span class="v">4.95 mW</span></b> في أسوأ حالة، أي أقل من تصنيفها بـ <span class="v">50×</span>.</p>
+</div>
+
+<div class="rbox">
+  <h4><span class="R">R8</span> — <span class="v">Reb</span>، <span class="v">4.7 kΩ</span> · خط الدفاع ضد الإنذار الكاذب</h4>
+  <p><b>العطل الذي يمنعه.</b> الـ <span class="en">high-side PNP</span> يضرب كل ما يتسرّب إلى قاعدته في كسبه هو. فلو
+  تُرك وشأنه، صارت ميكروأمبيرات قليلة من تيار إطفاء الطبقة السابقة <b>إنذارًا كاذبًا مسموعًا</b> — أي كاشف تسرّب يصرخ
+  بلا سبب. و<span class="R">R8</span> يقع بين باعث <span class="v">Q4</span> وقاعدته فيمتصّ ذلك التيار قبل أن يولّد
+  جهدًا كافيًا لتشغيل <span class="v">Q4</span>.</p>
+  <p><b>وكم يبلغ هامشه.</b> عبر <span class="v">180</span> تشغيلة أركان داخل مدى التشغيل، بلغ أسوأ جهد
+  <span class="en">base–emitter</span> في حالة الجفاف <b><span class="v">5.871 mV</span></b> مقابل عتبة تشغيل تقارب
+  <span class="v">500 mV</span> — أي <b><span class="v">85×</span></b>. وتحت مدى التشغيل، عند
+  <span class="v">2.0 V</span>، يصير الرقم نفسه <span class="v">232 mV</span>، أي <span class="v">2.2×</span>. وكلاهما
+  مذكور مع نقطة تشغيله، لأن الهامش بلا نقطة تشغيل ليس هامشًا.</p>
+  <div class="swing"><b>قاعدة الاستبدال غير البديهية.</b> لا يجوز إعادة تقييم <span class="R">R7</span> و<span class="R">R8</span>
+  <b>كلٍّ على حدة</b> — فهما نسبة، والمنطقة المتحقَّق منها هي <span class="v">R7 ≤ 2.2 kΩ</span> مع
+  <span class="v">R8</span> بين <span class="v">2.2 kΩ</span> و<span class="v">4.7 kΩ</span>. أمّا
+  <span class="v">R8</span> عند <span class="v">10 kΩ</span> وعند <span class="v">22 kΩ</span> فكلاهما يُنتج إنذارات
+  كاذبة. وقد كانت هناك قاعدة مكتوبة تبدو آمنة — «اجعل <span class="v">R8</span> خمسة أضعاف <span class="v">R7</span>
+  على الأقل» — <i>وكانت سترفض الزوج الذي نجح في <span class="v">360</span> تشغيلة أركان</i>؛ إذ كانت تنبّؤًا كُتب قبل
+  تجميد القيم، وقد صُحّحت الآن في وثائق التصميم.</div>
+</div>
+
+<div class="plain">
+  <div class="cap">Q4 و BZ1 — آخر قطعتين</div>
+  <p><b><span class="v">Q4</span> (<span class="v">2N3906</span>)</b> هو المفتاح نفسه، وهو القطعة الوحيدة التي يُقتطع
+  جهد إشباعها مباشرة من ميزانية الإنذار: <span class="v">55 mV</span> في النموذج مقابل حدّ
+  <span class="v">89.5 mV</span>. و<b><span class="v">BZ1</span></b> هو <span class="en">active piezo indicator</span>
+  — يحمل مذبذبه داخله، فيكفيه جهد مستمر ليصدر نغمة ولا يحتاج إلى موجة قيادة. ويرى
+  <b><span class="v">2.234 V</span></b> عند أسوأ ركن مقابل حدّ أدنى <span class="v">2.0 V</span>، وهذه هي الـ
+  <span class="v">234 mV</span> من الهامش التي تدور حولها قصة الجهد المنخفض كلها.</p>
+</div>
+
+<h2><span class="n">4</span>الـ <span class="en">resistors</span> الثمانية في صفحة واحدة</h2>
+<table>
+  <thead><tr><th style="width:7%">المرجع</th><th style="width:9%" class="num">القيمة</th><th style="width:11%">المجموعة</th><th style="width:35%">ما الذي تضبطه قيمته</th><th style="width:19%">إن كبّرته</th><th style="width:19%">إن صغّرته</th></tr></thead>
+  <tbody>
+    <tr><td class="ref R">R1</td><td class="num">180 k</td><td>القياس</td><td>مقدار الماء الذي يُعدّ تسرّبًا — يحوّل مقاومة الـ <span class="en">probe</span> إلى جهد القياس</td><td>حساسية أعلى، لكنه يرفع جهد العتبة ومعه الخرج «المنخفض»</td><td>حساسية أقل، وإهدار للمدى المفيد للمقسّم</td></tr>
+    <tr><td class="ref R">R2</td><td class="num">470 k</td><td>Schmitt</td><td>النصف العلوي من مقسّم المرجع، ومع <span class="R">R3</span> يضبط العتبة</td><td>استهلاك ساكن أقل، ومرجع أضعف</td><td>مرجع أمتن، وتيار أكبر يُحرق على مدار الساعة</td></tr>
+    <tr><td class="ref R">R3</td><td class="num">300 k</td><td>Schmitt</td><td>النصف السفلي من المقسّم — والنسبة <span class="v">R3/(R2+R3)</span> هي العتبة</td><td>يرفع العتبة</td><td>يخفض العتبة</td></tr>
+    <tr><td class="ref R">R4</td><td class="num">150 k</td><td>Schmitt</td><td>حِمل مجمّع <span class="v">Q2</span> — إشباعه من عدمه، ومنه الخرج المنخفض <i>و</i> الاستقلال عن β</td><td>خرج «منخفض» أدنى، لكن الـ <span class="en">hysteresis</span> يبدأ بالاختفاء</td><td>يخرج <span class="v">Q2</span> من الإشباع: الخرج يصعد إلى <span class="v">1.3 V</span> وحساسية الكسب تقفز <span class="v">6×</span></td></tr>
+    <tr><td class="ref R">R5</td><td class="num">24 k</td><td>Schmitt</td><td>مقاومة الباعث المشتركة — تضبط تيار الباعث ومنه عرض الـ <span class="en">hysteresis</span></td><td><span class="en">hysteresis</span> أضيق، وخطر تقطّع</td><td><span class="en">hysteresis</span> أوسع، وتيار أكبر</td></tr>
+    <tr><td class="ref R">R6</td><td class="num">220 k</td><td>القيادة الأولى</td><td>تصريف الـ <span class="en">Darlington</span> <i>و</i> الـ <span class="en">degeneration</span> في السكون — يحفظ حالة الإطفاء دون سرقة القيادة</td><td>أفضل في الأمرين، إلى أن يضعف تصريف التسريب</td><td>يسرق تيار قاعدة لا تحتمله الميزانية</td></tr>
+    <tr><td class="ref R">R7</td><td class="num">2.2 k</td><td>المفتاح</td><td>قيادة قاعدة <span class="v">Q4</span> — <span class="v">379 µA</span>، بكسب مفروض ≈ <span class="v">7</span>، ومنه هبوط إشباع <span class="v">Q4</span></td><td>تيار إنذار أقل، وإشباع أضعف</td><td>إشباع أقوى، وتيار أكبر يُحرق أثناء الإنذار</td></tr>
+    <tr><td class="ref R">R8</td><td class="num">4.7 k</td><td>المفتاح</td><td>يُبقي <span class="v">Q4</span> مطفأً — يمتصّ تسريب الطبقة السابقة قبل أن يشغّل المفتاح</td><td><b>إنذارات كاذبة</b> — <span class="v">10 k</span> و<span class="v">22 k</span> كلاهما يفشل</td><td>يسرق قيادة حالة التشغيل من <span class="R">R7</span></td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">5</span>الحالتان، بالتفصيل</h2>
+<p>كل عقدة في القسم منخفض التيار، <b>مُحاكاة</b> عند <span class="v">V_BAT = 3.0 V</span> و<span class="v">β = 40</span>.
+هذا هو الجدول الذي تُمسك أمامه المجسّ عند الـ <span class="en">bring-up</span> — وهو أول اختبار حقيقي لصحّة النموذج.</p>
+<table>
+  <thead><tr><th style="width:24%">الحالة</th><th class="num" style="width:13%">V(sense)</th><th class="num" style="width:13%">V(b2)</th><th class="num" style="width:13%">V(ve)</th><th class="num" style="width:13%">V(out)</th><th style="width:24%">الموصِّل</th></tr></thead>
+  <tbody>
+    <tr><td><b>جفاف</b> — الـ <span class="en">probe</span> عند <span class="v">10 MΩ</span></td><td class="num">0.053 V</td><td class="num">0.977 V</td><td class="num">0.424 V</td><td class="num">0.482 V</td><td><span class="v">Q2</span> — <span class="v">16.7 µA</span>، مُشبَع عند <span class="v">58 mV</span></td></tr>
+    <tr><td><b>بلل</b> — الـ <span class="en">probe</span> عند <span class="v">100 kΩ</span></td><td class="num">1.016 V</td><td class="num">0.438 V</td><td class="num">0.431 V</td><td class="num">2.979 V</td><td><span class="v">Q1</span> — <span class="v">3.9 µA</span>، مُشبَع عند <span class="v">7 mV</span></td></tr>
+  </tbody>
+</table>
+<p>العتبة عند عقدة القياس: <b><span class="v">0.818 V</span></b>، مع <b><span class="v">165 mV</span></b> من الـ
+<span class="en">hysteresis</span>. وزمن الاستجابة بعد قفزة الـ <span class="en">probe</span>:
+<b><span class="v">5.75 ms</span></b> في أسوأ حالة مقابل متطلّب <span class="v">1 s</span>؛ والإطلاق
+<span class="v">16.45 ms</span> مقابل <span class="v">5 s</span>.</p>
+
+<h2><span class="n">6</span>أين يذهب التيار — وسبب كِبَر كل القيم</h2>
+<p>هذا الكاشف يقبع في خزانة سنةً كاملة لا يفعل شيئًا، فأهمّ رقم في حالة الجفاف ليس جهدًا، بل هو الـ
+<b><span class="v">21.2 µA</span></b> التي تسحبها الدائرة وهي تنتظر. وهذا التيار ليس إلا مجموع فروع الـ
+<span class="en">resistors</span>:</p>
+<table>
+  <thead><tr><th style="width:32%">الفرع</th><th class="num" style="width:14%">التيار</th><th style="width:54%">من يضبطه</th></tr></thead>
+  <tbody>
+    <tr><td>فرع مجمّع <span class="v">Q2</span></td><td class="num">16.7 µA</td><td><span class="R">R4</span> — ثمن إشباع <span class="v">Q2</span>، وثمن الاستقلال عن β</td></tr>
+    <tr><td>سلسلة المرجع</td><td class="num">3.3 µA</td><td><span class="R">R2</span> + <span class="R">R3</span> عبر الـ <span class="en">rail</span>، دائمًا</td></tr>
+    <tr><td>مسار القياس</td><td class="num">0.3 µA</td><td><span class="R">R1</span> مع <span class="en">probe</span> جافّ فوقه</td></tr>
+    <tr><td><b>المجموع، جفافًا</b></td><td class="num"><b>21.2 µA</b></td><td>مقابل متطلّب <span class="v">250 µA</span> — أي هامش نحو <span class="v">12×</span></td></tr>
+  </tbody>
+</table>
+<div class="callout">
+  <div class="cap">المقايضة التي تمثّل كل قيمة موقعًا عليها</div>
+  <p><b>كل <span class="en">resistor</span> هنا هو في آنٍ واحد عنصر إشارة ومصرف تيار</b>، والاثنان يشدّان في اتجاهين
+  متعاكسين. فالقيم الكبيرة توفّر البطارية وتُضعف كل قيادة تعتمد عليها الدائرة؛ والقيم الصغيرة تعطي تشغيلًا متينًا واثقًا
+  وتُنهك الخلايا. سلسلة المرجع تسحب <span class="v">3.3 µA</span> — وهذه الـ <span class="v">3.3 µA</span> نفسها هي كل
+  تيار القاعدة المتاح لتبديل <span class="v">Q2</span>، وهذا بالضبط سبب مسح <span class="R">R4</span> بدل تخمينه.</p>
+  <p>وفي حالة الإنذار ينقلب الميزان: يأخذ الـ <span class="en">buzzer</span> <span class="v">3.2 mA</span>، وتأخذ الـ
+  <span class="en">resistors</span> مجتمعةً <span class="v">0.743 mA</span>، فتهيمن فجأةً <b><span class="en">resistors</span>
+  القيادة</b> (<span class="R">R7</span>، <span class="R">R8</span>) على ميزانية المقاومات وتصير مقاومات القياس ضجيجًا.
+  <b>أي إن وظيفة الـ <span class="en">resistor</span> في هذه الدائرة تتغيّر بتغيّر حالتها</b> — وهذا هو السبب الحقيقي
+  للتحقّق من كل قيمة عبر <span class="v">360</span> تشغيلة أركان بدل نقطة تشغيل واحدة.</p>
+</div>
+
+<div class="plain">
+  <div class="cap">حالة كل ما ورد في هذه الوثيقة</div>
+  <p>كل جهود العقد والتيارات ونقاط التبديل <b>مُحاكاة (Simulated)</b>: <span class="v">SIM-02</span> لطبقة الكشف،
+  و<span class="v">SIM-04</span> لـ <span class="v">C1</span>، و<span class="v">SIM-05</span> لـ <span class="v">R6</span>،
+  و<span class="v">SIM-08g</span> لسلسلة القيادة (<span class="v">360</span> تشغيلة أركان). وتعليل التسريب خلف
+  <span class="v">R6</span> وأرقام التبديد في أسوأ حالة <b>محسوبة (Calculated)</b>. ومقاومتا الـ
+  <span class="en">probe</span> بللًا وجفافًا <b>مقيستان (Measured)</b>، على هذا الـ <span class="en">probe</span> في
+  هذا الماء. <b>ولا شيء هنا عتاد مُتحقَّق منه (Validated)</b> — فاللوحة لم تُبنَ بعد، وأرقام القسم
+  <span class="v">5</span> هي بالضبط ما وُجد الـ <span class="en">bring-up</span> لفحصه.</p>
+</div>
+
+</body>
+</html>

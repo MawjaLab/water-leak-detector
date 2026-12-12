@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MawjaLab — A1 Water Leak Detector — How the circuit works</title>
+<style>
+  :root{
+    --paper:#FAFAF7; --ink:#22262B; --copper:#B85C1F; --grey:#9AA0A6;
+    --rule:#D8D4CC; --surface:#F2EFEA;
+  }
+  @page{ size:A4; margin:15mm 14mm 18mm 14mm; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"IBM Plex Sans","Noto Sans",sans-serif;
+    font-weight:400; font-size:8.6pt; line-height:1.47;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  code,.mono{ font-family:"IBM Plex Mono","DejaVu Sans Mono",monospace; }
+
+  .brandbar{ display:flex; align-items:center; justify-content:space-between;
+             border-bottom:2px solid var(--copper); padding-bottom:6px; margin-bottom:14px; }
+  .lockup{ display:flex; align-items:center; gap:9px; }
+  .lockup svg{ width:34px; height:auto; display:block; }
+  .word{ font-size:14pt; font-weight:700; letter-spacing:-0.01em; }
+  .word .lab{ color:var(--copper); }
+  .ar{ font-family:"IBM Plex Sans Arabic","Noto Kufi Arabic",sans-serif;
+       font-size:11pt; color:var(--grey); direction:rtl; }
+
+  h1{ font-size:17pt; font-weight:700; margin:0 0 3px; letter-spacing:-0.01em; }
+  .sub{ color:var(--grey); font-size:8.8pt; margin:0 0 13px; }
+  .sub b{ color:var(--ink); font-weight:600; }
+
+  h2{ font-size:11.5pt; font-weight:700; margin:17px 0 7px; letter-spacing:-0.005em;
+      border-bottom:1px solid var(--rule); padding-bottom:3px;
+      break-after:avoid; page-break-after:avoid; break-inside:avoid; }
+  h2 .n{ color:var(--grey); font-weight:400; margin-right:7px; }
+  h3{ font-size:9.4pt; font-weight:600; margin:12px 0 4px; break-after:avoid; page-break-after:avoid; }
+  p{ margin:0 0 7px; }
+  b,strong{ font-weight:600; }
+  .lead{ font-size:9.2pt; }
+
+  table{ width:100%; border-collapse:collapse; margin:6px 0 10px; font-size:7.9pt; }
+  th{ text-align:left; font-weight:600; font-size:6.9pt; text-transform:uppercase;
+      letter-spacing:0.055em; color:var(--grey); border-bottom:1px solid var(--rule);
+      padding:3px 7px 3px 0; vertical-align:bottom; }
+  td{ padding:4px 7px 4px 0; border-bottom:1px solid #D8D4CC; vertical-align:top; }
+  tr:last-child td{ border-bottom:none; }
+  td.num,th.num{ text-align:right; padding-right:7px; white-space:nowrap;
+                 font-family:"IBM Plex Mono",monospace; }
+  tr td.num:last-child,tr th.num:last-child{ padding-right:0; }
+  .ref{ font-family:"IBM Plex Mono",monospace; font-weight:600; white-space:nowrap; }
+
+  /* a resistor gets the copper mark — this document is about resistance */
+  .R{ color:var(--copper); font-weight:600; }
+  .rbox{ break-inside:avoid; page-break-inside:avoid;
+         border-left:3px solid var(--copper); padding:1px 0 1px 9px; margin:9px 0; }
+  .rbox h4{ font-size:8.8pt; font-weight:700; margin:0 0 3px; }
+  .rbox h4 .v{ font-family:"IBM Plex Mono",monospace; color:var(--copper); }
+  .rbox p{ margin:0 0 5px; }
+  .rbox p:last-child{ margin-bottom:0; }
+  .rbox .swing{ font-size:7.6pt; background:var(--surface); border-radius:3px;
+                padding:4px 7px; margin-top:5px; }
+
+  .group{ break-inside:avoid; page-break-inside:avoid; margin:0 0 6px; }
+  .ghead{ background:var(--surface); border:1px solid var(--rule); border-radius:3px;
+          padding:6px 9px; margin-bottom:7px; }
+  .ghead .gname{ font-size:10pt; font-weight:700; }
+  .ghead .gname .tag{ font-family:"IBM Plex Mono",monospace; font-size:7.4pt;
+                      color:var(--grey); font-weight:400; margin-left:8px; }
+  .ghead .gjob{ font-size:8.2pt; margin-top:1px; }
+
+  .callout{ border:1px solid var(--copper); border-radius:3px; background:#F2EFEA;
+            padding:8px 10px; margin:10px 0 12px; break-inside:avoid; }
+  .callout .cap{ font-size:6.9pt; font-weight:700; text-transform:uppercase;
+                 letter-spacing:0.07em; color:var(--copper); margin-bottom:3px; }
+  .callout p:last-child{ margin-bottom:0; }
+
+  .plain{ background:var(--surface); border-radius:3px; padding:8px 10px; margin:9px 0 11px;
+          break-inside:avoid; }
+  .plain .cap{ font-size:6.9pt; font-weight:700; text-transform:uppercase;
+               letter-spacing:0.07em; color:var(--grey); margin-bottom:3px; }
+  .plain p:last-child{ margin-bottom:0; }
+
+  .eq{ font-family:"IBM Plex Mono",monospace; font-size:8.4pt; background:var(--surface);
+       border-radius:3px; padding:6px 9px; margin:6px 0 8px; break-inside:avoid; }
+
+  figure{ margin:8px 0 12px; break-inside:avoid; page-break-inside:avoid; }
+  figure svg{ width:100%; height:auto; display:block; }
+  figcaption{ font-size:7.3pt; color:var(--grey); margin-top:4px; }
+
+  footer{ position:fixed; bottom:0; left:0; right:0; background:var(--paper);
+          font-size:6.7pt; color:var(--grey);
+          border-top:1px solid var(--rule); padding-top:3px;
+          display:flex; justify-content:space-between; }
+</style>
+</head>
+<body>
+
+<footer>
+  <span>MawjaLab · A1 Water Leak Detector · How the circuit works · Rev 0.1 · 2026-08-11</span>
+  <span>mawjalab.com · hello@mawjalab.com</span>
+</footer>
+
+<div class="brandbar">
+  <div class="lockup">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 220" role="img" aria-label="MawjaLab">
+      <path d="M 45 110 H 68 C 86 18, 122 18, 142 110 C 162 202, 198 202, 216 110 L 216 40 H 290 V 180 H 364 V 110 H 387"
+            fill="none" stroke="#B85C1F" stroke-width="30" stroke-linecap="butt" stroke-linejoin="round"/>
+      <circle cx="36" cy="110" r="15.5" fill="none" stroke="#B85C1F" stroke-width="13"/>
+      <circle cx="396" cy="110" r="15.5" fill="none" stroke="#B85C1F" stroke-width="13"/>
+    </svg>
+    <span class="word">Mawja<span class="lab">Lab</span></span>
+  </div>
+  <span class="ar">موجة لاب</span>
+</div>
+
+<h1>How the circuit works — and what every resistor does</h1>
+<p class="sub">
+  A1 Water Leak Detector · Rev <b>0.1</b> · 2026-08-11 · six component groups, eight resistors ·
+  all values <b>Simulated</b> (SIM-02 … SIM-08g), none measured ·
+  companion to <b>bom-detailed.pdf</b> and the schematic
+</p>
+
+<p class="lead">
+  The BOM says <i>what</i> to buy. This document says <i>why each part is there</i>, group by group and part by part —
+  and it spends most of its length on the eight resistors, because in this circuit the resistors are not support
+  components. <b>They are the design.</b> The five transistors are switches; every threshold, every current, every
+  decision the detector makes is set by a resistor value.
+</p>
+
+<h2><span class="n">1</span>The idea the whole circuit is built on: water is a resistance, not a switch</h2>
+<p>
+  A leak detector sounds like it should use a contact that water closes. It does not, and the reason is the first thing
+  worth teaching: <b>water conducts, but badly, and by a variable amount.</b> Tap water between two electrodes is a
+  resistor whose value depends on the water's conductivity, on how much of the metal is wetted, and on what happens
+  chemically at the metal surface.
+</p>
+<p>
+  On this probe, measured over four sessions: <b>OL (open circuit) when dry, and 13 … 79 kΩ when wet.</b> Not zero.
+  Not a short. A resistance — and one whose exact value we do not fully control.
+</p>
+<div class="callout">
+  <div class="cap">Which is why the circuit is shaped the way it is</div>
+  <p>Everything downstream follows from that one fact. If water gave a clean short, this would be a lamp and a switch.
+  Because water gives an uncertain resistance, the circuit needs (a) a way to <b>turn resistance into a voltage</b>,
+  (b) a way to <b>decide a threshold</b> without chattering when the value drifts near it, and (c) enough
+  <b>current gain</b> to get from a few microamps of decision to a few milliamps of sound.
+  <b>Those three needs are the three middle groups of the circuit.</b></p>
+</div>
+
+<h2><span class="n">2</span>The signal chain: six groups, and the quantity changes at every boundary</h2>
+<p>
+  The clearest way to hold this circuit in your head is to follow <i>what kind of thing</i> the signal is at each stage.
+  It starts as a resistance and ends as sound, and each group performs exactly one conversion.
+</p>
+
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 586" role="img"
+     aria-label="Signal chain: probe to buzzer in six groups">
+  <style>
+    .bx{ fill:#F2EFEA; stroke:#D8D4CC; stroke-width:1.4; }
+    .gn{ font:600 13px "IBM Plex Sans",sans-serif; fill:#22262B; }
+    .gp{ font:400 10.5px "IBM Plex Sans",sans-serif; fill:#22262B; }
+    .rr{ font:600 10.5px "IBM Plex Mono",monospace; fill:#B85C1F; }
+    .qt{ font:600 10px "IBM Plex Sans",sans-serif; fill:#22262B; letter-spacing:0.06em; }
+    .qv{ font:400 9.5px "IBM Plex Mono",monospace; fill:#9AA0A6; }
+    .ar{ stroke:#22262B; stroke-width:1.4; fill:none; }
+    .gtag{ font:400 9px "IBM Plex Mono",monospace; fill:#9AA0A6; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#22262B"/>
+    </marker>
+  </defs>
+
+  <!-- G1 -->
+  <rect class="bx" x="14" y="6" width="392" height="52" rx="3"/>
+  <text class="gn" x="28" y="26">Probe E1 / E2  +  J1</text>
+  <text class="gp" x="28" y="45">two bare conductors, 5.08 mm apart, that water bridges</text>
+  <text class="gtag" x="392" y="26" text-anchor="end">G1</text>
+  <line class="ar" x1="210" y1="58" x2="210" y2="86" marker-end="url(#a)"/>
+  <text class="qt" x="430" y="70">RESISTANCE</text>
+  <text class="qv" x="430" y="84">OL dry · 13…79 kΩ wet</text>
+
+  <!-- G2 -->
+  <rect class="bx" x="14" y="90" width="392" height="52" rx="3"/>
+  <text class="gn" x="28" y="110">Sense divider — <tspan class="rr">R1</tspan> 180 k <tspan class="gp">+ C1 100 n</tspan></text>
+  <text class="gp" x="28" y="129">turns an unknown resistance into a voltage the next stage can judge</text>
+  <text class="gtag" x="392" y="110" text-anchor="end">G2</text>
+  <line class="ar" x1="210" y1="142" x2="210" y2="170" marker-end="url(#a)"/>
+  <text class="qt" x="430" y="154">VOLTAGE</text>
+  <text class="qv" x="430" y="168">0.053 V dry · 1.016 V wet</text>
+
+  <!-- G3 -->
+  <rect class="bx" x="14" y="174" width="392" height="60" rx="3"/>
+  <text class="gn" x="28" y="194">Schmitt trigger — Q1 Q2 + <tspan class="rr">R2 R3 R4 R5</tspan></text>
+  <text class="gp" x="28" y="212">compares against a threshold, and refuses to change its mind near it</text>
+  <text class="gp" x="28" y="227">trigger 428 kΩ · release 700 kΩ</text>
+  <text class="gtag" x="392" y="194" text-anchor="end">G3</text>
+  <line class="ar" x1="210" y1="234" x2="210" y2="262" marker-end="url(#a)"/>
+  <text class="qt" x="430" y="246">A DECISION</text>
+  <text class="qv" x="430" y="260">0.48 V or 2.98 V</text>
+
+  <!-- G4 -->
+  <rect class="bx" x="14" y="266" width="392" height="52" rx="3"/>
+  <text class="gn" x="28" y="286">Pre-driver — Q3 Q5 Darlington + <tspan class="rr">R6</tspan> 220 k</text>
+  <text class="gp" x="28" y="305">multiplies a microamp decision into enough current to drive a switch</text>
+  <text class="gtag" x="392" y="286" text-anchor="end">G4</text>
+  <line class="ar" x1="210" y1="318" x2="210" y2="346" marker-end="url(#a)"/>
+  <text class="qt" x="430" y="330">CURRENT</text>
+  <text class="qv" x="430" y="344">µA in → 379 µA of base drive</text>
+
+  <!-- G5 -->
+  <rect class="bx" x="14" y="350" width="392" height="60" rx="3"/>
+  <text class="gn" x="28" y="370">High-side switch — <tspan class="rr">R7</tspan> 2.2 k, <tspan class="rr">R8</tspan> 4.7 k + Q4</text>
+  <text class="gp" x="28" y="388">connects the buzzer to the rail while losing as little voltage as possible</text>
+  <text class="gp" x="28" y="403">55 mV lost across Q4, worst case</text>
+  <text class="gtag" x="392" y="370" text-anchor="end">G5</text>
+  <line class="ar" x1="210" y1="410" x2="210" y2="438" marker-end="url(#a)"/>
+  <text class="qt" x="430" y="422">SWITCHED RAIL</text>
+  <text class="qv" x="430" y="436">2.234 V at the buzzer</text>
+
+  <!-- G6 -->
+  <rect class="bx" x="14" y="442" width="392" height="52" rx="3"/>
+  <text class="gn" x="28" y="462">Load — BZ1 active piezo indicator</text>
+  <text class="gp" x="28" y="481">makes its own tone from DC; needs no drive waveform</text>
+  <text class="gtag" x="392" y="462" text-anchor="end">G6</text>
+  <line class="ar" x1="210" y1="494" x2="210" y2="512" marker-end="url(#a)"/>
+  <text class="qt" x="430" y="504">SOUND</text>
+  <text class="qv" x="430" y="518">≈ 97 dB at the low corner</text>
+
+  <!-- power group: not in the chain, it feeds all of it -->
+  <line x1="14" y1="530" x2="666" y2="530" stroke="#D8D4CC" stroke-width="1" stroke-dasharray="3 3"/>
+  <rect class="bx" x="14" y="542" width="392" height="34" rx="3" stroke-dasharray="4 3"/>
+  <text class="gn" x="28" y="562">Power — BT1 2×AA + D1 1N5817</text>
+  <text class="gtag" x="392" y="562" text-anchor="end">G0</text>
+  <text class="qv" x="430" y="558">not a stage — it feeds</text>
+  <text class="qv" x="430" y="571">every group above</text>
+</svg>
+<figcaption>Signal chain, top to bottom. Copper marks the resistors. Node voltages are Simulated at V_BAT = 3.0 V,
+β = 40 (SIM-02); the driver-chain figures are the worst run at the 2.5 V corner (SIM-08g).</figcaption>
+</figure>
+
+<h2><span class="n">3</span>Group by group</h2>
+
+<!-- ==================== G0 ==================== -->
+<div class="group">
+  <div class="ghead">
+    <div class="gname">Power input <span class="tag">G0 · BT1, D1</span></div>
+    <div class="gjob">Provide a rail, and survive the battery being put in backwards.</div>
+  </div>
+  <table>
+    <thead><tr><th style="width:9%">Part</th><th style="width:16%">What it is</th><th style="width:75%">What it does here</th></tr></thead>
+    <tbody>
+      <tr><td class="ref">BT1</td><td>2×AA holder, no switch</td><td>3.0 V nominal, and by design <b>there is no power switch</b> (D-005): inserting the cells is what turns the device on. That removes a part and a failure mode — and it makes putting a cell in backwards a foreseeable user action, which is the entire reason D1 exists.</td></tr>
+      <tr><td class="ref">D1</td><td>1N5817 Schottky, in series</td><td>Reverse-battery protection (D-007). Forwards, it passes the supply and <b>costs about 210 mV</b>. Backwards, it blocks, and the circuit sees only leakage — about 4 µA at 3 V, against the 25 µA the circuit draws anyway. A Schottky, not a silicon diode, because a silicon diode's 0.6 V would eat the entire low-voltage budget.</td></tr>
+    </tbody>
+  </table>
+  <p><b>The rail is what every other group works against</b>, and it is not the battery voltage — it is the battery
+  minus D1's drop. That distinction is the reason the whole design has a "34.4 mV budget": D1's drop is spent before
+  anything else gets to use the supply.</p>
+</div>
+
+<!-- ==================== G1 ==================== -->
+<div class="group">
+  <div class="ghead">
+    <div class="gname">The probe <span class="tag">G1 · E1, E2, J1</span></div>
+    <div class="gjob">Convert the presence of water into a resistance.</div>
+  </div>
+  <table>
+    <thead><tr><th style="width:9%">Part</th><th style="width:16%">What it is</th><th style="width:75%">What it does here</th></tr></thead>
+    <tbody>
+      <tr><td class="ref">E1 E2</td><td>silver-plated copper wire, 0.60 mm</td><td>Two hairpins side by side, 5.08 mm apart, 30 mm of facing length, lying flat. Water bridging them is the input signal. <b>Silver</b> is the wetted metal, which matters for the electrolysis story: silver/silver-chloride is a comparatively well-behaved electrode pair.</td></tr>
+      <tr><td class="ref">J1</td><td>2-position screw terminal</td><td>Brings the probe onto the board and lets it be replaced. Because the node behind it runs at 180 kΩ, <b>any leakage across this connector is indistinguishable from water</b> — which is why board cleanliness is a real requirement and not housekeeping.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== G2 ==================== -->
+<div class="group">
+  <div class="ghead">
+    <div class="gname">The sense divider <span class="tag">G2 · R1 (Rpart), C1 (Csense)</span></div>
+    <div class="gjob">Turn an unknown resistance into a voltage — the conversion the whole circuit is built around.</div>
+  </div>
+  <p>The rail, the probe and <span class="R">R1</span> form a voltage divider. The probe is the top leg and
+  <span class="R">R1</span> is the bottom leg, so the voltage at the sense node is:</p>
+  <div class="eq">V(sense) = V(rail) &times; R1 / (R_probe + R1)</div>
+  <p>Dry, <code>R_probe</code> is effectively infinite, so the sense node sits near ground — <b>0.053 V</b> measured in
+  simulation. Wet, <code>R_probe</code> falls and the sense node rises: at 100 kΩ it reaches <b>1.016 V</b>. That is the
+  whole conversion. Everything after this point is a voltage problem.</p>
+</div>
+
+<div class="rbox">
+  <h4><span class="R">R1</span> — Rpart, <span class="v">180 kΩ</span> · the resistor that decides what counts as "wet"</h4>
+  <p><b>What it sets.</b> Where the trigger lands <i>in probe-resistance terms</i>. The Schmitt switches at a fixed
+  voltage, so R1 is what translates that voltage back into an amount of water. Larger R1 → the sense node reaches the
+  threshold at a <i>higher</i> probe resistance → the detector becomes more sensitive. Smaller R1 → less sensitive.</p>
+  <p><b>Why 180 kΩ and not more.</b> This is the most instructive value in the circuit, because it was
+  <b>changed after the first simulation</b>. SIM-01 chose 620 kΩ, sizing the divider in isolation to maximise the
+  voltage separation between the two landmark resistances. SIM-02 attached the Schmitt stage and found that R1 does not
+  only set sensitivity — <b>it also fixes the threshold voltage, and that voltage propagates all the way to the output
+  low level</b>. A 620 kΩ-class threshold puts the Schmitt's output "low" near 1.3 V, which no ground-referenced driver
+  can treat as off. Dropping to 180 kΩ costs about 25 % of the voltage separation and buys an output that the next
+  stage can actually use.</p>
+  <div class="swing"><b>The lesson worth keeping:</b> a resistor chosen correctly for one stage can be wrong for the
+  circuit. R1 was not sized by the divider — it was sized by what the <i>stage after</i> the divider needed.</div>
+</div>
+
+<div class="rbox" style="border-left-color:#D8D4CC">
+  <h4>C1 — Csense, <span class="v" style="color:#22262B">100 nF</span> · not a resistor, but it belongs to this group</h4>
+  <p>A high-impedance node picks up mains hum. C1 shunts it: it buys a <b>5× reduction in pickup</b> and, more
+  importantly, guarantees <b>exactly one clean output transition</b> at every disturbance level tested — uncapped, the
+  circuit produces multiple transitions once the pickup reaches 2 µA. It costs 2.9 ms of response time, which is 0.3 %
+  of the 1 s budget, and shifts the thresholds by under 2 %.</p>
+  <p><b>Keep the footprint even if your environment turns out quiet.</b> An unpopulated footprint costs nothing; a
+  missing one cannot be added after the board is made.</p>
+</div>
+
+<!-- ==================== G3 ==================== -->
+<div class="group">
+  <div class="ghead">
+    <div class="gname">The threshold — an emitter-coupled Schmitt trigger <span class="tag">G3 · Q1, Q2, R2, R3, R4, R5</span></div>
+    <div class="gjob">Decide, and then stick to the decision while the input drifts near the threshold.</div>
+  </div>
+  <p>Two transistors share one emitter resistor. Q1's base is the sense node; Q2's base sits at a fixed reference set by
+  a divider. Whichever transistor has the higher base voltage takes the shared emitter current — so the pair is a
+  comparator. The trick that makes it a <i>Schmitt</i> trigger is that <b>Q1's collector current flows through the same
+  resistor that generates Q2's reference</b>, so switching moves the threshold away from the input. That is positive
+  feedback, and it is what produces hysteresis.</p>
+  <p>In this circuit the result is: <b>trigger at 428 kΩ of probe resistance, release at 700 kΩ</b> — a ratio of 1.64.
+  Water has to get meaningfully drier than the trigger point before the alarm stops, which is what stops the buzzer
+  stuttering as a puddle spreads.</p>
+</div>
+
+<div class="rbox">
+  <h4><span class="R">R2</span> — Rc1, <span class="v">470 kΩ</span> and <span class="R">R3</span> — Rb, <span class="v">300 kΩ</span> · the reference divider</h4>
+  <p><b>What they set.</b> Q2's base voltage, and therefore the threshold the sense node is compared against.
+  Unloaded they would put the node at <code>R3/(R2+R3) = 39 %</code> of the rail; loaded by Q2's base current it
+  measures <b>0.977 V</b> in the dry state. The difference between those two numbers <i>is</i> the base current, made
+  visible.</p>
+  <p><b>Why such large values.</b> This chain is across the battery permanently, so its current is paid for 24 hours a
+  day: 470 k + 300 k draws <b>3.3 µA</b>. Ten times smaller resistors would give a stiffer reference and cost 33 µA —
+  more than the entire standby budget the circuit actually achieves.</p>
+  <p><b>What it costs to be stingy.</b> That same 3.3 µA is all the base current available to switch Q2. This is the
+  central tension in the whole circuit: <b>high resistance saves battery and starves drive</b>, and R4 is where the
+  bill arrives.</p>
+</div>
+
+<div class="rbox">
+  <h4><span class="R">R4</span> — Rc2, <span class="v">150 kΩ</span> · Q2's collector load, and the value that fixes the output "low"</h4>
+  <p><b>What it sets.</b> How hard Q2 is driven into saturation, and therefore how low the Schmitt's output goes. The
+  output low level is the emitter voltage plus Q2's collector–emitter drop, so it can only approach ground if Q2
+  <i>saturates</i> — and saturating Q2 costs base current that the 3.3 µA chain has to supply.</p>
+  <p><b>The sweep, and why 150 kΩ won.</b> This one value was swept across four candidates and it decided three
+  different things at once:</p>
+  <table>
+    <thead><tr><th style="width:12%">R4</th><th style="width:22%">Output low</th><th style="width:26%">Trigger point vs β spread</th><th style="width:20%">Hysteresis ratio</th><th style="width:20%">Standby</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">82 kΩ</td><td>1.28 V — Q2 stays active</td><td>10.4 %</td><td>1.73</td><td class="mono">25.1 µA</td></tr>
+      <tr><td class="mono">110 kΩ</td><td>0.70 V</td><td>7.8 %</td><td>1.73</td><td class="mono">25.1 µA</td></tr>
+      <tr><td class="mono"><b>150 kΩ</b></td><td><b>0.48 V — Q2 saturates</b></td><td><b>1.7 %</b></td><td>1.64</td><td class="mono"><b>21.2 µA</b></td></tr>
+      <tr><td class="mono">220 kΩ</td><td>0.36 V</td><td>0.2 %</td><td>1.44 — below the guideline</td><td class="mono">16.7 µA</td></tr>
+    </tbody>
+  </table>
+  <div class="swing"><b>Read the second column against the third.</b> Saturating Q2 does not only lower the output — it
+  makes the output level <b>independent of transistor gain</b>, and that is what collapses the trigger point's β
+  sensitivity from 10.4 % to 1.7 %. One resistor value bought a circuit that barely cares which transistor you solder
+  into it. Going further (220 kΩ) starts spending hysteresis, which is why the sweep stopped where it did.</div>
+</div>
+
+<div class="rbox">
+  <h4><span class="R">R5</span> — Re, <span class="v">24 kΩ</span> · the shared emitter resistor, and the source of the hysteresis</h4>
+  <p><b>What it does.</b> It is the element both transistors share, and sharing is what makes the pair regenerative.
+  The emitter node sits at <b>0.424 V</b> dry and <b>0.431 V</b> wet — it barely moves, because whichever transistor is
+  conducting holds it about one base–emitter drop below its own base. R5 sets how much current that node carries, and
+  therefore how strongly the conducting transistor pulls the threshold away from the input.</p>
+  <p><b>What its value buys.</b> Hysteresis: <b>165 mV at the sense node</b>, which becomes the 428 kΩ / 700 kΩ gap in
+  probe terms. A smaller R5 raises the emitter current, sharpening the switching but spending more battery; a larger R5
+  narrows the hysteresis until FR-005's no-chatter requirement is at risk.</p>
+  <p>R5 is also the resistor with the highest worst-case dissipation of the low-current group — <b>454 µW</b> against a
+  250 mW part, still 550× under its rating.</p>
+</div>
+
+<div class="plain">
+  <div class="cap">The two transistors, for completeness</div>
+  <p><b>Q1 (2N3904)</b> is the input side: its base is the sense node. <b>Q2 (2N3904)</b> is the reference side and the
+  output. In the dry state <b>Q2 conducts</b> (16.7 µA, saturated at 58 mV) and the output is low; in the wet state
+  <b>Q1 conducts</b> and the output is high. Neither transistor's gain matters much, by design — the trigger point
+  moves 1.7 % across a 7.5× range of β, which is the property R4 was chosen for.</p>
+</div>
+
+<!-- ==================== G4 ==================== -->
+<div class="group">
+  <div class="ghead">
+    <div class="gname">The pre-driver — a Darlington pair <span class="tag">G4 · Q3, Q5, R6</span></div>
+    <div class="gjob">Turn a decision made in microamps into a current that can operate a switch.</div>
+  </div>
+  <p>The Schmitt's output can supply only a few microamps — it is a node with a 150 kΩ pull-up. The buzzer needs
+  milliamps. A Darlington pair (two transistors, the first feeding the second's base) multiplies their gains, which is
+  the cheapest way to cross that gap without adding an IC.</p>
+</div>
+
+<div class="rbox">
+  <h4><span class="R">R6</span> — Rbe, <span class="v">220 kΩ</span> · the resistor whose usual rule of thumb is wrong here</h4>
+  <p><b>The textbook role.</b> A resistor from a Darlington's mid-node to ground drains the first transistor's leakage
+  so the second cannot be switched on by it. Conventional advice: <i>make it small, so it drains leakage fast.</i></p>
+  <p><b>Why that advice is wrong in this circuit.</b> It assumes a driver with milliamps of base drive to spare. This
+  one has microamps. A small R6 would simply steal drive the budget cannot afford. So R6 is <b>large</b>, and it earns
+  its keep a second way: in the idle state it acts as <b>emitter degeneration</b> for Q3 — the sub-threshold current
+  that the not-quite-zero output level pushes into Q3's base develops a voltage across R6 that subtracts from Q3's own
+  base–emitter voltage, throttling that current <i>exponentially</i>. Both the idle current and the alarm-state drive
+  improve as R6 gets larger, which is unusual and is why it was swept rather than assumed.</p>
+  <p><b>And it still does the leakage job:</b> a datasheet-typical 50 nA of collector leakage develops only 11 mV
+  across 220 kΩ — nowhere near a turn-on. That part is <i>Calculated</i> from a datasheet figure, not simulated: the
+  transistor model carries no leakage term at all, so R6's sizing rests on the simulated degeneration behaviour plus
+  datasheet reasoning for the leakage.</p>
+  <div class="swing"><b>The lesson worth keeping:</b> a rule of thumb carries its assumptions silently. "Small bleed
+  resistor" is correct advice for a driver with current to spare, and wrong advice here — and the only way to find that
+  out was to sweep the value and read what actually happened.</div>
+</div>
+
+<!-- ==================== G5 ==================== -->
+<div class="group">
+  <div class="ghead">
+    <div class="gname">The high-side switch <span class="tag">G5 · R7, R8, Q4</span></div>
+    <div class="gjob">Connect the buzzer to the rail while wasting as little of the battery as possible.</div>
+  </div>
+  <p>This group exists because of a failure. The original design put the buzzer <i>below</i> the Darlington, switched
+  to ground. That works electrically, but the Darlington's own saturation floor plus D1's drop spent about
+  <b>0.97 V</b> of a 3 V supply before the buzzer saw anything — and no buzzer datasheet could fix a driver problem.
+  Moving the switch to the <b>high side</b>, as a PNP transistor between the rail and the load, recovered
+  <b>0.65 V</b>. That is what put the usable supply corner at 2.5 V instead of about 3.0 V.</p>
+  <p>A PNP high-side switch is turned on by pulling its base <i>below</i> its emitter. The Darlington does that pulling,
+  through R7; R8 holds the base up when the Darlington is off.</p>
+</div>
+
+<div class="rbox">
+  <h4><span class="R">R7</span> — Rb3, <span class="v">2.2 kΩ</span> · sets how hard the switch is turned on</h4>
+  <p><b>What it sets.</b> Q4's base current — <b>379 µA</b> at the worst corner, against a collector current of
+  3.2 mA, i.e. a forced gain of about 7. That is deep saturation on purpose: the harder Q4 is driven, the lower its
+  collector–emitter drop, and that drop comes straight out of the buzzer's voltage.</p>
+  <p><b>The sensitivity, in one number:</b></p>
+  <div class="eq">dI_base / dV_floor = −1 / R7 = −455 µA per volt</div>
+  <p>which says how much base drive is lost if the Darlington's floor turns out higher than modelled. The drive can
+  fall from 379 µA to about 40 µA before saturation is genuinely at risk — so <b>the floor could be 0.75 V worse than
+  the model and the circuit would still work.</b> That single calculation demoted an open worry to a footnote.</p>
+  <p><b>Why 2.2 kΩ and not 1 kΩ.</b> 1 kΩ was chosen first, on an advantage it showed at 2.0 V — a supply voltage this
+  design turned out never to operate at. Re-run at the corner that actually exists, 2.2 kΩ reaches the same corner with
+  <b>13–15 % less alarm current</b>. R7 is also the resistor with the highest dissipation on the board: <b>4.95 mW</b>
+  worst case, still 50× under its rating.</p>
+</div>
+
+<div class="rbox">
+  <h4><span class="R">R8</span> — Reb, <span class="v">4.7 kΩ</span> · the false-alarm defence</h4>
+  <p><b>The failure it prevents.</b> A high-side PNP multiplies whatever leaks into its base by its own gain. Left to
+  itself, a few microamps of pre-driver off-state current becomes an <b>audible false alarm</b> — a leak detector that
+  screams at nothing. R8 sits between Q4's emitter and base and absorbs that current before it can develop enough
+  voltage to turn Q4 on.</p>
+  <p><b>How much margin it has.</b> Across 180 corner runs inside the operating range, the worst dry-state
+  emitter–base voltage is <b>5.871 mV</b> against a turn-on onset of roughly 500 mV — <b>85×</b>. Below the operating
+  range, at 2.0 V, the same figure is 232 mV, i.e. 2.2×. Both are quoted with their operating point because a margin
+  without one is not a margin.</p>
+  <div class="swing"><b>The substitution rule that is not obvious.</b> R7 and R8 <b>may not be re-valued
+  independently</b> — they are a ratio, and the verified region is <code>R7 ≤ 2.2 kΩ</code> paired with
+  <code>R8 between 2.2 kΩ and 4.7 kΩ</code>. R8 at 10 kΩ and at 22 kΩ both produce false alarms. A stated rule that
+  looked safe — "make R8 at least five times R7" — would have <i>rejected the pair that passed 360 corner runs</i>;
+  it was a prediction written before the values were frozen, and it is now corrected in the design documents.</div>
+</div>
+
+<div class="plain">
+  <div class="cap">Q4 (2N3906) and BZ1 — the last two parts</div>
+  <p><b>Q4</b> is the switch itself, and the one part whose saturation voltage is spent directly out of the alarm
+  budget: 55 mV modelled, against a limit of 89.5 mV. <b>BZ1</b> is an <i>active</i> piezo indicator — it contains its
+  own oscillator, so DC across it makes a tone and no drive waveform is needed. It sees <b>2.234 V</b> at the worst
+  corner against a 2.0 V minimum, which is the 234 mV of headroom the whole low-voltage story is about.</p>
+</div>
+
+<h2><span class="n">4</span>All eight resistors on one page</h2>
+<table>
+  <thead><tr><th style="width:7%">Ref</th><th style="width:9%">Value</th><th style="width:10%">Group</th><th style="width:36%">What its value sets</th><th style="width:19%">Make it larger</th><th style="width:19%">Make it smaller</th></tr></thead>
+  <tbody>
+    <tr><td class="ref R">R1</td><td class="mono">180 k</td><td>sense</td><td>How much water counts as a leak — converts probe resistance into the sense voltage</td><td>More sensitive, but raises the threshold voltage and with it the output "low"</td><td>Less sensitive; wastes the divider's usable range</td></tr>
+    <tr><td class="ref R">R2</td><td class="mono">470 k</td><td>Schmitt</td><td>Upper half of the reference divider; with R3 sets the threshold</td><td>Lower standby current, weaker reference</td><td>Stiffer reference, more current burned 24/7</td></tr>
+    <tr><td class="ref R">R3</td><td class="mono">300 k</td><td>Schmitt</td><td>Lower half of the reference divider — the ratio R3/(R2+R3) is the threshold</td><td>Raises the threshold</td><td>Lowers the threshold</td></tr>
+    <tr><td class="ref R">R4</td><td class="mono">150 k</td><td>Schmitt</td><td>Q2's collector load — whether Q2 saturates, hence the output low level <i>and</i> the β-independence</td><td>Lower output "low" but hysteresis starts to disappear</td><td>Q2 leaves saturation: output "low" climbs to 1.3 V and gain sensitivity jumps 6×</td></tr>
+    <tr><td class="ref R">R5</td><td class="mono">24 k</td><td>Schmitt</td><td>Shared emitter resistor — sets the emitter current and therefore the hysteresis width</td><td>Narrower hysteresis; chatter risk</td><td>Wider hysteresis, more current</td></tr>
+    <tr><td class="ref R">R6</td><td class="mono">220 k</td><td>pre-driver</td><td>Darlington bleed <i>and</i> idle degeneration — holds the off state without stealing drive</td><td>Better on both counts, up to the point where leakage bleed weakens</td><td>Steals base drive the budget cannot spare</td></tr>
+    <tr><td class="ref R">R7</td><td class="mono">2.2 k</td><td>switch</td><td>Q4's base drive — 379 µA, forced gain ≈ 7, and therefore Q4's saturation drop</td><td>Less alarm current, weaker saturation</td><td>Harder saturation, more current burned during the alarm</td></tr>
+    <tr><td class="ref R">R8</td><td class="mono">4.7 k</td><td>switch</td><td>Holds Q4 off — absorbs the pre-driver's leakage before it can turn the switch on</td><td><b>False alarms</b> — 10 k and 22 k both fail</td><td>Steals on-state drive from R7</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">5</span>The two states, in full</h2>
+<p>Every node in the low-current section, Simulated at V_BAT = 3.0 V with β = 40. This is the table to hold a meter
+against at bring-up — and the first real test of whether the model was right.</p>
+<table>
+  <thead><tr><th style="width:22%">State</th><th class="num" style="width:13%">V(sense)</th><th class="num" style="width:13%">V(b2)</th><th class="num" style="width:13%">V(ve)</th><th class="num" style="width:13%">V(out)</th><th style="width:26%">Conducting</th></tr></thead>
+  <tbody>
+    <tr><td><b>Dry</b> — probe at 10 MΩ</td><td class="num">0.053 V</td><td class="num">0.977 V</td><td class="num">0.424 V</td><td class="num">0.482 V</td><td>Q2 — 16.7 µA, saturated at 58 mV</td></tr>
+    <tr><td><b>Wet</b> — probe at 100 kΩ</td><td class="num">1.016 V</td><td class="num">0.438 V</td><td class="num">0.431 V</td><td class="num">2.979 V</td><td>Q1 — 3.9 µA, saturated at 7 mV</td></tr>
+  </tbody>
+</table>
+<p>Threshold at the sense node: <b>0.818 V</b>, with <b>165 mV</b> of hysteresis. Response after the probe steps:
+<b>5.75 ms</b> worst case against a 1 s requirement; release 16.45 ms against 5 s.</p>
+
+<h2><span class="n">6</span>Where the current goes — the reason every value is so large</h2>
+<p>This detector sits in a cupboard for a year doing nothing, so the number that matters most in the dry state is not a
+voltage. It is the <b>21.2 µA</b> the circuit draws while waiting, and that current is nothing but the sum of the
+resistor branches:</p>
+<table>
+  <thead><tr><th style="width:32%">Branch</th><th class="num" style="width:14%">Current</th><th style="width:54%">Set by</th></tr></thead>
+  <tbody>
+    <tr><td>Q2 collector branch</td><td class="num">16.7 µA</td><td><span class="R">R4</span> — the price of saturating Q2, and the price of β-independence</td></tr>
+    <tr><td>Reference chain</td><td class="num">3.3 µA</td><td><span class="R">R2</span> + <span class="R">R3</span> across the rail, permanently</td></tr>
+    <tr><td>Sense path</td><td class="num">0.3 µA</td><td><span class="R">R1</span> with a dry probe above it</td></tr>
+    <tr><td><b>Total, dry</b></td><td class="num"><b>21.2 µA</b></td><td>against a 250 µA requirement — about 12× of margin</td></tr>
+  </tbody>
+</table>
+<div class="callout">
+  <div class="cap">The trade every value in this circuit is a position on</div>
+  <p><b>Every resistor here is simultaneously a signal element and a current drain</b>, and the two pull in opposite
+  directions. Larger values save battery and weaken every drive the circuit depends on; smaller values give stiff,
+  confident operation and flatten the cells. The reference chain draws 3.3 µA — and that same 3.3 µA is all the base
+  current available to switch Q2, which is exactly why R4 had to be swept rather than guessed.</p>
+  <p>In the alarm state the balance inverts: the buzzer takes 3.2 mA and the resistors together take 0.743 mA, so
+  suddenly the <b>drive</b> resistors (R7, R8) dominate the resistor budget and the sensing resistors are noise.
+  <b>A resistor's job in this circuit changes depending on which state the circuit is in</b> — which is why every value
+  was verified across 360 corner runs rather than at one operating point.</p>
+</div>
+
+<div class="plain">
+  <div class="cap">Status of everything in this document</div>
+  <p>All node voltages, currents and switching points are <b>Simulated</b> (SIM-02 for the detection stage, SIM-04 for
+  C1, SIM-05 for R6, SIM-08g for the driver chain — 360 corner runs). The leakage reasoning behind R6 and the
+  worst-case dissipation figures are <b>Calculated</b>. The probe's wet and dry resistances are <b>Measured</b>, on
+  this probe in this water. <b>Nothing here is validated hardware</b> — the board has not been built, and the numbers
+  in §5 are exactly what bring-up exists to check.</p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>MawjaLab — A1 Water Leak Detector — قائمة المكوّنات التفصيلية</title>
+<style>
+  :root{
+    --paper:#FAFAF7; --ink:#22262B; --copper:#B85C1F; --grey:#9AA0A6;
+    --rule:#D8D4CC; --surface:#F2EFEA;
+  }
+  @page{ size:A4; margin:15mm 14mm 18mm 14mm; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"IBM Plex Sans Arabic","Noto Kufi Arabic",sans-serif;
+    font-weight:400; font-size:8.6pt; line-height:1.72;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  /* Latin runs: isolated LTR, never invisible bidi control characters */
+  .en{ direction:ltr; unicode-bidi:isolate; font-family:"IBM Plex Sans",sans-serif; }
+  .v{ direction:ltr; unicode-bidi:isolate; font-family:"IBM Plex Mono",monospace;
+      font-size:0.93em; }
+
+  .brandbar{ display:flex; align-items:center; justify-content:space-between;
+             border-bottom:2px solid var(--copper); padding-bottom:6px; margin-bottom:14px; }
+  .lockup{ display:flex; align-items:center; gap:9px; direction:ltr; }
+  .lockup svg{ width:34px; height:auto; display:block; }
+  .word{ font-family:"IBM Plex Sans",sans-serif; font-size:14pt; font-weight:700; }
+  .word .lab{ color:var(--copper); }
+  .arname{ font-size:11pt; color:var(--grey); }
+
+  h1{ font-size:16.5pt; font-weight:700; margin:0 0 4px; line-height:1.5; }
+  .sub{ color:var(--grey); font-size:8.6pt; margin:0 0 12px; line-height:1.7; }
+  .sub b{ color:var(--ink); font-weight:600; }
+
+  h2{ font-size:11.2pt; font-weight:700; margin:16px 0 7px;
+      border-bottom:1px solid var(--rule); padding-bottom:4px;
+      break-after:avoid; page-break-after:avoid; break-inside:avoid; }
+  h2 .n{ color:var(--grey); font-weight:400; margin-left:9px;
+         font-family:"IBM Plex Mono",monospace; font-size:9pt;
+         direction:ltr; unicode-bidi:isolate; }
+  p{ margin:0 0 7px; }
+  b,strong{ font-weight:600; }
+  .lead{ font-size:9.1pt; }
+
+  table{ width:100%; border-collapse:collapse; margin:6px 0 9px; font-size:7.9pt; }
+  th{ text-align:start; font-weight:600; font-size:7pt;
+      color:var(--grey); border-bottom:1px solid var(--rule);
+      padding:3px 0 3px 7px; vertical-align:bottom; }
+  td{ padding:4px 0 4px 7px; border-bottom:1px solid #D8D4CC; vertical-align:top;
+      line-height:1.62; }
+  tr:last-child td{ border-bottom:none; }
+  th.num{ text-align:end; padding-inline-start:7px; }
+  td.num{ text-align:end; padding-inline-start:7px; white-space:nowrap;
+          direction:ltr; unicode-bidi:isolate; font-family:"IBM Plex Mono",monospace; }
+  .ref{ font-family:"IBM Plex Mono",monospace; font-weight:600; white-space:nowrap;
+        direction:ltr; unicode-bidi:isolate; }
+  tfoot td{ font-weight:600; border-top:1.5px solid var(--ink); border-bottom:none; padding-top:5px; }
+
+  /* part cards */
+  .part{ margin:0 0 12px; border:1px solid var(--rule); border-radius:3px; overflow:hidden; }
+  .part-head{ break-after:avoid; page-break-after:avoid; display:flex; gap:11px; align-items:baseline;
+              background:var(--surface); padding:6px 10px; border-bottom:1px solid var(--rule); }
+  .part-head .desig{ font-family:"IBM Plex Mono",monospace; font-weight:700; font-size:10pt;
+                     white-space:nowrap; min-width:58px; direction:ltr; unicode-bidi:isolate; }
+  .part-head .pn{ font-weight:600; font-size:9pt; }
+  .part-head .mfr{ font-weight:400; color:var(--grey); }
+  .part-head .role{ font-size:8pt; margin-top:2px; }
+  .part-head .grow{ flex:1; }
+  .part-head .buy{ direction:ltr; text-align:left; font-family:"IBM Plex Mono",monospace;
+                   font-size:7.1pt; color:var(--grey); white-space:nowrap; line-height:1.4; }
+  .part-body{ padding:7px 10px 8px; }
+
+  .crit{ break-inside:avoid; page-break-inside:avoid;
+         border-inline-start:3px solid var(--copper); padding-inline-start:9px; margin-bottom:8px; }
+  .crit > .cap{ font-size:7.1pt; font-weight:700; color:var(--copper); margin-bottom:2px; }
+  .gen{ break-inside:avoid; page-break-inside:avoid;
+        border-inline-start:3px solid var(--rule); padding-inline-start:9px; }
+  .gen > .cap{ font-size:7.1pt; font-weight:700; color:var(--grey); margin-bottom:2px; }
+
+  .note{ break-inside:avoid; page-break-inside:avoid; font-size:7.7pt; margin:7px 0 0;
+         padding-inline-start:11px; border-inline-start:3px solid var(--rule); line-height:1.7; }
+
+  .s{ font-family:"IBM Plex Mono",monospace; font-size:6.6pt; font-weight:600;
+      padding:0.5px 4px; border-radius:2px; white-space:nowrap;
+      border:1px solid var(--rule); color:var(--ink);
+      direction:ltr; unicode-bidi:isolate; }
+  .s.pass{ border-color:var(--ink); background:var(--paper); }
+  .s.bench{ border-color:var(--copper); color:var(--copper); background:#F2EFEA; }
+  .s.calc{ border-color:var(--rule); background:#F2EFEA; color:var(--grey); }
+
+  .callout{ border:1px solid var(--copper); border-radius:3px; background:#F2EFEA;
+            padding:8px 11px; margin:9px 0 12px; break-inside:avoid; }
+  .callout .cap{ font-size:7.2pt; font-weight:700; color:var(--copper); margin-bottom:3px; }
+  .callout p:last-child{ margin-bottom:0; }
+
+  .legend{ background:var(--surface); border-radius:3px; padding:8px 11px; margin:0 0 11px; }
+  .legend dl{ margin:0; display:grid; grid-template-columns:auto 1fr; gap:3px 10px; font-size:7.9pt; }
+  .legend dt{ white-space:nowrap; }
+  .legend dd{ margin:0; }
+  .legend p{ margin:0; font-size:7.8pt; color:var(--grey); }
+
+  footer{ position:fixed; bottom:0; left:0; right:0; background:var(--paper);
+          font-size:7pt; color:var(--grey);
+          border-top:1px solid var(--rule); padding-top:3px;
+          display:flex; justify-content:space-between; }
+  footer .lat{ direction:ltr; font-family:"IBM Plex Sans",sans-serif; }
+</style>
+</head>
+<body>
+
+<footer>
+  <span>MawjaLab · A1 Water Leak Detector · قائمة المكوّنات التفصيلية · Rev 0.1 · 2026-08-11</span>
+  <span class="lat">mawjalab.com · hello@mawjalab.com</span>
+</footer>
+
+<div class="brandbar">
+  <div class="lockup">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 220" role="img" aria-label="MawjaLab">
+      <path d="M 45 110 H 68 C 86 18, 122 18, 142 110 C 162 202, 198 202, 216 110 L 216 40 H 290 V 180 H 364 V 110 H 387"
+            fill="none" stroke="#B85C1F" stroke-width="30" stroke-linecap="butt" stroke-linejoin="round"/>
+      <circle cx="36" cy="110" r="15.5" fill="none" stroke="#B85C1F" stroke-width="13"/>
+      <circle cx="396" cy="110" r="15.5" fill="none" stroke="#B85C1F" stroke-width="13"/>
+    </svg>
+    <span class="word">Mawja<span class="lab">Lab</span></span>
+  </div>
+  <span class="arname">موجة لاب</span>
+</div>
+
+<h1>قائمة المكوّنات التفصيلية — <span class="en">A1 Water Leak Detector</span></h1>
+<p class="sub">
+  <span class="v">Rev 0.1</span> · <span class="v">2026-08-11</span> · مقابل الـ <span class="en">schematic</span>
+  <span class="v">water-leak-detector.kicad_sch</span>، المتحقَّق من مطابقته لـ <span class="v">sim-08g-rb3-2k2.net</span> ·
+  <b><span class="v">10</span> سطور، <span class="v">20</span> قطعة</b> — كل مكوّنات الـ <span class="en">schematic</span>
+  الثمانية عشر، زائد الـ <span class="en">perfboard</span> وسلك الـ <span class="en">probe</span> وهما ليسا رمزين في الـ
+  <span class="en">schematic</span> · <b><span class="v">$12.81</span></b> من <span class="en">Digi-Key</span> بكمّية
+  <span class="v">1</span> · <b>ليست قائمة إصدار</b> — الـ <span class="v">G3</span> ما زالت مفتوحة ولا
+  <span class="en">footprints</span> مُسنَدة بعد
+</p>
+
+<h2><span class="n">1</span>كيف تُقرأ هذه الوثيقة</h2>
+<p class="lead">
+  كل قطعة أدناه مقسّمة إلى كتلتين. <b style="color:#B85C1F">الخصائص التي يعتمد عليها هذا المشروع</b> — وعلامتها الخط
+  النحاسي — هي الأرقام التي تقرّر هل تعمل الدائرة أم لا: كل سطر منها يذكر نقطة التشغيل التي يجب أن يُقرأ عندها، والحدّ
+  الذي يجب أن يحقّقه، والهامش. أمّا <b>خصائص القطعة</b> — وعلامتها الخط الرمادي — فهي ما تكونه القطعة نفسها: الغلاف،
+  والتصنيفات، والتفاوتات، وكل ما يصحّ عليها بمعزل عن هذا المشروع. اقرأ الكتلة النحاسية لتبني الدائرة، واقرأ الرمادية
+  لتستبدل قطعة.
+</p>
+
+<div class="legend">
+  <dl>
+    <dt><span class="s pass">INSPECTED</span></dt>
+    <dd>مقروء من الـ <span class="en">datasheet</span> المذكور في السطر، بإصداره وصفحته. والحُكم محسوم.</dd>
+    <dt><span class="s calc">CALCULATED</span></dt>
+    <dd>مشتقّ من رقم مُحاكى أو مقروء. حساب، لا دليل على قطعة فيزيائية.</dd>
+    <dt><span class="s bench">BENCH</span></dt>
+    <dd>لا يُغلقه أي <span class="en">datasheet</span>. يصير قياسًا على الطاولة عند الـ <span class="en">bring-up</span>،
+        وحتى ذلك الحين يبقى ما يسنده <i>مُحاكى</i>. خمسة من حدود القبول التسعة في هذه الحالة.</dd>
+  </dl>
+</div>
+
+<div class="legend" style="margin-top:-4px">
+  <p><b style="color:#22262B">ملاحظة عن اللغة والمعرّفات.</b> النص عربي، والمصطلحات التقنية تبقى بالإنجليزية ولا تُكتب
+  بحروف عربية — فهي الكلمات نفسها في الـ <span class="en">datasheet</span> وفي <span class="en">KiCad</span>. والزوج
+  <span class="v">Q3a</span>/<span class="v">Q3b</span> في المحاكاة وحدود القبول اسمه <b style="color:#22262B"><span class="v">Q3</span>/<span class="v">Q5</span></b>
+  في الـ <span class="en">schematic</span> وفي هذه القائمة، لأن ترقيم <span class="en">KiCad</span> يشترط لاحقة رقمية؛
+  و<b style="color:#22262B"><span class="v">Q4</span> يحتفظ برقمه عمدًا</b>. الخريطة الكاملة في
+  <span class="v">schematic-notes.md</span>.<br>
+  <b style="color:#22262B">المصادر.</b> أسطر الـ <span class="en">datasheet</span> تذكر الوثيقة وإصدارها وصفحتها في
+  <span class="v">docs/03-hardware/</span>؛ والحدود والهوامش من <span class="v">component-acceptance-limits.md</span>
+  (محسوبة من مجموعة <span class="v">SIM-08g</span> ذات <span class="v">360</span> تشغيلة)؛ والأسعار والمخزون من
+  <span class="v">component-selection-results.md</span>، <span class="en">Digi-Key</span>،
+  بتاريخ <span class="v">2026-08-09</span>، بالدولار وبكمّية <span class="v">1</span>.
+  <b style="color:#22262B">ولا شيء في هذه الوثيقة مقيس (Measured).</b><br>
+  <b style="color:#22262B">التغطية، مفحوصة لا مُدّعاة.</b> قورنت قائمة مكوّنات الـ <span class="en">schematic</span>
+  المصدَّرة بجدول الملخّص أدناه: <b style="color:#22262B"><span class="v">18</span> من <span class="v">18</span> قطعة
+  موجودة هنا، ولا سطر في القائمة غائب عن الـ <span class="en">schematic</span>.</b>
+  و<span class="v">PCB1</span> و<span class="v">E1/E2</span> هما الاستثناءان المقصودان — فلوحة التجارب وقطعة السلك ليستا
+  رمزين في الـ <span class="en">schematic</span>.</p>
+</div>
+
+<div class="callout">
+  <div class="cap">الميزانية التي تحكم هذه القائمة كلها — 34.4 mV</div>
+  <p>تختصر سلسلة الإنذار إلى <span class="v">V_buzz = V_BAT − V_F(D1) − V_CE(sat)(Q4)</span>، ويجب أن يرى
+  <span class="v">BZ1</span> حدّه الأدنى للتشغيل زائد <span class="v">200 mV</span> من الهامش. وبقيم أسوأ الحالات في
+  النموذج يقع ركن <span class="v">NFR-001</span> الأدنى عند <span class="v">2.5 V</span> — مع
+  <b><span class="v">34.4 mV</span> فقط من الفائض الكلي</b>.</p>
+  <p><b>و<span class="v">D1</span> و<span class="v">Q4</span> و<span class="v">BZ1</span> يتقاسمون هذه الـ
+  <span class="v">34.4 mV</span>.</b> أي إنها المقدار الذي يُسمح لهذه القطع الثلاث الحقيقية أن تكون مجتمعةً أسوأ من
+  نماذجها به قبل أن يسقط ركن الـ <span class="v">2.5 V</span>. وكل مِلّي فولت بعده يزيح الركن بنسبة
+  <span class="v">1:1</span>. أمّا حدود القبول الستة الأخرى فهوامشها بين <span class="v">4×</span> و<span class="v">85×</span>
+  — فالتصميم ضيّق في موضع واحد بالضبط، وبقيّة القائمة مرتاحة.</p>
+</div>
+
+<h2><span class="n">2</span>الملخّص</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width:12%">المرجع</th><th style="width:5%" class="num">العدد</th>
+      <th style="width:31%">القطعة</th><th style="width:20%">الغلاف / التركيب</th>
+      <th style="width:10%" class="num">@1</th><th style="width:10%" class="num">السطر</th>
+      <th style="width:12%" class="num">المخزون</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="ref">BZ1</td><td class="num">1</td><td><span class="v">AI-3035-TWT-3V-R</span> — <span class="en">PUI Audio</span><br><span style="color:#9AA0A6"><span class="v">DK 668-1204-ND</span></span></td><td><span class="v">Ø30 × 20.1 mm</span>، دبّوسان بمسافة <span class="v">15 mm</span></td><td class="num">$4.29</td><td class="num">$4.29</td><td class="num">5,117</td></tr>
+    <tr><td class="ref">PCB1</td><td class="num">1</td><td><span class="v">DKS-SOLDERBREAD-02</span> — <span class="en">Digi-Key</span></td><td><span class="v">81.3 × 50.8 mm</span>، شبكة <span class="v">2.54 mm</span>، وجهان</td><td class="num">$3.49</td><td class="num">$3.49</td><td class="num">8,409</td></tr>
+    <tr><td class="ref">BT1</td><td class="num">1</td><td><span class="en">Keystone</span> <span class="v">2462</span> — بطاريتا <span class="v">AA</span>، بلا مفتاح<br><span style="color:#9AA0A6"><span class="v">DK 36-2462-ND</span></span></td><td><span class="en">PC pin</span>، <span class="en">THT</span></td><td class="num">$1.40</td><td class="num">$1.40</td><td class="num">48,462</td></tr>
+    <tr><td class="ref">Q1 Q2 Q3 Q5</td><td class="num">4</td><td><span class="v">2N3904BU</span> — <span class="en">onsemi</span>، <span class="en">NPN</span></td><td><span class="en">TO-92</span></td><td class="num">$0.28</td><td class="num">$1.12</td><td class="num">180,186</td></tr>
+    <tr><td class="ref">J1</td><td class="num">1</td><td><span class="v">OSTVN02A150</span> — <span class="en">On Shore</span>، موضعان</td><td><span class="en">screw terminal</span>، <span class="v">2.54 mm</span></td><td class="num">$0.94</td><td class="num">$0.94</td><td class="num">—</td></tr>
+    <tr><td class="ref">R1 … R8</td><td class="num">8</td><td><span class="v">CF14JT</span> — <span class="en">Stackpole</span><br><span style="color:#9AA0A6">غشاء كربوني، سُعِّرت على سطر الـ <span class="v">150 kΩ</span></span></td><td>محوري <span class="en">THT</span>، <span class="v">1/4 W</span></td><td class="num">$0.10</td><td class="num">$0.80</td><td class="num">85,519</td></tr>
+    <tr><td class="ref">C1</td><td class="num">1</td><td><span class="v">K104K10X7RF5UH5</span> — <span class="en">Vishay BC</span></td><td>شعاعي، مسافة <span class="v">5.00 mm</span></td><td class="num">$0.28</td><td class="num">$0.28</td><td class="num">224,189</td></tr>
+    <tr><td class="ref">Q4</td><td class="num">1</td><td><span class="v">2N3906BU</span> — <span class="en">onsemi</span>، <span class="en">PNP</span></td><td><span class="en">TO-92</span></td><td class="num">$0.27</td><td class="num">$0.27</td><td class="num">34,258</td></tr>
+    <tr><td class="ref">D1</td><td class="num">1</td><td><span class="v">1N5817-T</span> — <span class="en">Diodes Inc.</span></td><td><span class="en">DO-41</span> (<span class="en">DO-204AL</span>)</td><td class="num">$0.22</td><td class="num">$0.22</td><td class="num">54,086</td></tr>
+    <tr><td class="ref">E1 E2</td><td class="num">1</td><td><span class="en">Conrad</span> <span class="v">607615</span> — نحاس مطليّ بالفضة، <span class="v">0.60 mm</span><br><span style="color:#9AA0A6">أقطاب الـ <span class="en">probe</span>، من بكرة <span class="v">40 m</span></span></td><td>سلك عارٍ، يُشكَّل يدويًا</td><td class="num">n/p</td><td class="num">n/p</td><td class="num">—</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="5">المجموع، كمّية <span class="v">1</span>، سعر <span class="en">Digi-Key</span> بالدولار، <span class="v">2026-08-09</span></td><td class="num">$12.81</td><td class="num"></td></tr>
+  </tfoot>
+</table>
+<p style="font-size:7.6pt;color:#9AA0A6;margin-top:-2px">
+  مستثنى، حسب نطاق <span class="v">NFR-004</span>: البطاريتان وسلك التوصيل والقصدير.
+  <b style="color:#22262B"><span class="v">n/p</span> = غير مسعَّر</b> — فسلك الـ <span class="en">probe</span> بضعة
+  سنتيمترات من بكرة، وتكلفته لكل نموذج غير قابلة للفصل بمعنى مفيد؛ فسُجّل ولم يُقدَّر. وقد صار
+  <span class="v">NFR-004</span> <b style="color:#22262B">هدفًا لا متطلّبًا</b> في <span class="v">2026-08-11</span>
+  (<span class="v">D-012</span>)، لأن لا شيء هنا يُصنَّع؛ وهو محقَّق بفائض <span class="v">$2.19</span>.
+</p>
+
+<div class="callout">
+  <div class="cap">أين تذهب النقود، ولماذا يستحق هذا أن يُقال أمام الكاميرا</div>
+  <p><span class="v">BZ1</span> (<span class="v">$4.29</span>) و<span class="v">PCB1</span> (<span class="v">$3.49</span>)
+  يمثّلان <b><span class="v">61 %</span> من القائمة، وكلٌّ منهما وحده يتجاوز ميزانية الـ <span class="v">€3</span>
+  الأصلية</b>. أمّا الـ <span class="en">resistors</span> الثمانية — وهي موضوع الحلقة كلها — فثمنها
+  <b><span class="v">$0.80</span>، أي نحو <span class="v">6 %</span></b>. فالقطع التي <i>يدور حولها</i> هذا المشروع تكاد
+  تكون مجانية؛ والتكلفة في المحوّل الصوتي وفي اللوحة. والشراء بكمّية <span class="v">1</span> من موزّع كبير هو من أغلى
+  الطرق لشراء هذه القطع: فالأسطر المسعَّرة تهبط <span class="v">20–73 %</span> عند كمّية <span class="v">10</span>.</p>
+</div>
+
+<h2><span class="n">3</span>القطع الثلاث التي تتقاسم الـ 34.4 mV</h2>
+
+<section class="part">
+  <div class="part-head">
+    <div class="desig">BZ1</div>
+    <div class="grow">
+      <div><span class="pn"><span class="v">AI-3035-TWT-3V-R</span></span> <span class="mfr">— <span class="en">PUI Audio</span> · <span class="en">active piezo indicator</span></span></div>
+      <div class="role">الإنذار. اختير بالقرار <span class="v">D-010</span>؛ وحدّه الأدنى <span class="v">2.0 V</span> هو ما بُني عليه ركن <span class="v">NFR-001</span> عند <span class="v">2.5 V</span>.</div>
+    </div>
+    <div class="buy">1 off · $4.29 · $3.278 @10<br>DK 668-1204-ND · 5,117 in stock<br>25-week factory lead time</div>
+  </div>
+  <div class="part-body">
+    <div class="crit">
+      <div class="cap">الخصائص التي يعتمد عليها هذا المشروع</div>
+      <table>
+        <thead><tr><th style="width:19%">الخاصية</th><th style="width:16%">نقطة التشغيل</th><th style="width:17%">الحدّ المطلوب</th><th style="width:22%">الـ datasheet</th><th style="width:26%">الحُكم</th></tr></thead>
+        <tbody>
+          <tr><td><b>أدنى جهد تشغيل</b></td><td>يرى الـ <span class="en">buzzer</span> <span class="v">2.234 V</span> عند ركن الـ <span class="v">2.5 V</span></td><td><span class="v">L-4: ≤ 2.034 V</span></td><td><b><span class="v">2.0 V</span></b> — «<span class="en">Operating Voltage Range 2 ~ 5 VDC</span>»، ص <span class="v">1</span></td><td><span class="s pass">INSPECTED</span> ناجح، <b>بفائض <span class="v">34 mV</span></b>. وهذا هو الرقم الوحيد الذي يقوم عليه الركن</td></tr>
+          <tr><td><b>التيار المستقرّ</b></td><td><span class="v">3.2 mA</span> في النموذج عند الركن</td><td><span class="v">L-8: ≤ 29.3 mA</span></td><td><b><span class="v">9 mA</span> كحدّ أقصى</b> عند <span class="v">3 VDC</span>، ص <span class="v">1</span></td><td><span class="s pass">INSPECTED</span> ناجح — <span class="v">9.74 mA</span> إجمالًا = <span class="v">32 %</span> من <span class="v">NFR-003</span></td></tr>
+          <tr><td><b>شدّة الصوت عند الركن المنخفض</b></td><td><span class="v">2.23 V</span></td><td><span class="v">NFR-007: ≥ 80 dB</span></td><td>حدّ أدنى <span class="v">100 dBA</span> على <span class="v">10 cm</span> (ص <span class="v">1</span>)؛ ومنحنى ص <span class="v">2</span> أدنى بنحو <span class="v">3 dB</span> عند الركن</td><td><span class="s pass">INSPECTED</span> نحو <span class="v">97 dB</span>، <b>بهامش <span class="v">17 dB</span></b>. قراءة نسبية — فمحور ص <span class="v">2</span> يقول <span class="v">30 cm</span> والجدول يقول <span class="v">10 cm</span>، ولا ينجو من هذا التناقض إلا <i>الفرق</i> بين نقطتين على المنحنى نفسه</td></tr>
+          <tr><td><b><span class="en">turn-on inrush</span></b></td><td>حِمل سعوي خلف مذبذب داخلي</td><td>يؤثّر في <span class="v">34.4 mV</span> الخاصة بـ <span class="v">L-2</span></td><td><b>غير محدَّد</b> — في أي موضع</td><td><span class="s bench">BENCH</span> وهو الافتراض الأشدّ عضًّا في هذا التصميم</td></tr>
+          <tr><td><b>أقصى تيار عند نقطة التشغيل</b></td><td><span class="v">2.23 V</span></td><td>—</td><td><b>لا وجود له.</b> الـ <span class="v">9 mA</span> حدّ أقصى عند <span class="v">3 VDC</span>؛ وكل ما عداه من رسم عنوانه «<span class="en">Typical</span>»</td><td><span class="s bench">BENCH</span> نسبة الأقصى إلى النموذجي <span class="v">2.3×</span> حيث يوجدان معًا، فقد تسحب أسوأ قطعة نحو <span class="v">7 mA</span> عند الركن — وهذا ينقل نقطة قراءة <span class="v">L-2</span> من <span class="v">3.2 mA</span> إلى <span class="v">7 mA</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="gen">
+      <div class="cap">خصائص القطعة — datasheet إصدار F، 2024-07-23</div>
+      <table>
+        <tbody>
+          <tr><td style="width:20%"><b>النوع</b></td><td style="width:30%"><span class="en">active piezo indicator</span>، مذبذبه داخله، نغمة مستمرّة</td><td style="width:20%"><b>الجسم</b></td><td><span class="v">Ø30 × 20.1 mm</span> إجمالًا (<span class="v">19.3 mm</span> للجسم)، <span class="v">8 g</span> — ص <span class="v">3</span></td></tr>
+          <tr><td><b>مدى التغذية</b></td><td><span class="v">2 – 5 VDC</span></td><td><b>الأطراف</b></td><td><span class="v">2 × Ø0.8 ± 0.05 mm</span>، بطول نحو <span class="v">4.5 mm</span>، <b>بمسافة <span class="v">15 mm</span></b> — ص <span class="v">3</span></td></tr>
+          <tr><td><b>النقطة المقنَّنة</b></td><td><span class="v">3 VDC</span></td><td><b>القطبية</b></td><td>علامة «<span class="v">+</span>» فقط؛ وقد أُزيلت علامة السالب في الإصدار <span class="v">D</span> (<span class="v">2011</span>) — ص <span class="v">3</span> و<span class="v">5</span></td></tr>
+          <tr><td><b>حرارة التشغيل</b></td><td><span class="v">−30 … +70 °C</span> (تغطي <span class="v">5–40 °C</span> في <span class="v">A-004</span>)</td><td><b>الغلاف</b></td><td><span class="en">PBT</span>؛ أطراف نحاس مطليّ بالقصدير — ص <span class="v">1</span></td></tr>
+          <tr><td><b>اللحام</b></td><td>يدوي وموجي؛ والغسل مسموح مع الملصق الواقي</td><td><b>مُحاكى كـ</b></td><td>مقاومة مكافئة <span class="v">690 Ω</span> (<span class="v">MA-002</span>) — لا نموذج تبديل</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><b>أمران يجب ضبطهما على الطاولة.</b> مسافة الأطراف <span class="v">15 mm</span>
+    <b>خارج شبكة الـ <span class="en">perfboard</span> ذات الـ <span class="v">2.54 mm</span></b>
+    (<span class="v">15 mm = 5.906 × 2.54</span>). وفرد كل طرف للخارج بمقدار <span class="v">0.12 mm</span> يعيده إلى
+    الشبكة — وهو ثنيٌ تافه على طرف قطره <span class="v">0.8 mm</span> — أو استعمل ذيلَي سلك قصيرين. وهو مستقطب بعلامة
+    واحدة فقط: في هذه البنية العلوية <b>يذهب طرف «<span class="v">+</span>» إلى مجمّع <span class="v">Q4</span></b>.
+    والمؤشّر النشط المعكوس يصمت عادةً بلا عطل ظاهر، وهذه مضلّلة محتملة عند الـ <span class="en">bring-up</span>، فعلّمه
+    قبل اللحام. وبوزن <span class="v">8 g</span> يحتاج أيضًا إلى تثبيت ميكانيكي لا إلى طرفيه فقط.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="desig">Q4</div>
+    <div class="grow">
+      <div><span class="pn"><span class="v">2N3906BU</span></span> <span class="mfr">— <span class="en">onsemi</span> · <span class="en">PNP</span> للأغراض العامة</span></div>
+      <div class="role">المفتاح العلوي (<span class="v">D-009</span>) — الـ <span class="en">transistor</span> الذي استعاد <span class="v">0.65 V</span> وجعل ركن الـ <span class="v">2.5 V</span> ممكنًا.</div>
+    </div>
+    <div class="buy">1 off · $0.27<br>34,258 in stock</div>
+  </div>
+  <div class="part-body">
+    <div class="crit">
+      <div class="cap">الخصائص التي يعتمد عليها هذا المشروع</div>
+      <table>
+        <thead><tr><th style="width:19%">الخاصية</th><th style="width:16%">نقطة التشغيل</th><th style="width:17%">الحدّ المطلوب</th><th style="width:22%">الـ datasheet</th><th style="width:26%">الحُكم</th></tr></thead>
+        <tbody>
+          <tr><td><b><span class="v">V_CE(sat)</span></b> — أشدّ رقم حساسية في القائمة</td><td><span class="v">I_C = 3.2 mA</span>، <span class="v">I_B = 380 µA</span>، كسب مفروض ≈ <span class="v">7</span>، عند <span class="v">5 °C</span></td><td><span class="v">L-2: ≤ 89.5 mV</span></td><td><span class="v">250 mV</span> كحدّ أقصى عند <b><span class="v">10 mA</span></b> / <span class="v">I_B = 1 mA</span> — ص <span class="v">2</span>. ومنحنى التيار المنخفض <i>نموذجي</i></td><td><span class="s bench">BENCH</span> <b>لا يمكن إغلاقه.</b> الرقم المضمون الوحيد يتجاوز الحدّ بـ <span class="v">2.8×</span> عند <span class="v">3.1×</span> من تيار التصميم. والنموذج <span class="v">55.1 mV</span></td></tr>
+          <tr><td><b>كسب التيار <span class="v">h_FE</span></b></td><td><span class="v">I_C = 3.2 mA</span></td><td><span class="v">L-5: ≥ 7</span></td><td><b>حدّ أدنى <span class="v">80</span></b> عند <span class="v">1.0 mA</span>؛ و<span class="v">100</span> عند <span class="v">10 mA</span> — ص <span class="v">2</span></td><td><span class="s pass">INSPECTED</span> ناجح بـ <b><span class="v">11×</span></b> فأكثر. فالكسب ليس خطرًا هنا</td></tr>
+          <tr><td><b>تيار القطع <span class="v">I_CEX</span></b> — دفاع الإنذار الكاذب</td><td>حالة الجفاف، <span class="v">40 °C</span></td><td><span class="v">L-6: I_off ≤ 106 µA</span></td><td><b><span class="v">≤ 50 nA</span></b> عند <span class="v">25 °C</span> — ص <span class="v">2</span></td><td><span class="s pass">INSPECTED</span> ناجح — نحو <span class="v">0.14 µA</span> عند <span class="v">40 °C</span>، أي <b><span class="v">0.13 %</span> من الحدّ</b>. فالـ <span class="en">transistor</span> ليس مصدر خطر التسريب</td></tr>
+          <tr><td><b><span class="v">V_EBO</span></b> — تركيب البطارية بالمقلوب</td><td><span class="v">3 V</span> معكوسة (<span class="v">D-005</span> يجعل التركيب هو مفتاح التشغيل)</td><td>أكبر من <span class="v">3 V</span></td><td><b><span class="v">5.0 V</span></b> — ص <span class="v">2</span></td><td><span class="s pass">INSPECTED</span> فالعكس لا يكسر وصلة الباعث والقاعدة</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="gen">
+      <div class="cap">خصائص القطعة — <span class="en">Fairchild</span>، <span class="v">1997</span></div>
+      <table>
+        <tbody>
+          <tr><td style="width:20%"><b>الحدود القصوى</b></td><td style="width:30%"><span class="v">V_CEO 40 V</span> · <span class="v">I_C 200 mA</span> · <span class="v">P_D 625 mW</span></td><td style="width:20%"><b>المستعمل فعلًا</b></td><td><span class="v">3.3 V</span> · <span class="v">5.4 mA</span> · نحو <span class="v">13 mW</span> — تُحقَّق بلا عناء</td></tr>
+          <tr><td><b>الغلاف</b></td><td><span class="en">TO-92</span>، <span class="en">THT</span> (<span class="v">NFR-005</span>)</td><td><b><span class="v">V_BE(sat)</span></b></td><td>بين <span class="v">0.65 V</span> و<span class="v">0.85 V</span> عند <span class="v">10 mA</span> — ما يجعل عتبة الـ <span class="v">0.5 V</span> في <span class="v">L-6</span> متحفّظة</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><b>ملاحظتان عند الطلب.</b> الـ <span class="en">datasheet</span> المحفوظ هو وثيقة
+    <b><span class="en">Fairchild</span></b>، بينما يبيع <span class="en">Digi-Key</span> قطعة
+    <b><span class="en">onsemi</span></b> <span class="v">2N3906BU</span>، وقد استحوذت <span class="en">onsemi</span>
+    على <span class="en">Fairchild</span>، فالأرقام هي نفسها. تحقّق من نسخة <span class="en">onsemi</span> قبل الطلب —
+    القيم يُفترض أن تكون متطابقة لكن ترقيم الأشكال قد يختلف، و<span class="v">L-2</span> يعتمد على شكل.
+    و<b>هذا الـ <span class="en">datasheet</span> يرسم أطراف الـ <span class="en">TO-92</span> بترتيب
+    <span class="v">C–B–E</span>. لا تنقل هذا الترتيب إلى الـ <span class="v">2N3904</span></b> — راجع رسمه هو.
+    فلوحة التجارب لا تمنح فرصة ثانية.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="desig">D1</div>
+    <div class="grow">
+      <div><span class="pn"><span class="v">1N5817-T</span></span> <span class="mfr">— <span class="en">Diodes Inc.</span> · <span class="en">Schottky</span></span></div>
+      <div class="role">حماية من عكس البطارية (<span class="v">D-007</span>). اختير لانخفاض هبوطه الأمامي — وهي الخاصية نفسها التي لا يحدّدها الـ <span class="en">datasheet</span> عند نقطة تشغيله.</div>
+    </div>
+    <div class="buy">1 off · $0.22<br>54,086 in stock</div>
+  </div>
+  <div class="part-body">
+    <div class="crit">
+      <div class="cap">الخصائص التي يعتمد عليها هذا المشروع</div>
+      <table>
+        <thead><tr><th style="width:19%">الخاصية</th><th style="width:16%">نقطة التشغيل</th><th style="width:17%">الحدّ المطلوب</th><th style="width:22%">الـ datasheet</th><th style="width:26%">الحُكم</th></tr></thead>
+        <tbody>
+          <tr><td><b>الجهد الأمامي <span class="v">V_F</span></b></td><td><span class="v">I_F = 3.6 mA</span> عند <span class="v">5 °C</span> (فالبرودة أسوأ، نحو <span class="v">−2 mV/K</span>)</td><td><span class="v">L-3: ≤ 244.9 mV</span></td><td><b><span class="v">450 mV</span> كحدّ أقصى عند <span class="v">1.0 A</span></b> — ص <span class="v">1</span>. ومحور الشكل <span class="v">3</span> <b>يبدأ من <span class="v">10 mA</span></b>، حيث يقرأ نحو <span class="v">0.20 V</span></td><td><span class="s bench">BENCH</span> <b>أسوأ من <span class="v">L-2</span>:</b> الرقم المضمون الوحيد عند <b><span class="v">278×</span></b> من تيار التصميم، والمنحنى لا يبلغ نقطة التشغيل أصلًا. والنموذج <span class="v">210.5 mV</span> — لا يُناقَض ولا يُؤكَّد</td></tr>
+          <tr><td><b>التسريب العكسي</b> — ما تستنزفه بطارية معكوسة</td><td><span class="v">3 V</span> عكسًا = <span class="v">15 %</span> من الـ <span class="v">20 V</span> المقنَّنة</td><td>ألّا يكون عطلًا</td><td>الحدّ <b><span class="v">1.0 mA</span></b> عند <span class="v">25 °C</span> <i>عند الجهد المقنَّن</i>؛ والشكل <span class="v">4</span> يقرأ نحو <b><span class="v">4 µA</span></b> عند <span class="v">15 %</span> — ص <span class="v">1</span> و<span class="v">2</span></td><td><span class="s pass">INSPECTED</span> الـ <span class="v">4 µA</span> مهملة أمام <span class="v">25.5 µA</span> تسحبها الدائرة أصلًا. وحتى عند الحدّ المضمون <span class="v">1 mA</span> يستغرق تفريغ زوج معكوس نحو <span class="v">92</span> يومًا — استنزاف بطيء لا عطل</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="gen">
+      <div class="cap">خصائص القطعة — Vishay وثيقة 88525، إصدار 01-Jul-2020</div>
+      <table>
+        <tbody>
+          <tr><td style="width:20%"><b>التصنيف</b></td><td style="width:30%">حجب <span class="v">20 V</span> · متوسط <span class="v">1 A</span></td><td style="width:20%"><b>الغلاف</b></td><td><span class="en">DO-41</span>، محوري <span class="en">THT</span></td></tr>
+          <tr><td><b><span class="v">V_F</span> أقصى</b></td><td><span class="v">0.450 V</span> عند <span class="v">1.0 A</span> · <span class="v">0.750 V</span> عند <span class="v">3.1 A</span></td><td><b><span class="v">I_R</span> أقصى</b></td><td><span class="v">1.0 mA</span> عند <span class="v">25 °C</span> · <span class="v">10 mA</span> عند <span class="v">100 °C</span></td></tr>
+          <tr><td><b><span class="v">C_J</span> نموذجي</b></td><td><span class="v">125 pF</span> عند <span class="v">4.0 V</span>، <span class="v">1.0 MHz</span></td><td><b>طريقة الاختبار</b></td><td>أسطر <span class="v">V_F</span> نبضة <span class="v">300 µs</span> بدورة <span class="v">1 %</span> — أي بلا تسخين ذاتي، وهذا في صالحنا قليلًا</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><b>ولماذا هذا السطر هو الأصدق في القائمة.</b> لا أحد يحدّد <span class="en">Schottky</span> بتصنيف
+    <span class="v">1 A</span> عند <span class="v">3.6 mA</span>. فالأرقام المضمونة تسكن أعلى مدى القطعة، حيث الهبوط
+    كبير والحدّ الأقصى رخيص الوعد — وهذا التصميم يعمل أدنى من ذلك بمرتبتين إلى ثلاث مراتب. وقراءة
+    <span class="v">3.6 mA</span> من الشكل <span class="v">3</span> تعني استقراءً تحت المدى المرسوم، فالسجل الصادق أنه
+    <b>قياس على الطاولة</b> لا فحص. و<span class="v">D1</span> هو أيضًا الـ <span class="v">0.19–0.21 V</span> التي
+    سيستعيدها القرار المفتوح باستبعاد <span class="v">D-007</span>.</p>
+  </div>
+</section>
+
+<h2><span class="n">4</span>بقيّة القطع الفعّالة</h2>
+
+<section class="part">
+  <div class="part-head">
+    <div class="desig">Q1 Q2<br>Q3 Q5</div>
+    <div class="grow">
+      <div><span class="pn"><span class="v">2N3904BU</span></span> <span class="mfr">— <span class="en">onsemi</span> · <span class="en">NPN</span> · <span class="v">4</span> قطع</span></div>
+      <div class="role"><span class="v">Q1</span>/<span class="v">Q2</span> هما الـ <span class="en">Schmitt trigger</span> (<span class="v">D-004</span>)، و<span class="v">Q3</span>/<span class="v">Q5</span> هما الـ <span class="en">Darlington</span> الذي يغذّي <span class="v">Q4</span>.</div>
+    </div>
+    <div class="buy">4 off · $0.28 ea · $1.12<br>180,186 in stock</div>
+  </div>
+  <div class="part-body">
+    <div class="crit">
+      <div class="cap">الخصائص التي يعتمد عليها هذا المشروع</div>
+      <table>
+        <thead><tr><th style="width:19%">الخاصية</th><th style="width:16%">نقطة التشغيل</th><th style="width:17%">الحدّ المطلوب</th><th style="width:22%">الـ datasheet</th><th style="width:26%">الحُكم</th></tr></thead>
+        <tbody>
+          <tr><td><b>الكسب β عند التيار المنخفض</b> (<span class="v">Q1</span>، <span class="v">Q2</span>) — يضبط تيارات سلاسل الانحياز ومنها الاستهلاك الساكن</td><td><span class="v">I_C = 10 – 20 µA</span></td><td><span class="v">L-9</span>: الاستهلاك الساكن <span class="v">≤ 250 µA</span></td><td><b>غير موصَّف</b> — فـ <span class="v">10–20 µA</span> دون المدى الذي يوصّفه المصنّعون</td><td><span class="s bench">BENCH</span> النموذج يعطي أسوأ حالة <span class="v">25.5 µA</span> → <b>هامش <span class="v">9.8×</span></b>. وكسب مخيّب عند التيار المنخفض يكلّف عمر البطارية لا المطابقة</td></tr>
+          <tr><td><b>أرضية إشباع الـ <span class="en">Darlington</span></b> (<span class="v">Q3</span>، <span class="v">Q5</span>)</td><td><span class="v">V_BE + V_CE(sat)</span> عند نحو <span class="v">0.5 mA</span></td><td><span class="v">L-7: I_base(Q4) ≥ ~40 µA</span></td><td>رقم نموذج <span class="v">0.698 – 0.740 V</span></td><td><span class="s bench">BENCH</span> يمكن أن ترتفع الأرضية <b>نحو <span class="v">0.75 V</span></b> فوق قيمتها في النموذج قبل أن يخرج <span class="v">Q4</span> من الإشباع. <b>ليست حاملة للحِمل</b> — تُقرأ بعد <span class="v">L-2</span> و<span class="v">L-3</span> و<span class="v">L-4</span></td></tr>
+          <tr><td><b>ثبات نقطة التشغيل أمام β</b></td><td>β من <span class="v">40</span> إلى <span class="v">300</span> (<span class="v">7.5×</span>)</td><td>نطاق <span class="v">FR-001</span>/<span class="v">FR-002</span></td><td>—</td><td><span class="s calc">SIMULATED</span> تتحرّك النقطة <b><span class="v">1.7 %</span></b> عبر المدى كله — وقيم الـ <span class="en">Schmitt</span> اختيرت لهذه اللامبالاة بالذات</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="gen">
+      <div class="cap">خصائص القطعة</div>
+      <table>
+        <tbody>
+          <tr><td style="width:20%"><b>الغلاف</b></td><td style="width:30%"><span class="en">TO-92</span>، <span class="en">THT</span></td><td style="width:20%"><b>مُحاكى كـ</b></td><td><span class="v">MA-001</span>، β محصور بين <span class="v">40</span> و<span class="v">300</span></td></tr>
+          <tr><td><b>تيارات الدائرة</b></td><td><span class="v">10 – 20 µA</span> (<span class="en">Schmitt</span>) · نحو <span class="v">0.5 mA</span> (مجمّع الـ <span class="en">Darlington</span>)</td><td><b>ترتيب الأطراف</b></td><td><b>يجب قراءته من رسم هذه القطعة</b> — فترتيب <span class="v">C–B–E</span> الخاص بالـ <span class="v">2N3906</span> لا ينتقل إليها</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><b>نتيجة، وهي الثغرة الورقية الوحيدة في هذه القائمة: لا يوجد <span class="en">datasheet</span> للـ
+    <span class="v">2N3904</span> في المستودع.</b> فأوراق <span class="v">1N5817</span> و<span class="v">2N3906</span>
+    و<span class="v">AI-3035</span> محفوظة ومذكورة صفحةً صفحة، أمّا أوراق الـ <span class="v">2N3904</span> فلا — ولذلك
+    <b>ليس أيّ من أرقامها مفحوصًا (<span class="en">Inspected</span>)</b>. ولا شيء هنا يعتمد عليها — فحدّاها هامشهما نحو
+    <span class="v">10×</span> وكلاهما بند طاولة على أي حال — لكن <b>ترتيب الأطراف يجب تأكيده من ورقة
+    <span class="en">onsemi</span> قبل بناء لوحة التجارب</b>، وينبغي حفظ الورقة إلى جانب الثلاث الأخرى.</p>
+  </div>
+</section>
+
+<h2><span class="n">5</span>القطع السالبة، ولماذا التفاوت هو الجزء المثير</h2>
+
+<section class="part">
+  <div class="part-head">
+    <div class="desig">R1 … R8</div>
+    <div class="grow">
+      <div><span class="pn"><span class="v">CF14JT</span></span> <span class="mfr">— <span class="en">Stackpole</span> · غشاء كربوني · <span class="v">1/4 W</span> · <span class="v">±5 %</span> · <span class="v">8</span> قطع</span></div>
+      <div class="role">موضوع الحلقة كلها (<span class="v">LR-003</span>)، و<span class="v">6 %</span> من تكلفة القائمة.</div>
+    </div>
+    <div class="buy">8 off · $0.10 ea · $0.80<br>$0.027 @10 · 85,519 in stock</div>
+  </div>
+  <div class="part-body">
+    <div class="crit">
+      <div class="cap">الخصائص التي يعتمد عليها هذا المشروع</div>
+      <table>
+        <thead><tr><th style="width:8%">المرجع</th><th style="width:9%" class="num">القيمة</th><th style="width:12%">اسم المحاكاة</th><th style="width:39%">ماذا يفعل، وما الذي يعتمد على قيمته</th><th style="width:16%" class="num">أسوأ تبديد</th><th style="width:16%" class="num">مقابل 250 mW</th></tr></thead>
+        <tbody>
+          <tr><td class="ref">R1</td><td class="num">180 k</td><td><span class="v">Rpart</span></td><td>الطرف السفلي لمقسّم القياس. يشكّل مع الـ <span class="en">probe</span> المقسّم الذي يقرؤه الـ <span class="en">Schmitt</span>، وهو المهيمن على مسار القياس عند كل قيمة للـ <span class="en">probe</span></td><td class="num">60 µW</td><td class="num">4 200×</td></tr>
+          <tr><td class="ref">R2</td><td class="num">470 k</td><td><span class="v">Rc1</span></td><td>حِمل مجمّع <span class="v">Q1</span>، والنصف العلوي من مقسّم <span class="v">B2</span></td><td class="num">23 µW</td><td class="num">11 000×</td></tr>
+          <tr><td class="ref">R3</td><td class="num">300 k</td><td><span class="v">Rb</span></td><td>النصف السفلي من مقسّم <span class="v">B2</span> — ومعًا يحدّدان موضع قاعدة <span class="v">Q2</span></td><td class="num">36 µW</td><td class="num">6 900×</td></tr>
+          <tr><td class="ref">R4</td><td class="num">150 k</td><td><span class="v">Rc2</span></td><td>حِمل مجمّع <span class="v">Q2</span> — أي خرج الـ <span class="en">Schmitt</span> الذي يقود الـ <span class="en">Darlington</span></td><td class="num">73 µW</td><td class="num">3 400×</td></tr>
+          <tr><td class="ref">R5</td><td class="num">24 k</td><td><span class="v">Re</span></td><td><b>يضبط الـ <span class="en">hysteresis</span>.</b> تشغيل عند <span class="v">428 kΩ</span> وإطلاق عند <span class="v">700 kΩ</span> — وهي الفجوة التي تحفظ <span class="v">FR-005</span> من التقطّع</td><td class="num">454 µW</td><td class="num">550×</td></tr>
+          <tr><td class="ref">R6</td><td class="num">220 k</td><td><span class="v">Rbe</span></td><td>مصرف قاعدة الـ <span class="en">Darlington</span> — يصرّف تسريب <span class="v">Q3</span> ليُطفأ الزوج تمامًا</td><td class="num">49 µW</td><td class="num">5 100×</td></tr>
+          <tr><td class="ref">R7</td><td class="num">2.2 k</td><td><span class="v">Rb3</span></td><td><b>قيادة قاعدة <span class="v">Q4</span>.</b> <span class="v">379 µA</span> عند الركن. جُمّدت عند <span class="v">2.2 k</span> في <span class="v">SIM-08g</span> — بتيار إنذار أقل <span class="v">13–15 %</span> من الـ <span class="v">1 k</span> التي حلّت محلّها</td><td class="num">4.95 mW</td><td class="num">50×</td></tr>
+          <tr><td class="ref">R8</td><td class="num">4.7 k</td><td><span class="v">Reb</span></td><td><b>دفاع الإنذار الكاذب.</b> يمتصّ تيار إطفاء الطبقة السابقة قبل أن يولّد <span class="v">V_EB</span> كافيًا لتشغيل <span class="v">Q4</span> — بهامش <span class="v">85×</span> داخل مدى التشغيل</td><td class="num">2.32 mW</td><td class="num">108×</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="gen">
+      <div class="cap">خصائص القطعة</div>
+      <table>
+        <tbody>
+          <tr><td style="width:20%"><b>التفاوت</b></td><td style="width:30%"><span class="v">±5 %</span> — <b>وهو بالضبط المدى الذي استُعمل في مجموعة الأركان ذات الـ <span class="v">360</span> تشغيلة</b></td><td style="width:20%"><b>تصنيف القدرة</b></td><td><span class="v">1/4 W</span> (<span class="v">250 mW</span>) — اختير للتداول والتوفّر لا للتبديد</td></tr>
+          <tr><td><b>النوع</b></td><td>غشاء كربوني، محوري <span class="en">THT</span></td><td><b>الجهد على أيٍّ منها</b></td><td><span class="v">≤ 3.3 V</span>، مقابل قطعة مصنَّفة لمئات الفولتات</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><b>قاعدة الاستبدال غير البديهية.</b> لا يجوز إعادة تقييم <span class="v">R7</span> و<span class="v">R8</span>
+    (<span class="v">Rb3</span>/<span class="v">Reb</span>) <b>كلٍّ على حدة</b>. فالمنطقة الصالحة هي هضبة
+    <span class="v">SIM-08d</span>: <span class="v">{Rb3 ≤ 2.2 kΩ} × {Reb 2.2 … 4.7 kΩ}</span>، مع
+    <span class="v">Reb ≲ 5.4 kΩ</span> حدًّا لحالة الإطفاء؛ والزوج المجمَّد تحقَّق منه عبر <span class="v">360</span>
+    تشغيلة أركان. أمّا <span class="v">Reb</span> عند <span class="v">10 kΩ</span> وعند <span class="v">22 kΩ</span>
+    فكلاهما يُنتج إنذارات كاذبة. وما عدا ذلك يجوز استبداله بحرّية عند <span class="v">±5 %</span>.<br>
+    <b>أسوأ تبديد</b> <span class="s calc">CALCULATED</span> بالعلاقة <span class="v">V_BAT,max²/R</span> عند ركن
+    <span class="v">3.3 V</span> — وهو حدّ أعلى صارم، إذ لا تتجاوز أي عقدة جهد الـ <span class="en">rail</span>.
+    والتبديد الحقيقي أقل.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="desig">C1</div>
+    <div class="grow">
+      <div><span class="pn"><span class="v">K104K10X7RF5UH5</span></span> <span class="mfr">— <span class="en">Vishay BC</span> · <span class="v">100 nF ±10 %</span> · <span class="v">50 V</span> · <span class="en">X7R</span></span></div>
+      <div class="role">مرشّح عقدة القياس، <span class="v">Csense</span>. رُكّب بسبب نتيجة محاكاة خالفت الحدس (<span class="v">SIM-04</span>).</div>
+    </div>
+    <div class="buy">1 off · $0.28 · $0.163 @10<br>224,189 in stock</div>
+  </div>
+  <div class="part-body">
+    <div class="crit">
+      <div class="cap">الخصائص التي يعتمد عليها هذا المشروع</div>
+      <table>
+        <thead><tr><th style="width:23%">الخاصية</th><th style="width:19%">نقطة التشغيل</th><th style="width:32%">ماذا يشتري</th><th style="width:26%">الحُكم</th></tr></thead>
+        <tbody>
+          <tr><td><b>السعة <span class="v">= 100 nF</span></b></td><td>عند عقدة القياس، إلى الأرضي</td><td><b>خفض الالتقاط <span class="v">5×</span></b>، وضمان <b>انتقال واحد نظيف في الخرج</b> عند كل مستوى اضطراب جُرّب — وبدونه تفشل الدائرة عند التقاط <span class="v">2 µA</span></td><td><span class="s calc">SIMULATED</span> <span class="v">SIM-04</span>، بخطوات <span class="v">1 pF / 10 nF / 100 nF / 1 µF</span></td></tr>
+          <tr><td><b>الثمن في زمن الاستجابة</b></td><td>ميزانية <span class="v">FR-007</span> البالغة <span class="v">1 s</span></td><td><span class="v">2.9 ms</span> — أي <span class="v">0.3 %</span> من الميزانية</td><td><span class="s calc">SIMULATED</span> رخيص إلى حدّ أنه لم يكن مقايضة</td></tr>
+          <tr><td><b>الأثر على العتبات</b></td><td>التشغيل / الإطلاق</td><td>إزاحة أقل من <b><span class="v">2 %</span></b></td><td><span class="s calc">SIMULATED</span> لا يحرّك نطاق الكشف</td></tr>
+          <tr><td><b>التصنيف الجهدي مقابل الانحياز</b></td><td><span class="v">3.3 V</span> على قطعة <span class="v">50 V</span></td><td><span class="v">6.6 %</span> من المقنَّن — ففقد السعة بسبب انحياز الجهد المستمر مهمل، وهذا <i>لا</i> يصحّ على <span class="en">X7R</span> يعمل قرب تصنيفه</td><td><span class="s calc">CALCULATED</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="gen">
+      <div class="cap">خصائص القطعة</div>
+      <table>
+        <tbody>
+          <tr><td style="width:20%"><b>العازل</b></td><td style="width:30%"><span class="en">X7R</span> — صنف <span class="en">EIA</span> الثاني، <span class="v">±15 %</span> عبر <span class="v">−55 … +125 °C</span></td><td style="width:20%"><b>التفاوت</b></td><td><span class="v">±10 %</span> عند <span class="v">25 °C</span></td></tr>
+          <tr><td><b>التصنيف</b></td><td><span class="v">50 V DC</span></td><td><b>الغلاف</b></td><td>شعاعي، مسافة أطراف <span class="v">5.00 mm</span>، <span class="en">THT</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><b>أبقِ مكانه على اللوحة حتى لو تبيّن أن بيئتك هادئة</b> — وهذه توصية <span class="v">SIM-04</span>
+    نفسها. فمكان غير مأهول لا يكلّف شيئًا، ومكان مفقود لا يمكن إضافته بعد التصنيع. والسيراميك أو الفيلم كلاهما يصلح؛
+    والقطعة أعلاه هي السيراميك المسعَّر.</p>
+  </div>
+</section>
+
+<h2><span class="n">6</span>الواجهة والميكانيك والـ probe</h2>
+
+<section class="part">
+  <div class="part-head">
+    <div class="desig">J1</div>
+    <div class="grow">
+      <div><span class="pn"><span class="v">OSTVN02A150</span></span> <span class="mfr">— <span class="en">On Shore</span> · <span class="en">screw terminal</span> بموضعين</span></div>
+      <div class="role">حيث يُركَّب الـ <span class="en">probe</span>. وهو الوصلة الوحيدة التي يخدمها المستخدم على اللوحة.</div>
+    </div>
+    <div class="buy">1 off · $0.94</div>
+  </div>
+  <div class="part-body">
+    <div class="crit">
+      <div class="cap">الخصائص التي يعتمد عليها هذا المشروع</div>
+      <table>
+        <thead><tr><th style="width:23%">الخاصية</th><th style="width:23%">نقطة التشغيل</th><th style="width:54%">لماذا تهمّ هنا</th></tr></thead>
+        <tbody>
+          <tr><td><b>التسريب السطحي بين الطرفين</b></td><td>عقدة القياس تعمل عند <span class="v">180 kΩ</span></td><td>أي مسار تسريب هنا يقع <b>على التوازي مع الـ <span class="en">probe</span></b> ولا يمكن تمييزه عن الماء. و<span class="v">FR-002</span> يذكر بقايا الـ <span class="en">flux</span> صراحةً، ونقطة التشغيل <span class="v">428 kΩ</span> — فمسار من هذه الرتبة عبر هذا الموصّل يرفع إنذارًا كاذبًا. نظّف اللوحة وافحصها بعد اللحام</td></tr>
+          <tr><td><b>مسافة الأطراف</b></td><td><span class="v">2.54 mm</span></td><td>على شبكة لوحة التجارب. <b>وكانت ورقة العمل تطلب <span class="v">5.08 mm</span></b> — وهذا سليم كهربائيًا وميكانيكيًا، لكن <b>تأكّد أن المِشبك يقبل سلك <span class="en">probe</span> قطره <span class="v">0.60 mm</span></b> قبل الطلب</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="desig">E1 E2</div>
+    <div class="grow">
+      <div><span class="pn"><span class="en">Conrad Components</span> <span class="v">607615</span></span> <span class="mfr">— نحاس مطليّ بالفضة، <span class="v">0.60 mm</span>، غير مطليّ بالورنيش</span></div>
+      <div class="role">أقطاب الـ <span class="en">probe</span>. ليست رمزًا في الـ <span class="en">schematic</span> — بل الموصلان اللذان يجسر بينهما الماء.</div>
+    </div>
+    <div class="buy">a few cm off a 40 m spool<br>not priced (n/p)</div>
+  </div>
+  <div class="part-body">
+    <div class="crit">
+      <div class="cap">الخصائص التي يعتمد عليها هذا المشروع</div>
+      <table>
+        <thead><tr><th style="width:23%">الخاصية</th><th style="width:23%">القيمة</th><th style="width:54%">لماذا تهمّ هنا</th></tr></thead>
+        <tbody>
+          <tr><td><b>المعدن المبتلّ فضة</b>، لا قصدير ولا نحاس</td><td>نحاس إلكتروليتي بسطح مطليّ بالفضة، وغير مطليّ بالورنيش صراحةً</td><td>صُحّح في <span class="v">2026-08-09</span>، ويلغي استنتاجًا سابقًا من صورة بأنه «مقصدر». <b>فحديث الـ <span class="en">electrolysis</span> في <span class="v">LR-001</span> هو إذن عن الفضة</b>، وزوج <span class="v">Ag/AgCl</span> من أفضل الأزواج سلوكًا — وهذه قرينة ضعيفة ضدّ فرضية الواجهة <span class="v">~60 kΩ</span> (<span class="v">H-1</span>) التي يشحن الإصدار الأول دون حسمها</td></tr>
+          <tr><td><b>سُمك الطلاء</b></td><td>بضعة ميكرومترات فوق النحاس</td><td><b>وتآكله يكشف النحاس.</b> غير مهمّ لعرض توضيحي، ومهمّ لأي اختبار تحمّل</td></tr>
+          <tr><td><b>الهندسة (الإصدار <span class="v">v3</span>، كما بُني)</b></td><td>دبّوسا شعر، فجوة <span class="v">5.08 mm</span>، طول تقابل <span class="v">30 mm</span>، <span class="v">K = 60 m⁻¹</span></td><td>يوضع <b>مستلقيًا</b> لا عموديًا — فعموديًا يزداد الطول المبتلّ مع العمق ولا يمكن أن توجد هضبة. والنطاق المتوقَّع <span class="v">0.4 … 12 kΩ</span> لم يُؤكَّد قط؛ والقراءات المقيسة بللًا تقع بين <span class="v">13</span> و<span class="v">79 kΩ</span></td></tr>
+          <tr><td><b>المقيس بللًا / جفافًا</b></td><td><span class="v">≈ 13 … 79 kΩ</span> بللًا · <b><span class="v">OL</span></b> جفافًا</td><td>أسوأ قراءة بللًا <b>أدنى بـ <span class="v">2.5×</span> من <span class="v">200 kΩ</span> في <span class="v">FR-001</span></b> وأدنى بـ <span class="v">5.4×</span> من نقطة التشغيل <span class="v">428 kΩ</span>. وعلى هذا قُبل <span class="v">D-003</span> — <b>لهذا الـ <span class="en">probe</span> في هذا الماء</b>، لا على وجه العموم</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><b>الحدّ المعلن للإصدار الأول، وموضعه في الفيديو.</b> في أسوأ حالة مياه عسِرة من
+    <span class="v">A-001</span> سيقرأ هذا الـ <span class="en">probe</span> نحو <span class="v">1.2 MΩ</span>
+    و<b>لن يشتغل</b>. ولم يُقس ثابت الخلية ولا <span class="en">conductivity</span> ماء الاختبار — فقد أُخرج ذلك
+    البرنامج من النطاق في <span class="v">2026-08-11</span> (<span class="v">D-012</span>) — فقُبل نطاق الكشف على
+    أدلّة ثنائية بدل إعادة اشتقاقه. وهو أكبر حدّ معروف لهذا البناء.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="desig">BT1</div>
+    <div class="grow">
+      <div><span class="pn"><span class="en">Keystone</span> <span class="v">2462</span></span> <span class="mfr">— حامل بطاريتَي <span class="v">AA</span>، <span class="en">PC pins</span>، بلا مفتاح</span></div>
+      <div class="role">التغذية، وهو أيضًا مفتاح التشغيل بحكم <span class="v">D-005</span>: تركيب البطاريتين يشغّل الجهاز.</div>
+    </div>
+    <div class="buy">1 off · $1.40 · $1.162 @10<br>DK 36-2462-ND · 48,462 in stock</div>
+  </div>
+  <div class="part-body">
+    <div class="crit">
+      <div class="cap">الخصائص التي يعتمد عليها هذا المشروع</div>
+      <table>
+        <thead><tr><th style="width:23%">الخاصية</th><th style="width:23%">نقطة التشغيل</th><th style="width:54%">لماذا تهمّ هنا</th></tr></thead>
+        <tbody>
+          <tr><td><b>بلا مفتاح</b></td><td><span class="v">D-005</span></td><td>قرار مقصود: يحذف قطعة ونمط عطل، <b>ويجعل تركيب البطارية بالمقلوب فعلًا متوقّعًا من المستخدم</b> — وهذا وحده سبب وجود <span class="v">D1</span></td></tr>
+          <tr><td><b>خليّتان، <span class="v">3.0 V</span> اسميًا</b></td><td><span class="v">D-002</span> · نافذة <span class="v">NFR-001</span> بين <b><span class="v">2.5</span> و<span class="v">3.3 V</span></b></td><td>الـ <span class="v">3.3 V</span> هي جهد الدائرة المفتوحة لخليّة جديدة عند أحمال الميكروأمبير، وليست خطأً مطبعيًا؛ والـ <span class="v">2.5 V</span> هي الركن الذي اشتراه <span class="v">D-009</span>. ودون <span class="v">2.5 V</span> <b>يظلّ الكشف يعمل ولا يعمل الإنذار</b> — ولا يعلن الجهاز ذلك، لأن مؤشّر ضعف البطارية خارج نطاق الإصدار الأول</td></tr>
+          <tr><td><b>السعة</b></td><td><span class="v">2200 mAh</span> مفترضة</td><td><span class="s calc">CALCULATED</span> كل أرقام التحمّل (نحو <span class="v">17</span> يومًا عالقًا في البلل مع القطعة النموذجية، ونحو <span class="v">9.4</span> يومًا عند حدّها الأقصى) تقوم على هذا الرقم. <b>و<span class="v">A-003</span> — أي الاستشهاد بـ <span class="en">datasheet</span> خليّة حقيقية — ما زال مفتوحًا</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="desig">PCB1</div>
+    <div class="grow">
+      <div><span class="pn"><span class="v">DKS-SOLDERBREAD-02</span></span> <span class="mfr">— <span class="en">Digi-Key</span> · <span class="en">perfboard</span> بوجهين</span></div>
+      <div class="role">ركيزة النموذج الملحوم. ولا تُصنَّع أي <span class="en">PCB</span> في الإصدار الأول (<span class="v">LR-004</span>).</div>
+    </div>
+    <div class="buy">1 off · $3.49 · $3.19 @10<br>8,409 in stock</div>
+  </div>
+  <div class="part-body">
+    <div class="crit">
+      <div class="cap">الخصائص التي يعتمد عليها هذا المشروع</div>
+      <table>
+        <thead><tr><th style="width:23%">الخاصية</th><th style="width:23%">القيمة</th><th style="width:54%">لماذا تهمّ هنا</th></tr></thead>
+        <tbody>
+          <tr><td><b>شبكة <span class="v">2.54 mm</span></b></td><td><span class="v">81.3 × 50.8 mm</span>، وجهان</td><td><b>مسافة أطراف <span class="v">BZ1</span> البالغة <span class="v">15 mm</span> خارج هذه الشبكة</b> — وهو التعارض الميكانيكي الوحيد في القائمة. افرد كل طرف <span class="v">0.12 mm</span>، أو استعمل ذيلَي سلك</td></tr>
+          <tr><td><b>التسريب السطحي للوحة</b></td><td>حالة الجفاف، في كاشف <i>ماء</i></td><td>يستثنيه <span class="v">L-6</span> صراحةً ولا يغطّيه أي <span class="en">datasheet</span>. ولوحة كانت في الماء بالأمس قرأت <b><span class="v">65 kΩ</span></b> بين قطبيها في صباح اليوم التالي — رطوبة متبقّية لا عطل، لكنها سبب بدء كل قياس بفحص جفاف مسبق</td></tr>
+          <tr><td><b><span class="v">27 %</span> من تكلفة القائمة</b></td><td><span class="v">$3.49</span></td><td>الثانية بعد الـ <span class="en">buzzer</span>، وأغلى من الـ <span class="en">resistors</span> الثمانية ونوعَي الـ <span class="en">transistor</span> والـ <span class="en">diode</span> مجتمعةً</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<h2><span class="n">7</span>ما لا تستطيع هذه القائمة أن تخبرك به</h2>
+<table>
+  <thead><tr><th style="width:22%">البند</th><th style="width:13%">يؤثّر في</th><th style="width:65%">لماذا لا يغلقه أي datasheet، وأين يُحسم</th></tr></thead>
+  <tbody>
+    <tr><td><b><span class="v">Q4 V_CE(sat)</span> عند <span class="v">3.2 mA</span></b></td><td><span class="v">L-2</span></td><td>محدَّد فقط عند <span class="v">10 mA</span> و<span class="v">50 mA</span>، ومنحنى التيار المنخفض نموذجي. عند الـ <span class="en">bring-up</span>: قراءة فولتميتر واحدة عبر <span class="v">Q4</span> والإنذار يعمل</td></tr>
+    <tr><td><b><span class="v">D1 V_F</span> عند <span class="v">3.6 mA</span></b></td><td><span class="v">L-3</span></td><td>محدَّد فقط عند <span class="v">1.0 A</span> و<span class="v">3.1 A</span>، ومحور المنحنى يتوقّف عند <span class="v">10 mA</span>. عند الـ <span class="en">bring-up</span>: قراءة فولتميتر واحدة عبر <span class="v">D1</span></td></tr>
+    <tr><td><b>مجموعهما</b></td><td><span class="v">L-1</span></td><td>المجموع وحده هو المُلزِم — فلكلٍّ أن يأخذ أكثر إن أخذ الآخر أقل. <b>وحتى يُقاس الاثنان يبقى ركن <span class="v">2.5 V</span> في <span class="v">NFR-001</span> <i>مُحاكى</i></b>، ولا يستطيع اختيار المكوّنات رفعه</td></tr>
+    <tr><td><b><span class="en">turn-on inrush</span> للـ <span class="en">buzzer</span></b></td><td><span class="v">L-2</span></td><td>غير محدَّد؛ و<span class="v">MA-002</span> يمثّل الـ <span class="en">piezo</span> بـ <span class="v">690 Ω</span>. واندفاع حِمل سعوي يرفع هبوط <span class="v">Q4</span> اللحظي مقابل <span class="v">34.4 mV</span> من الفائض</td></tr>
+    <tr><td><b>β لـ <span class="v">Q1</span>/<span class="v">Q2</span> عند <span class="v">10–20 µA</span></b></td><td><span class="v">L-9</span></td><td>دون المدى الذي يوصّفه المصنّعون. والهامش نحو <span class="v">10×</span>، فالكلفة عمر بطارية لا مطابقة</td></tr>
+    <tr><td><b>أرضية الـ <span class="en">Darlington</span></b></td><td><span class="v">L-7</span></td><td>رقم نموذج. قد يخطئ بـ <span class="v">0.75 V</span> قبل أن يخرج <span class="v">Q4</span> من الإشباع — يُقرأ بعد الثلاثة أعلاه</td></tr>
+    <tr><td><b>التسريب السطحي للوحة</b></td><td><span class="v">L-6</span></td><td>مستثنى من <span class="v">L-6</span> ببنائه. قياس في حالة الجفاف عند أدنى تغذية تستطيع الطاولة ضبطها</td></tr>
+    <tr><td><b>الإنذار الكاذب بالتكاثف</b></td><td><span class="v">FR-002</span></td><td>الغشاء المحسوب للتشغيل <span class="v">7.9 µm</span>، وربما <span class="v">2.8 µm</span>. <b><span class="v">P-8</span> — الاختبار الوحيد الباقي قبل تجميد الـ <span class="en">schematic</span></b></td></tr>
+    <tr><td><b>الـ <span class="en">footprints</span></b></td><td>مرحلة الـ <span class="en">PCB</span></td><td>الأغلفة مذكورة في كل مكان، لكن لا رمز في الـ <span class="en">schematic</span> يحمل <span class="en">footprint</span> بعد. تُسنَد في مرحلة التخطيط</td></tr>
+  </tbody>
+</table>
+
+</body>
+</html>

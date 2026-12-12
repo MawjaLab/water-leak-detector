@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MawjaLab — A1 Water Leak Detector — Probe Programme Summary</title>
+<style>
+  :root{
+    --paper:#FAFAF7; --ink:#22262B; --copper:#B85C1F; --grey:#9AA0A6;
+    --rule:#D8D4CC; --surface:#F2EFEA;
+  }
+  @page{ size:A4; margin:12mm 12mm 10mm 12mm; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"IBM Plex Sans","Noto Sans",sans-serif;
+    font-weight:400; font-size:8.1pt; line-height:1.37;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  code,.mono,td.mono{ font-family:"IBM Plex Mono","DejaVu Sans Mono",monospace; }
+
+  .brandbar{ display:flex; align-items:center; justify-content:space-between;
+             border-bottom:2px solid var(--copper); padding-bottom:5px; margin-bottom:10px; }
+  .lockup{ display:flex; align-items:center; gap:9px; }
+  .lockup svg{ width:34px; height:auto; display:block; }
+  .word{ font-size:14pt; font-weight:700; letter-spacing:-0.01em; }
+  .word .lab{ color:var(--copper); }
+  .ar{ font-family:"IBM Plex Sans Arabic","Noto Kufi Arabic",sans-serif;
+       font-size:11pt; color:var(--grey); direction:rtl; }
+
+  h1{ font-size:16pt; font-weight:700; margin:0 0 3px; letter-spacing:-0.01em; }
+  .sub{ color:var(--grey); font-size:8.1pt; margin:0 0 9px; }
+  .sub b{ color:var(--ink); font-weight:600; }
+
+  h2{ font-size:10pt; font-weight:700; margin:11px 0 5px; letter-spacing:-0.005em;
+      border-bottom:1px solid var(--rule); padding-bottom:2px;
+      break-after:avoid; page-break-after:avoid; break-inside:avoid; }
+  h2 .n{ color:var(--grey); font-weight:400; margin-right:7px; }
+  h2 .hint{ color:var(--grey); font-weight:400; font-size:7.4pt; margin-left:8px; }
+  p{ margin:0 0 6px; }
+  b,strong{ font-weight:600; }
+
+  table{ width:100%; border-collapse:collapse; margin:3px 0 6px; font-size:7.5pt; }
+  th{ text-align:left; font-weight:600; font-size:6.6pt; text-transform:uppercase;
+      letter-spacing:0.055em; color:var(--grey); border-bottom:1px solid var(--rule);
+      padding:2px 6px 2px 0; vertical-align:bottom; }
+  td{ padding:3px 6px 3px 0; border-bottom:1px solid #D8D4CC; vertical-align:top; }
+  tr:last-child td{ border-bottom:none; }
+  td.id{ font-family:"IBM Plex Mono",monospace; font-weight:600; white-space:nowrap; }
+  td.num,th.num{ text-align:right; white-space:nowrap; font-family:"IBM Plex Mono",monospace; }
+  .pass{ color:var(--copper); font-weight:600; }
+  .open{ color:var(--grey); }
+
+  .keys{ display:flex; flex-wrap:wrap; gap:0; border:1px solid var(--copper);
+         border-radius:3px; overflow:hidden; margin:2px 0 9px; break-inside:avoid; }
+  .key{ flex:1 1 16%; padding:5px 9px; border-right:1px solid #D8D4CC; }
+  .key:last-child{ border-right:none; }
+  .key .kv{ font-family:"IBM Plex Mono",monospace; font-size:9.6pt; font-weight:600;
+            color:var(--copper); display:block; line-height:1.2; }
+  .key .kl{ font-size:6.7pt; text-transform:uppercase; letter-spacing:0.05em;
+            color:var(--grey); display:block; margin-top:2px; }
+  .key .kr{ font-size:7.1pt; color:var(--ink); display:block; margin-top:1px; }
+
+  .plain{ background:var(--surface); border-radius:3px; padding:6px 10px; margin:6px 0 8px;
+          break-inside:avoid; }
+  .plain .cap{ font-size:6.8pt; font-weight:700; text-transform:uppercase;
+               letter-spacing:0.07em; color:var(--grey); margin-bottom:3px; }
+  .plain p:last-child{ margin-bottom:0; }
+  .plain ul{ margin:0; padding-left:14px; }
+  .plain li{ margin-bottom:2px; }
+  .plain li:last-child{ margin-bottom:0; }
+
+  .callout{ border:1px solid var(--copper); border-radius:3px; background:#F2EFEA;
+            padding:7px 10px; margin:7px 0 9px; break-inside:avoid; }
+  .callout .cap{ font-size:6.8pt; font-weight:700; text-transform:uppercase;
+                 letter-spacing:0.07em; color:var(--copper); margin-bottom:3px; }
+  .callout p:last-child{ margin-bottom:0; }
+
+  ul.tight{ margin:0 0 6px; padding-left:14px; font-size:7.6pt; }
+  ul.tight li{ margin-bottom:2px; }
+  ul.tight li:last-child{ margin-bottom:0; }
+
+  .eq{ font-family:"IBM Plex Mono",monospace; font-size:8pt; background:var(--surface);
+       border-radius:3px; padding:5px 9px; margin:5px 0 7px; break-inside:avoid; }
+
+  .lead{ font-size:8.3pt; }
+  .note{ font-size:7.2pt; color:var(--grey); margin-top:-2px; }
+
+  .pagewrap{ width:100%; border-collapse:collapse; margin:0; font-size:inherit; }
+  .pagewrap > tbody > tr > td, .pagewrap > tfoot > tr > td{
+      padding:0; border:none; vertical-align:top; }
+  .footspace{ height:5mm; }
+
+  footer{ position:fixed; bottom:0; left:0; right:0; background:var(--paper);
+          font-size:6.7pt; color:var(--grey);
+          border-top:1px solid var(--rule); padding-top:3px;
+          display:flex; justify-content:space-between; }
+</style>
+</head>
+<body>
+
+<footer>
+  <span>MawjaLab · A1 Water Leak Detector · Probe programme summary · 2026-08-12 · summary only — the probe documents govern</span>
+  <span>mawjalab.com · hello@mawjalab.com</span>
+</footer>
+
+<table class="pagewrap">
+<tfoot><tr><td><div class="footspace"></div></td></tr></tfoot>
+<tbody><tr><td>
+
+<div class="brandbar">
+  <div class="lockup">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 220" role="img" aria-label="MawjaLab">
+      <path d="M 45 110 H 68 C 86 18, 122 18, 142 110 C 162 202, 198 202, 216 110 L 216 40 H 290 V 180 H 364 V 110 H 387"
+            fill="none" stroke="#B85C1F" stroke-width="30" stroke-linecap="butt" stroke-linejoin="round"/>
+      <circle cx="36" cy="110" r="15.5" fill="none" stroke="#B85C1F" stroke-width="13"/>
+      <circle cx="396" cy="110" r="15.5" fill="none" stroke="#B85C1F" stroke-width="13"/>
+    </svg>
+    <span class="word">Mawja<span class="lab">Lab</span></span>
+  </div>
+  <span class="ar">موجة لاب</span>
+</div>
+
+<h1>Probe programme — summary</h1>
+<p class="sub">
+  A1 Water Leak Detector · three probes, five measurement sessions, <b>P-7 unrun after four attempts</b> ·
+  <b>descoped 2026-08-11 (D-012)</b>, P-8 survives · condensed from <b>probe-characterisation.md</b>,
+  <b>probe-v2-geometry.md</b>, <b>probe-v3-geometry.md</b> and <b>probe-measurement-protocol.md</b>
+</p>
+
+<p class="lead">
+  The programme existed to answer one question: <b>what is the probe's cell constant, so the detection band can be
+  sized from geometry instead of from one reading in one water?</b> It did not answer it. It produced a working
+  model, three built probes, a hypothesis nobody has tested, and — through five sessions in which four measurements
+  failed on lab technique rather than on rigour — <b>the most reusable lessons-learned material in the project.</b>
+  <b>A descoped test is not a discredited one</b>: the reasoning below stands, and P-1/P-6 are where a v2 should start.
+</p>
+
+<div class="keys">
+  <div class="key"><span class="kv">60.0 m⁻¹</span><span class="kl">v3 cell constant</span><span class="kr">Calculated, flat</span></div>
+  <div class="key"><span class="kv">1.20 kΩ</span><span class="kl">Predicted</span><span class="kr">@ 500 µS/cm</span></div>
+  <div class="key"><span class="kv">13…79 kΩ</span><span class="kl">Measured wet</span><span class="kr">4 sessions, 3 geometries</span></div>
+  <div class="key"><span class="kv">OL</span><span class="kl">Measured dry</span><span class="kr">vs FR-002's 2 MΩ</span></div>
+  <div class="key"><span class="kv">7.9 µm</span><span class="kl">Film trigger</span><span class="kr">P-8, untested</span></div>
+  <div class="key"><span class="kv">~50×</span><span class="kl">Model vs bench</span><span class="kr">unexplained</span></div>
+</div>
+
+<h2><span class="n">1</span>The model, and the two regimes that decide which formula applies</h2>
+<p>
+  Two parallel cylinders of radius <i>a</i> at centre distance <i>d</i>, wetted over length <i>L</i>, in a medium of
+  conductivity σ. The probe lies <b>at an insulating boundary</b> — a floor, a board — so the current is confined to
+  a half-space and <b>every resistance doubles</b> (method of images, a factor absent from the formula as usually quoted):
+</p>
+<div class="eq">K = 2 · arccosh(d / 2a) / (π · L)&nbsp;&nbsp;&nbsp;&nbsp;R = K / σ&nbsp;&nbsp;&nbsp;&nbsp;h* = π · d / (2 · arccosh(d / 2a)) = 2.82 mm</div>
+<p>
+  Below the crossover depth <b>h*</b> the geometry stops behaving like two cylinders in a medium and becomes sheet
+  conduction through a layer, <code>R = d/(σ·h·L)</code>.
+</p>
+<div class="callout">
+  <div class="cap">The finding that closed off a design direction rather than opening one</div>
+  <p><b>A condensation film obeys exactly the same equation as a shallow leak.</b> They are the same object at
+  different thicknesses, and no geometric feature separates them — a probe that detects a 5 µm leak film will alarm
+  on a 5 µm condensation film, because electrically there is nothing to tell apart. <b>FR-002's false-alarm immunity
+  is therefore not a geometry problem and cannot be solved as one.</b> It is a threshold problem; geometry only
+  decides where the layer boundary falls. Worth finding before an afternoon went into electrode shapes.</p>
+</div>
+
+<h2><span class="n">2</span>Three probes<span class="hint">v1 measured 2026-08-02 · v2 built 2026-08-05 · v3 built 2026-08-08</span></h2>
+<table>
+  <thead><tr><th style="width:8%">Probe</th><th style="width:24%">Build</th><th style="width:11%">K</th><th style="width:14%">Predicted @ 500 µS/cm</th><th style="width:13%">Measured</th><th style="width:30%">What it established</th></tr></thead>
+  <tbody>
+    <tr><td class="id">v1</td><td>Two flat <b>coils</b> of 0.60 mm wire on a polystyrene carrier; gap 10 mm, immersion 4 mm</td><td class="num">279 m⁻¹</td><td class="num">5.6 kΩ</td><td class="num">120 kΩ<br>± 20 kΩ</td><td>Cell constant already <b>3× A-002's assumed 1 cm⁻¹</b>. Reading <b>22× above</b> the prediction — and 120 kΩ implies σ ≈ 23 µS/cm, below the softest water A-001 admits. A coil's "gap" and "immersed length" do not mean what they mean for parallel wires</td></tr>
+    <tr><td class="id">v2</td><td>Two straight parallel wires on perfboard; gap <b>5.08 mm</b> (two pitches), bridged ≈ 20.7 mm</td><td class="num">90 m⁻¹</td><td class="num">1.80 kΩ</td><td class="num">59–79 kΩ</td><td><b>33–44× high</b> — the discrepancy survived a complete change of geometry, so it is not geometric. The photographs supplied the better reading: the board was glued to v1's <b>floating</b> carrier, so it sat at the surface under a 60–90 µm film, not in the water</td></tr>
+    <tr><td class="id">v3</td><td>Two hairpins side by side on a perfboard spine; gap 5.08 mm, legs 30 mm, U width 20 mm</td><td class="num">60.0 m⁻¹</td><td class="num">1.20 kΩ<br><span class="open">0.42…1.20</span></td><td class="num">62–80 kΩ</td><td>Bought <b>coverage</b> (facing leg 20 → 30 mm) and paid <b>1.5× in film immunity</b> (11.9 → 7.9 µm) — exactly the trade v2 §4 wrote down in advance. Sensitivity unchanged, as it must be: it depends on <i>d</i>, <i>a</i> and the specification L_min</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">3</span>Three lengths were doing three jobs and had been treated as one</h2>
+<table>
+  <thead><tr><th style="width:14%">Length</th><th style="width:20%">Governs</th><th style="width:66%">Consequence</th></tr></thead>
+  <tbody>
+    <tr><td class="id">L_min</td><td><b>Sensitivity</b> — the shortest bridged length that must trigger</td><td>A <i>specification</i>, not a build property, so it does not move when the probe gets longer. At 10 mm bridged: K = 180 m⁻¹ → 36.0 kΩ at A-001's 50 µS/cm floor, <b>5.6× under FR-001's 200 kΩ</b> and 11.9× under the 428 kΩ trigger point. Identical for v2 and v3</td></tr>
+    <tr><td class="id">L_total</td><td><b>Coverage</b> and <b>film exposure</b></td><td>Making the probe longer does not make it more sensitive to a small puddle — it makes it more likely to <i>find</i> one, and more likely to false-alarm on a film. Both linearly</td></tr>
+    <tr><td class="id">h</td><td><b>Which regime applies</b></td><td>Above h* = 2.82 mm the two-cylinder model; below it, sheet conduction. h* depends only on <i>d</i> and <i>a</i>, so it survived both rebuilds untouched</td></tr>
+  </tbody>
+</table>
+<p class="note">
+  This decomposition is what turns D-003's blanket ×10 margin into an itemised one: a wetting case stated as a
+  specification, a polarisation factor, and an end-effect allowance carried explicitly because L_min/d sits where
+  the 2-D formula understates R — non-conservatively.
+</p>
+
+<h2><span class="n">4</span>P-7, four attempts, never run<span class="hint">and each failure produced something the successful test would not have</span></h2>
+<table>
+  <thead><tr><th style="width:13%">Session</th><th style="width:30%">What went wrong</th><th style="width:57%">What it produced anyway</th></tr></thead>
+  <tbody>
+    <tr><td class="id">2026-08-07<br><span class="open">floating foam</span></td><td><b>The v2 probe was never connected.</b> The electrodes in the water were the multimeter's own grabber hooks resting on wet polystyrene</td><td>Pressing the probe under dropped R from ~78 kΩ to 13…15 kΩ — <b>about 5×, the direction the model predicts, and the first bench evidence for the film hypothesis.</b> The right experiment on the wrong electrodes. A drift series that <i>fell</i> 2.3× as water crept across the foam — so the sign of the drift is not safe to assume</td></tr>
+    <tr><td class="id">2026-08-08<br><span class="open">round bowl</span></td><td>The bowl is round, the pool collects in the middle, and the flat probe slid onto the side slope <b>above the waterline</b>. The meter reads OL on the MΩ range at four timestamps — a probe touching water cannot read OL</td><td>The hazard worth remembering: at 780–840 s the readings are <b>the owner's hand</b> — 1.02 kΩ, almost exactly on v3's predicted 1.2 kΩ plateau. Had those been entered as sweep rows, the worksheet would have printed <b>PLATEAU CONFIRMED</b>. Only the video caught it</td></tr>
+    <tr><td class="id">2026-08-09<br><span class="open">dry bowl</span></td><td><b>Not one of the run conditions was met.</b> The bowl is dry for all 8 minutes; the probe hangs vertically in air by its leads; nothing was poured</td><td><b>The dry v3 board read 64–69 kΩ across its electrodes with no water near it</b> — residual moisture from the day before, drying out. It sits right on top of every "film" reading the project had recorded. Produced the missing pre-flight: nobody had ever written down that <i>with the electrodes dry and apart, the board must read OL</i></td></tr>
+    <tr><td class="id">2026-08-09<br><span class="open">suspended</span></td><td>Setup nearly right — flat-bottomed dish, probe taped to a block, clips clear, water genuinely poured — but the electrodes hang <b>in air above</b> the shallow layer, and the probe is still vertical</td><td>Cleared the dry board (<b>OL</b> confirmed — no built-in defect). Corrected the electrode metal to <b>silver-plated copper</b>, which matters because Ag/AgCl is the classic <i>non-polarisable</i> pair. And produced <b>H-1</b> — see below</td></tr>
+  </tbody>
+</table>
+
+<div class="plain">
+  <div class="cap">Why a vertical run could never have worked, which is the sharpest consequence of the v3 shape</div>
+  <p>Lying <b>flat</b>, the wetted facing length is fixed at 30 mm the moment water covers the wire, so deeper water
+  changes nothing and the resistance flattens — <b>that flattening is the entire verdict P-7 looks for.</b> Held
+  <b>vertically</b>, pushing deeper wets <i>more leg</i>: L grows, K falls as 1/L, and R keeps falling for as long as
+  there is dry wire left. <b>There is no plateau to find.</b> A vertical run would have reported a model failure, and
+  the model would have been fine — and neither the dwell rule, nor the two controls, nor the banded outcome table
+  would have caught it, because all three were written about <i>how to read the meter</i> and none about
+  <i>how the probe sits</i>.</p>
+</div>
+
+<h2><span class="n">5</span>H-1 — the hypothesis v1 ships without answering<span class="hint">open point 23; unresolved by owner decision</span></h2>
+<p>
+  In four sessions and roughly 45 minutes of undisturbed data, <b>nothing has ever read below ~13 kΩ</b>, and three
+  different physical arrangements in two vessels all landed in the same 60–80 kΩ band. The owner's proposal: the
+  model is wrong and ~62 kΩ is what this probe actually gives.
+</p>
+<table>
+  <thead><tr><th style="width:26%">Reading of H-1</th><th style="width:74%">Verdict on the arithmetic</th></tr></thead>
+  <tbody>
+    <tr><td><b>The geometry gives 62 kΩ</b></td><td><b>Cannot be right, and not narrowly.</b> With K = 60.0 m⁻¹ a bulk reading of 62 kΩ needs σ ≈ <b>9.7 µS/cm</b> — demineralised territory, against German tap water at 300–800 µS/cm. Turned around, it needs K ≈ 3100 m⁻¹, <b>about 52× the built geometry</b>, i.e. a facing length of 0.6 mm rather than 30 mm. No plausible error in <i>d</i>, <i>a</i> or <i>L</i> covers that</td></tr>
+    <tr><td><b>The <i>interface</i> gives ~60 kΩ and the geometry is a small correction on top</b></td><td><b>Very plausibly right, and this is the version worth testing.</b> <code>R = K/σ + R_interface</code> with R_interface ≈ 60 kΩ reproduces every observation the project has, and being fixed rather than scaling with the water explains why three geometries landed in one band. Same number, completely different consequences</td></tr>
+  </tbody>
+</table>
+<p>
+  <b>P-6 decides it, and does not need P-7 to succeed first.</b> A dilution series plots
+  <code>R(n) = (K/σ_tap)·n + R_interface</code> against dilution factor — <b>the slope is the geometry and the
+  intercept is the interface</b>, and they separate without an absolute conductivity figure. It needs the probe
+  dipped consistently into five cups, not depth control. <b>If H-1 is right, P-6 is a much easier experiment than
+  the one that defeated four sessions.</b>
+</p>
+<p>
+  <b>And it is not a disaster if true.</b> A ~60 kΩ series term still sits <b>7× below the 428 kΩ trigger point</b>,
+  so the detector still fires. What changes is the story, not the function — the probe would be reading its own
+  interface rather than the water, which is arguably <i>better</i> for robustness across A-001's range, and D-003's
+  band would need re-deriving around a fixed offset instead of a scaling one.
+</p>
+
+<h2><span class="n">6</span>What survived the cut, and what the two defences are</h2>
+<table>
+  <thead><tr><th style="width:14%">Item</th><th style="width:86%">Status</th></tr></thead>
+  <tbody>
+    <tr><td class="id">P-8</td><td><b>The one live test — the condensation false alarm.</b> Kept while P-1…P-7 were dropped for three reasons: it is the only remaining item that can still move a <i>threshold</i>, it is a real field failure mode for a leak detector, and it is <b>passive</b> — a dry probe in a sealed humid jar for four hours, with none of the depth control, plateau or immersion geometry that defeated four sessions. It blocks G3, and it costs no attended time. <b>Pass = never below 2 MΩ. A probe that is dry at the end is a non-run, not a pass</b></td></tr>
+    <tr><td class="id">Step-0</td><td><b>Pre-flight: the dry board must read OL between the electrodes.</b> The old check tested continuity <i>along</i> each wire — written to catch a broken electrode, and silent about conduction <i>between</i> wires, which is the fault that actually turned up. A board that was in water yesterday reads 65 kΩ today</td></tr>
+    <tr><td class="id">10-second</td><td><b>Watch the reading as the water arrives — it must drop.</b> If it stays at OL, the electrodes are not in the water. One line, and it would have saved three of the four sessions</td></tr>
+    <tr><td class="id">Hands off</td><td>Skin across the electrodes reads 1…10 kΩ — <b>the same band the pass criterion occupies</b>, so a grip reads as a pass. No fix inside the worksheet is possible; the defences are the pre-flight and filming the run</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">7</span>What D-012 closed, and what stays unknown</h2>
+<p>
+  <b>D-003's band is accepted as a binary result, not re-derived.</b> Wet: every reading across four sessions,
+  three geometries and two vessels falls in <b>≈ 13…79 kΩ</b> — the worst is 2.5× below FR-001's 200 kΩ and 5.4×
+  below the 428 kΩ trigger point. Dry: <b>OL</b>, against FR-002's 2 MΩ.
+</p>
+<div class="callout">
+  <div class="cap">This is acceptance for the water it was measured in, not validation in general</div>
+  <p>Three things stop being knowable in v1: <b>the probe's cell constant</b>, <b>the conductivity of the test water</b>,
+  and therefore <b>whether the band transfers to other water</b>. A-001's worst-case soft water remains the stated
+  exposure — <b>this probe would read ≈ 1.2 MΩ there and not trigger at all.</b> That is the largest known limitation
+  of v1, it is an accepted limitation rather than an open task, and it must be said out loud in the video.
+  H-1 stays a hypothesis. AC probe excitation stays a v2 idea.</p>
+</div>
+<p>
+  <b>The honest reading of why the phase took so long</b>, which belongs in lessons-learned rather than in the design
+  record: it was not the rigour. Four of the lost sessions failed on lab technique — wrong electrodes in the water,
+  a round bowl, a probe hanging in air over an empty dish — and a minimal project would have hit every one of them.
+  Descoping does not fix that; the step-0 pre-flight and the ten-second check do, and both stay.
+</p>
+
+<p class="note">
+  Condensed view for review and for the lessons-learned chapter. It adds no analysis and decides nothing. Where it
+  disagrees with <code>probe-characterisation.md</code>, <code>probe-v2-geometry.md</code>,
+  <code>probe-v3-geometry.md</code> or <code>probe-measurement-protocol.md</code>, those govern.
+</p>
+
+</td></tr></tbody>
+</table>
+
+</body>
+</html>

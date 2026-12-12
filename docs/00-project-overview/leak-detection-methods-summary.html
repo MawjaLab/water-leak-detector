@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MawjaLab — A1 Water Leak Detector — Leak Detection Methods at a Glance</title>
+<style>
+  :root{
+    --paper:#FAFAF7; --ink:#22262B; --copper:#B85C1F; --grey:#9AA0A6;
+    --rule:#D8D4CC; --surface:#F2EFEA;
+  }
+  @page{ size:A4 landscape; margin:10mm 10mm 9mm 10mm; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"IBM Plex Sans","Noto Sans",sans-serif;
+    font-weight:400; font-size:7.6pt; line-height:1.34;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  code{ font-family:"IBM Plex Mono","DejaVu Sans Mono",monospace; font-size:0.93em; }
+
+  .brandbar{ display:flex; align-items:center; justify-content:space-between;
+             border-bottom:2px solid var(--copper); padding-bottom:4px; margin-bottom:8px; }
+  .lockup{ display:flex; align-items:center; gap:8px; }
+  .lockup svg{ width:30px; height:auto; display:block; }
+  .word{ font-size:12.5pt; font-weight:700; letter-spacing:-0.01em; }
+  .word .lab{ color:var(--copper); }
+  .ar{ font-family:"IBM Plex Sans Arabic","Noto Kufi Arabic",sans-serif;
+       font-size:10pt; color:var(--grey); direction:rtl; }
+
+  h1{ font-size:14pt; font-weight:700; margin:0 0 2px; letter-spacing:-0.01em; }
+  .sub{ color:var(--grey); font-size:7.5pt; margin:0 0 7px; }
+  .sub b{ color:var(--ink); font-weight:600; }
+
+  table.main{ width:100%; border-collapse:collapse; margin:0 0 7px; font-size:7pt; }
+  table.main th{ text-align:left; font-weight:600; font-size:6.3pt; text-transform:uppercase;
+      letter-spacing:0.05em; color:var(--grey); border-bottom:1px solid var(--rule);
+      padding:2px 6px 2px 0; vertical-align:bottom; }
+  table.main td{ padding:3.5px 6px 3.5px 0; border-bottom:1px solid #D8D4CC; vertical-align:top; }
+  table.main tr:last-child td{ border-bottom:none; }
+  table.main tbody tr{ break-inside:avoid; page-break-inside:avoid; }
+  td.n{ font-family:"IBM Plex Mono",monospace; color:var(--grey); }
+  td.m b{ font-size:7.4pt; }
+  td.m .type{ color:var(--grey); font-size:6.4pt; text-transform:uppercase;
+              letter-spacing:0.04em; display:block; margin-top:1px; }
+  td.d{ font-family:"IBM Plex Mono",monospace; font-weight:600; text-align:center;
+        white-space:nowrap; }
+  .a1{ background:#F2EFEA; }
+  .a1 td{ border-bottom:1px solid #D8D4CC; }
+  .tag{ display:inline-block; background:var(--copper); color:#FFF; font-size:5.9pt;
+        font-weight:700; letter-spacing:0.05em; padding:0.5px 4px; border-radius:2px;
+        vertical-align:1px; margin-left:4px; }
+
+  .scale{ display:flex; gap:0; border:1px solid var(--rule); border-radius:3px;
+          overflow:hidden; margin:0 0 8px; font-size:6.6pt; }
+  .scale div{ flex:1; padding:3px 7px; border-right:1px solid var(--rule); }
+  .scale div:last-child{ border-right:none; }
+  .scale b{ font-family:"IBM Plex Mono",monospace; color:var(--copper); }
+
+  .note{ font-size:6.7pt; color:var(--grey); line-height:1.45; }
+  .note b{ color:var(--ink); }
+
+  .pagewrap{ width:100%; border-collapse:collapse; margin:0; font-size:inherit; }
+  .pagewrap > tbody > tr > td, .pagewrap > tfoot > tr > td{ padding:0; border:none; vertical-align:top; }
+  .footspace{ height:4.5mm; }
+  footer{ position:fixed; bottom:0; left:0; right:0; background:var(--paper);
+          font-size:6.3pt; color:var(--grey); border-top:1px solid var(--rule);
+          padding-top:3px; display:flex; justify-content:space-between; }
+</style>
+</head>
+<body>
+
+<footer>
+  <span>MawjaLab · A1 Water Leak Detector · Leak detection methods at a glance · 2026-08-12 · summary only — leak-detection-methods.md governs</span>
+  <span>mawjalab.com · hello@mawjalab.com</span>
+</footer>
+
+<table class="pagewrap">
+<tfoot><tr><td><div class="footspace"></div></td></tr></tfoot>
+<tbody><tr><td>
+
+<div class="brandbar">
+  <div class="lockup">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 220" role="img" aria-label="MawjaLab">
+      <path d="M 45 110 H 68 C 86 18, 122 18, 142 110 C 162 202, 198 202, 216 110 L 216 40 H 290 V 180 H 364 V 110 H 387"
+            fill="none" stroke="#B85C1F" stroke-width="30" stroke-linecap="butt" stroke-linejoin="round"/>
+      <circle cx="36" cy="110" r="15.5" fill="none" stroke="#B85C1F" stroke-width="13"/>
+      <circle cx="396" cy="110" r="15.5" fill="none" stroke="#B85C1F" stroke-width="13"/>
+    </svg>
+    <span class="word">Mawja<span class="lab">Lab</span></span>
+  </div>
+  <span class="ar">موجة لاب</span>
+</div>
+
+<h1>Leak detection methods at a glance</h1>
+<p class="sub">
+  Fourteen physical principles, one row each · condensed from <b>leak-detection-methods.md</b> —
+  the full text, the selection guidance and the reference basis live there ·
+  <b>survey document: nothing here is a result of the A1 project</b>
+</p>
+
+<div class="scale">
+  <div><b>1 / 5</b> Very low — simple threshold, little calibration</div>
+  <div><b>2 / 5</b> Low — straightforward electronics, some mechanical design</div>
+  <div><b>3 / 5</b> Medium — calibration, compensation or careful mechanics</div>
+  <div><b>4 / 5</b> High — complex algorithms or specialized transducers</div>
+  <div><b>5 / 5</b> Very high — distributed infrastructure, expensive hardware</div>
+</div>
+
+<table class="main">
+  <thead>
+    <tr>
+      <th style="width:2.5%">#</th>
+      <th style="width:13%">Method</th>
+      <th style="width:26%">How it works</th>
+      <th style="width:26%">Advantages</th>
+      <th style="width:27%">Disadvantages</th>
+      <th style="width:5.5%">Difficulty</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="a1">
+      <td class="n">1</td>
+      <td class="m"><b>Conductive / resistive point electrodes</b><span class="tag">A1</span><span class="type">Direct</span></td>
+      <td>Two exposed electrodes sit close together. Water bridging them creates a measurable resistance, which the electronics compare against a threshold. Better implementations use <b>AC or polarity-reversing excitation</b> rather than continuous DC.</td>
+      <td>Lowest sensor cost, tiny PCB area, very few parts. Easy in battery-powered products; fast response once water reaches both electrodes. Geometry can be PCB traces, pins, spring or stainless contacts, or a separate probe. Threshold adjustable in firmware or analog circuitry.</td>
+      <td>Depends on water conductivity, electrode spacing, surface condition and contamination. Deionized or very pure water needs far higher input impedance. Dirt, salts, cleaning agents, condensation or conductive dust cause false alarms. DC excitation accelerates corrosion and electrochemical migration; contacts may need corrosion-resistant plating.</td>
+      <td class="d">1–2 / 5</td>
+    </tr>
+    <tr>
+      <td class="n">2</td>
+      <td class="m"><b>Conductive sensing cable / tape</b><span class="type">Direct</span></td>
+      <td>The distributed version of row 1: two or more conductors run along a cable, woven rope or flat tape, and water touching the surface bridges them. Advanced systems also detect cable breaks and estimate leak position.</td>
+      <td>One electronic interface monitors a large area. Ideal around pipes, racks, server rooms, cooling systems and perimeter zones; flexible around complex structures. Continuous detection over many metres, with cable-break supervision and localization available commercially.</td>
+      <td>Contamination can remain in the cable and cause persistent alarms; drying and reset can take significant time. Placement strongly affects detection speed. Long runs raise EMC, leakage-current and parasitic-capacitance problems. Cleaning agents and conductive residues cause false positives; localization adds real complexity.</td>
+      <td class="d">2 / 5<br><span style="font-weight:400;color:#9AA0A6">3–4 loc.</span></td>
+    </tr>
+    <tr>
+      <td class="n">3</td>
+      <td class="m"><b>Capacitive sensing</b><span class="type">Direct</span></td>
+      <td>Water's dielectric behaviour differs substantially from air. An electrode measures the capacitance change as water approaches or covers it. The electrode may be exposed, insulated, or sit behind a non-conductive enclosure wall.</td>
+      <td>Detects water <b>without direct electrical contact</b>. The electrode can hide behind plastic, glass or conformal coating, so there is no electrolysis or galvanic corrosion of it. Integrates into a PCB or enclosure, and works with low-conductivity liquids because it reads dielectric properties, not a current path.</td>
+      <td>Sensitive to geometry and enclosure-wall thickness. Water films, condensation, a human hand, nearby grounded metal, dirt or cable movement all change the reading. Baseline drifts with temperature and humidity, usually requiring auto-calibration. EMC design is harder than for a resistive threshold.</td>
+      <td class="d">2–3 / 5</td>
+    </tr>
+    <tr>
+      <td class="n">4</td>
+      <td class="m"><b>Optical IR / total internal reflection</b><span class="type">Direct</span></td>
+      <td>An IR LED sends light into a transparent prism or tip. In air, total internal reflection returns most of it to a photodetector; water covering the tip changes the optical boundary, so more light escapes into the liquid and the signal changes.</td>
+      <td>Very fast switching, no moving parts, compact solid-state build. Detection does not depend on electrical conductivity, and it is very repeatable while the optical interface is clean. Good electrical isolation between the sensing physics and the liquid.</td>
+      <td>Requires direct optical contact with the tip. Deposits, grease, scale, scratches, foam or clinging droplets influence the optical path. More expensive than exposed electrodes, mounting position matters, and it is a point sensor rather than an area sensor.</td>
+      <td class="d">2–3 / 5</td>
+    </tr>
+    <tr>
+      <td class="n">5</td>
+      <td class="m"><b>Ultrasonic point-level</b><span class="type">Direct</span></td>
+      <td>A piezoelectric element generates ultrasonic vibration; acoustic coupling, attenuation or resonance changes depending on whether the sensing area is surrounded by air or liquid. Commonly a solid-state replacement for a float switch.</td>
+      <td>No moving parts, and it works with many conductive and non-conductive liquids. Good in harsh environments when properly packaged, gives a clear digital point-level output, and does not depend on ionic conductivity.</td>
+      <td>Higher transducer and analog-front-end cost. Mechanical mounting and acoustic coupling are critical. Bubbles, foam, deposits or unusual fluid acoustics degrade performance. Much harder to build from discrete components than resistive or capacitive sensing.</td>
+      <td class="d">3 / 5</td>
+    </tr>
+    <tr>
+      <td class="n">6</td>
+      <td class="m"><b>Mechanical float + reed / Hall switch</b><span class="type">Direct</span></td>
+      <td>A buoyant float rises as water accumulates, and its movement actuates a reed switch, microswitch, Hall sensor or other position sensor.</td>
+      <td>Very simple operating principle, easy to validate and troubleshoot. Can be electrically passive at the sensing point when a reed contact is used. Insensitive to both electrical conductivity and dielectric constant, with low electronic complexity.</td>
+      <td>Requires a minimum water depth before the float moves, so it cannot detect a thin film. Contains a moving mechanical part that debris, scale, ice or sludge can obstruct. Orientation and installation geometry are critical.</td>
+      <td class="d">1–2 / 5</td>
+    </tr>
+    <tr>
+      <td class="n">7</td>
+      <td class="m"><b>Vibronic / tuning fork</b><span class="type">Direct</span></td>
+      <td>A fork or resonant element is driven at its natural frequency. Liquid contacting it damps the oscillation and/or shifts the resonant frequency, and the electronics detect that change.</td>
+      <td>Industrially robust, largely independent of electrical conductivity, with good repeatability and no free-moving float. Suitable for safety-related point-level and leakage monitoring, and less sensitive than capacitive sensing to dielectric variation between water-based liquids.</td>
+      <td>Mechanically larger than PCB electrodes and higher in cost. Needs a piezoelectric drive/detection system and frequency analysis. Deposits or heavy contamination affect the mechanical resonance. Usually excessive for a low-cost consumer floor sensor.</td>
+      <td class="d">3 / 5</td>
+    </tr>
+    <tr>
+      <td class="n">8</td>
+      <td class="m"><b>Thermal / calorimetric</b><span class="type">Direct or indirect</span></td>
+      <td>A small heater and a temperature sensor work together, since air and water remove heat at very different rates. The controller measures the temperature rise, the cooling rate, or the power needed to hold a defined temperature difference.</td>
+      <td>Does not require the water to be electrically conductive, and needs no optical window. Can provide extra information about flow or medium condition, and is implementable with solid-state temperature elements.</td>
+      <td>Ambient temperature strongly influences the raw signal, and flowing water removes more heat than stagnant water, so interpretation becomes application-specific. Consumes more power than passive methods, and needs thermal modelling, compensation and stable mechanical construction. Deposits change the thermal path.</td>
+      <td class="d">3–4 / 5</td>
+    </tr>
+    <tr>
+      <td class="n">9</td>
+      <td class="m"><b>Non-contact optical ToF / radar level</b><span class="type">Direct by accumulation</span></td>
+      <td>A sensor mounted above a tray, sump or tank measures the distance to the liquid surface — optical Time-of-Flight using emitted light and its return, radar using RF/mmWave reflections. A leak appears as an unexpected or rising level.</td>
+      <td>No wetted sensor surfaces, therefore no corrosion or electrode contamination. Gives continuous level information rather than only wet/dry, works across different liquids without relying on conductivity, and keeps the electronics isolated from the liquid.</td>
+      <td>The leaked water must accumulate into a measurable surface. Needs known mechanical geometry and a clear field of view. Reflections from walls, sloped surfaces, foam, transparent liquids or very shallow films complicate the measurement. Higher cost and firmware complexity, and poor for a thin film spreading over an arbitrary floor.</td>
+      <td class="d">3 / 5</td>
+    </tr>
+    <tr>
+      <td class="n">10</td>
+      <td class="m"><b>Humidity / material-moisture</b><span class="type">Indirect · early warning</span></td>
+      <td>Instead of free water, the sensor detects raised relative humidity or moisture absorbed into a material — polymer-capacitive RH sensors, resistive moisture elements, or moisture-sensitive structures built into building materials.</td>
+      <td>Can detect dampness before visible standing water forms, which makes it useful behind walls, insulation, floors and in enclosed cavities. Low-cost RH sensors are widely available, and they provide environmental information beyond a binary alarm.</td>
+      <td>Indirect: high ambient humidity is not necessarily a leak, and condensation produces the same symptom as a plumbing leak. Response can be slow depending on airflow and sensor location, and reliable alarms need baseline/trend analysis. A leak stays undetected if moisture never reaches the sensing volume.</td>
+      <td class="d">2–3 / 5</td>
+    </tr>
+    <tr>
+      <td class="n">11</td>
+      <td class="m"><b>Flow / mass-balance</b><span class="type">Indirect</span></td>
+      <td>A leak is inferred from abnormal consumption, or from a difference between measured inlet and outlet flow. Algorithms may look for continuous low flow, unusually long flow duration, or unexpected night-time consumption.</td>
+      <td>Detects a leak before water necessarily reaches any floor sensor, and one meter can protect a large downstream installation. Supports automatic shut-off valves, finds hidden pipe leaks, and needs no sensor at every possible leak point.</td>
+      <td>Cannot always distinguish leakage from legitimate consumption, and very small leaks fall below meter resolution. Intermittent usage complicates the algorithm. Localization is poor unless multiple meters or zones exist, and the system needs hydraulic context and commissioning.</td>
+      <td class="d">3–4 / 5</td>
+    </tr>
+    <tr>
+      <td class="n">12</td>
+      <td class="m"><b>Pressure / pressure-transient</b><span class="type">Indirect</span></td>
+      <td>A leak changes steady-state pressure, pressure decay, or the propagation of pressure waves inside a pipe. Systems analyse pressure values and transient signatures to infer abnormal leakage.</td>
+      <td>Detects leaks inside a closed pipe system, and fast transients carry information useful for localization. Pressure sensors are rugged and well established, and the data complements flow measurement.</td>
+      <td>Pumps, valves, faucets, demand changes and water hammer also create pressure events. Requires signal processing and knowledge of the hydraulic system. Small leaks may create only weak pressure changes, and pipe topology and sensor placement strongly influence performance.</td>
+      <td class="d">4 / 5</td>
+    </tr>
+    <tr>
+      <td class="n">13</td>
+      <td class="m"><b>Acoustic / vibration</b><span class="type">Indirect</span></td>
+      <td>Pressurized water escaping through a hole generates structure-borne vibration and acoustic noise, captured by accelerometers, acoustic-emission sensors, contact microphones, hydrophones or ultrasonic microphones. Correlating several sensors estimates the leak position.</td>
+      <td>Detects hidden leaks without waiting for visible water, and can be retrofitted to existing pipes. Multiple sensors support localization, which makes it especially useful for pressurized distribution systems.</td>
+      <td>Pumps, motors, valves, traffic, machinery and normal flow all create competing noise. Plastic pipes attenuate high-frequency leak noise far more than most metal pipes. Performance depends on pressure, pipe material, diameter, soil, mounting and leak size, and reliable classification needs significant signal processing.</td>
+      <td class="d">4 / 5</td>
+    </tr>
+    <tr>
+      <td class="n">14</td>
+      <td class="m"><b>Distributed fiber-optic — DAS / DTS</b><span class="type">Indirect · distributed</span></td>
+      <td>An optical fibre becomes a distributed sensor over hundreds of metres to many kilometres. <b>DAS</b> analyses backscatter changes caused by strain or vibration to hear a leak's acoustic signature; <b>DTS</b> measures temperature continuously, and escaping fluid creates a local thermal anomaly.</td>
+      <td>Very long monitoring distance from a single interrogation unit, with continuous spatial coverage instead of isolated points and excellent localization. The fibre is electrically passive along the sensing path and immune to conventional EMI, and it can simultaneously serve intrusion, vibration or asset-condition monitoring.</td>
+      <td>Highest equipment cost, and it needs a specialized optical interrogator and signal processing. Installation must provide adequate acoustic or thermal coupling to the asset, and commissioning and event classification are complex. Rarely economically justified for a small appliance or a single residential room.</td>
+      <td class="d">5 / 5</td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="note">
+  <b>Row 1 is what the A1 Water Leak Detector builds</b> — the cheapest and simplest principle in the survey, and the one
+  §8 of the source calls the baseline solution for compact electronic leak sensors. Note that A1 uses
+  <b>continuous DC</b> excitation, which rows 1's own description and the source's §6 both advise against: that is a
+  deliberate v1 trade with two documented costs — accepted probe electrolysis, and an alarm that could in principle
+  cancel itself under sustained DC. See §10.3 of <code>leak-detection-methods.md</code>.
+  <b>Difficulty ratings are engineering assessments, not manufacturer specifications</b>, and this sheet cites no
+  document and section per claim — do not quote a rating as though it were a datasheet value.
+</p>
+
+</td></tr></tbody>
+</table>
+
+</body>
+</html>

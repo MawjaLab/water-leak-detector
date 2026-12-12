@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>MawjaLab — A1 Water Leak Detector — ملخّص الـ Requirements</title>
+<style>
+  :root{
+    --paper:#FAFAF7; --ink:#22262B; --copper:#B85C1F; --grey:#9AA0A6;
+    --rule:#D8D4CC; --surface:#F2EFEA;
+  }
+  @page{ size:A4; margin:13mm 12mm 10mm 12mm; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"IBM Plex Sans Arabic","Noto Kufi Arabic",sans-serif;
+    font-weight:400; font-size:8.5pt; line-height:1.62;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  /* Latin technical terms and values: isolated LTR runs, no invisible bidi marks */
+  .en{ direction:ltr; unicode-bidi:isolate; font-family:"IBM Plex Sans",sans-serif; }
+  .v{ direction:ltr; unicode-bidi:isolate; font-family:"IBM Plex Mono",monospace;
+      font-size:0.93em; }
+
+  .brandbar{ display:flex; align-items:center; justify-content:space-between;
+             border-bottom:2px solid var(--copper); padding-bottom:5px; margin-bottom:10px; }
+  .lockup{ display:flex; align-items:center; gap:9px; direction:ltr; }
+  .lockup svg{ width:34px; height:auto; display:block; }
+  .word{ font-family:"IBM Plex Sans",sans-serif; font-size:14pt; font-weight:700; }
+  .word .lab{ color:var(--copper); }
+  .arname{ font-size:11pt; color:var(--grey); }
+
+  h1{ font-size:16pt; font-weight:700; margin:0 0 4px; line-height:1.45; }
+  .sub{ color:var(--grey); font-size:8.2pt; margin:0 0 9px; line-height:1.65; }
+  .sub b{ color:var(--ink); font-weight:600; }
+
+  h2{ font-size:10.5pt; font-weight:700; margin:12px 0 5px;
+      border-bottom:1px solid var(--rule); padding-bottom:2px;
+      break-after:avoid; page-break-after:avoid; break-inside:avoid; }
+  h2 .n{ color:var(--grey); font-weight:400; margin-left:9px;   /* RTL: gap faces the text */
+         font-family:"IBM Plex Mono",monospace; font-size:8.5pt;
+         direction:ltr; unicode-bidi:isolate; }
+  h2 .hint{ color:var(--grey); font-weight:400; font-size:7.6pt; margin-right:9px; }
+  p{ margin:0 0 6px; }
+  b,strong{ font-weight:600; }
+  .lead{ font-size:8.8pt; }
+
+  /* ---------- tables ---------- */
+  table{ width:100%; border-collapse:collapse; margin:3px 0 6px; font-size:7.7pt; }
+  th{ text-align:start; font-weight:600; font-size:7pt;
+      color:var(--grey); border-bottom:1px solid var(--rule);
+      padding:2px 0 2px 7px; vertical-align:bottom; }
+  td{ padding:3.5px 0 3.5px 7px; border-bottom:1px solid #D8D4CC; vertical-align:top;
+      line-height:1.55; }
+  tr:last-child td{ border-bottom:none; }
+  .must{ font-weight:600; }
+  .should{ color:var(--grey); }
+  .st-open{ color:var(--grey); }
+  .st-met{ color:var(--copper); font-weight:600; }
+
+  /* ---------- key figures strip ---------- */
+  .keys{ display:flex; flex-wrap:wrap; gap:0; border:1px solid var(--copper);
+         border-radius:3px; overflow:hidden; margin:2px 0 9px; break-inside:avoid; }
+  .key{ flex:1 1 16%; padding:5px 9px; border-left:1px solid #D8D4CC; }
+  .key:last-child{ border-left:none; }
+  .key .kv{ font-family:"IBM Plex Mono",monospace; font-size:9.6pt; font-weight:600;
+            color:var(--copper); display:block; line-height:1.25;
+            direction:ltr; unicode-bidi:isolate; text-align:right; }
+  .key .kl{ font-size:7pt; color:var(--grey); display:block; margin-top:2px; }
+  .key .kr{ font-size:7.2pt; color:var(--ink); display:block; margin-top:1px; }
+
+  /* ---------- boxes ---------- */
+  .plain{ background:var(--surface); border-radius:3px; padding:6px 10px; margin:6px 0 8px;
+          break-inside:avoid; }
+  .plain .cap{ font-size:7pt; font-weight:700; color:var(--grey); margin-bottom:3px; }
+  .plain p:last-child{ margin-bottom:0; }
+  .plain ul{ margin:0; padding-inline-start:15px; }
+  .plain li{ margin-bottom:3px; }
+  .plain li:last-child{ margin-bottom:0; }
+
+  ul.tight{ margin:0 0 6px; padding-inline-start:15px; font-size:7.8pt; }
+  ul.tight li{ margin-bottom:3px; line-height:1.55; }
+  ul.tight li:last-child{ margin-bottom:0; }
+
+  .note{ font-size:7.4pt; color:var(--grey); margin-top:-2px; line-height:1.6; }
+
+  /* The page footer is fixed at the bottom of the content box, so it would paint
+     over the last line of every page. .pagewrap's repeating <tfoot> reserves that
+     strip in the flow on every page — a negative offset does not work here, Chrome
+     drops such a footer out of its page box. */
+  .pagewrap{ width:100%; border-collapse:collapse; margin:0; font-size:inherit; }
+  .pagewrap > tbody > tr > td, .pagewrap > tfoot > tr > td{
+      padding:0; border:none; vertical-align:top; }
+  .footspace{ height:6mm; }
+
+  footer{ position:fixed; bottom:0; left:0; right:0; background:var(--paper);
+          font-size:6.9pt; color:var(--grey);
+          border-top:1px solid var(--rule); padding-top:3px;
+          display:flex; justify-content:space-between; }
+  footer .lat{ direction:ltr; unicode-bidi:isolate; font-family:"IBM Plex Sans",sans-serif; }
+</style>
+</head>
+<body>
+
+<footer>
+  <span>MawjaLab · A1 Water Leak Detector · ملخّص الـ Requirements · 2026-08-12 · ملخّص فقط — المرجع هو <span class="v">requirements.md</span></span>
+  <span class="lat">mawjalab.com · hello@mawjalab.com</span>
+</footer>
+
+<table class="pagewrap">
+<tfoot><tr><td><div class="footspace"></div></td></tr></tfoot>
+<tbody><tr><td>
+
+<div class="brandbar">
+  <div class="lockup">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 220" role="img" aria-label="MawjaLab">
+      <path d="M 45 110 H 68 C 86 18, 122 18, 142 110 C 162 202, 198 202, 216 110 L 216 40 H 290 V 180 H 364 V 110 H 387"
+            fill="none" stroke="#B85C1F" stroke-width="30" stroke-linecap="butt" stroke-linejoin="round"/>
+      <circle cx="36" cy="110" r="15.5" fill="none" stroke="#B85C1F" stroke-width="13"/>
+      <circle cx="396" cy="110" r="15.5" fill="none" stroke="#B85C1F" stroke-width="13"/>
+    </svg>
+    <span class="word">Mawja<span class="lab">Lab</span></span>
+  </div>
+  <span class="arname">موجة لاب</span>
+</div>
+
+<h1>ملخّص الـ Requirements</h1>
+<p class="sub">
+  <span class="en">A1 Water Leak Detector</span> · الحالة بتاريخ <span class="v">2026-08-11</span> (<span class="v">D-012</span>) ·
+  <b>اعتُمدت البوابة <span class="v">G1</span> في <span class="v">2026-07-22</span></b>، وأُعيد تأكيدها في
+  <span class="v">2026-07-25</span> و<span class="v">2026-08-04</span> ·
+  مختصرة من <span class="v">docs/01-requirements/requirements.md</span> — وهناك تجد المبرّرات والمصادر والصياغة الكاملة
+</p>
+
+<p class="lead">
+  جهاز يعمل ببطاريتين، ويُطلق صوت الـ <span class="en">buzzer</span> عندما يصل الماء بين قطبَي الـ
+  <span class="en">probe</span>. الماء هنا يُعامَل بوصفه <b>مقاومة متغيّرة</b>، لا مفتاحًا يُغلق دائرة — وكل ما يلي
+  ينبني على هذه الحقيقة وحدها. صيغ التحقّق تتبع مصطلحات الأمانة الهندسية:
+  <span class="en">Calculation</span>، <span class="en">Simulation</span>، <span class="en">Inspection</span>،
+  <span class="en">Measurement</span>، <span class="en">Test</span>.
+  <b>ولا يوجد في هذه الوثيقة متطلب واحد مقيس حتى الآن</b>؛ مرحلة الـ <span class="en">bench</span> لم تبدأ بعد.
+</p>
+
+<div class="plain">
+  <div class="cap">ملاحظة عن اللغة</div>
+  <p>النص عربي، والمصطلحات التقنية تبقى بالإنجليزية ولا تُكتب بحروف عربية — قاعدة من قواعد الهوية، وسببها عملي: هذه هي
+  الكلمات نفسها التي ستقرؤها في الـ <span class="en">datasheet</span> وفي <span class="en">KiCad</span>. كذلك تبقى
+  المعرّفات (<span class="v">FR-001</span>، <span class="v">NFR-002</span>، <span class="v">D-012</span>) والقيم
+  والوحدات بالحروف اللاتينية، لأنها فضاء تتبّع واحد لا يُترجم.</p>
+</div>
+
+<div class="keys">
+  <div class="key"><span class="kv">≤ 200 kΩ</span><span class="kl">عتبة الإطلاق</span><span class="kr"><span class="v">FR-001</span></span></div>
+  <div class="key"><span class="kv">≥ 2 MΩ</span><span class="kl">يبقى صامتًا</span><span class="kr"><span class="v">FR-002</span></span></div>
+  <div class="key"><span class="kv">2.5–3.3 V</span><span class="kl">نطاق التغذية</span><span class="kr"><span class="v">NFR-001</span> · <span class="v">2×AA</span></span></div>
+  <div class="key"><span class="kv">≤ 250 µA</span><span class="kl">تيار الانتظار</span><span class="kr"><span class="v">NFR-002</span> · سنة فأكثر</span></div>
+  <div class="key"><span class="kv">≤ 30 mA</span><span class="kl">تيار الإنذار</span><span class="kr"><span class="v">NFR-003</span> · إجمالي البطارية</span></div>
+  <div class="key"><span class="kv">≥ 80 dB</span><span class="kl">شدة الصوت</span><span class="kr"><span class="v">NFR-007</span> · من <span class="v">10 cm</span></span></div>
+</div>
+
+<h2><span class="n">1</span>الـ Functional Requirements<span class="hint">السبعة كلها مفتوحة — والتحقّق منها بـ Test على الطاولة</span></h2>
+<table>
+  <thead><tr><th style="width:9%">المعرّف</th><th style="width:56%">المتطلب</th><th style="width:10%">الأولوية</th><th style="width:25%">طريقة التحقّق</th></tr></thead>
+  <tbody>
+    <tr><td><span class="v">FR-001</span></td><td>يُطلق الإنذار عندما تهبط مقاومة مسار الـ <span class="en">probe</span> إلى <b><span class="v">200 kΩ</span></b> أو أقل</td><td class="must"><span class="en">Must</span></td><td><span class="en">Test</span> (استبدال مقاومات، ثم ماء الصنبور)</td></tr>
+    <tr><td><span class="v">FR-002</span></td><td>يبقى الإنذار صامتًا عند <b><span class="v">2 MΩ</span></b> فأكثر — مناعة ضد الإنذار الكاذب (الرطوبة، بقايا الـ <span class="en">flux</span>)</td><td class="must"><span class="en">Must</span></td><td><span class="en">Test</span> (استبدال مقاومات)</td></tr>
+    <tr><td><span class="v">FR-003</span></td><td>يستمر الـ <span class="en">buzzer</span> في الصوت ما دام شرط الإطلاق قائمًا</td><td class="must"><span class="en">Must</span></td><td><span class="en">Test</span></td></tr>
+    <tr><td><span class="v">FR-004</span></td><td>عودة تلقائية: يتوقّف الصوت خلال <span class="v">5 s</span> أو أقل بعد تجاوز عتبة التحرير؛ <b>ولا توجد إعادة ضبط يدوية في <span class="v">v1</span></b> (<span class="v">D-001</span>)</td><td class="must"><span class="en">Must</span></td><td><span class="en">Test</span></td></tr>
+    <tr><td><span class="v">FR-005</span></td><td>لا يصدر صوت متقطّع عندما تعبر المقاومة منطقة العتبة ببطء</td><td class="should"><span class="en">Should</span></td><td><span class="en">Test</span> (تدرّج بمقاومة متغيّرة)</td></tr>
+    <tr><td><span class="v">FR-006</span></td><td>يعمل الجهاز كاملًا ومستقلًا على البطارية — بلا مصدر مختبري وبلا أي وصلة خارجية</td><td class="must"><span class="en">Must</span></td><td><span class="en">Test</span></td></tr>
+    <tr><td><span class="v">FR-007</span></td><td>يبدأ الإنذار خلال <span class="v">1 s</span> أو أقل بعد أن يصل الماء بين القطبين</td><td class="should"><span class="en">Should</span></td><td><span class="en">Test</span></td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">2</span>الـ Non-Functional Requirements</h2>
+<table>
+  <thead><tr><th style="width:9%">المعرّف</th><th style="width:14%">الخاصية</th><th style="width:43%">الهدف</th><th style="width:18%">طريقة التحقّق</th><th style="width:16%">الحالة</th></tr></thead>
+  <tbody>
+    <tr><td><span class="v">NFR-001</span></td><td>جهد التغذية</td><td>بطاريتا <span class="v">AA</span>، <span class="v">3.0 V</span> اسميًا؛ <b>ويعمل من <span class="v">2.5 V</span> إلى <span class="v">3.3 V</span></b>. رُفع الحدّ الأدنى من <span class="v">2.0 V</span> في <span class="v">2026-08-04</span> (<span class="v">D-009</span>). <b>الكشف نفسه يبقى سليمًا حتى <span class="v">2.0 V</span></b> — الذي يتعذّر تحت <span class="v">2.5 V</span> هو الإنذار</td><td><span class="en">Test</span> (تدرّج بمصدر مختبري)</td><td class="st-open">مفتوح</td></tr>
+    <tr><td><span class="v">NFR-002</span></td><td>تيار الانتظار</td><td>لا يتجاوز <span class="v">250 µA</span> ← سنة على الأقل ببطاريتَي <span class="v">AA</span></td><td><span class="en">Measurement</span></td><td class="st-open">مفتوح</td></tr>
+    <tr><td><span class="v">NFR-003</span></td><td>تيار الإنذار</td><td>لا يتجاوز <span class="v">30 mA</span> من <b>إجمالي تيار البطارية</b> على كامل نطاق التغذية (أسوأ حالة <span class="v">3.3 V</span>)</td><td><span class="en">Measurement</span></td><td class="st-open">مفتوح</td></tr>
+    <tr><td><span class="v">NFR-004</span></td><td>كلفة القطع</td><td><b>هدف، وليس متطلبًا</b> (خُفّض في <span class="v">2026-08-11</span>، <span class="v">D-012</span> — لا شيء هنا يُصنَّع). أقل من <span class="v">$15.00</span> لدى <span class="en">Digi-Key</span> بكمية واحدة، القطع والـ <span class="en">perfboard</span>، دون البطاريات والأسلاك والقصدير. <b>الـ <span class="en">BOM</span> المحسوب: <span class="v">$12.81</span></b></td><td><span class="en">Calculation</span> — للعلم فقط، ولا تتوقف عليه بوابة</td><td class="st-met">مُحقَّق (<span class="v">2026-08-09</span>)</td></tr>
+    <tr><td><span class="v">NFR-005</span></td><td>تقنية التركيب</td><td>قطع <span class="en">THT</span> فقط لا غير (قرار الهوية <span class="v">DEC-011</span>، المرحلة الأولى)</td><td><span class="en">Inspection</span> (الـ <span class="en">BOM</span> والـ <span class="en">schematic</span>)</td><td class="st-open">مفتوح</td></tr>
+    <tr><td><span class="v">NFR-006</span></td><td>تصميم الـ <span class="en">PCB</span></td><td>طبقتان، وقواعد تصنيع قياسية منخفضة الكلفة، مع الاسترشاد بـ <span class="v">IPC-2221</span></td><td><span class="en">Inspection</span> (<span class="en">DRC</span> ومراجعة تصميم)</td><td class="st-open">مفتوح</td></tr>
+    <tr><td><span class="v">NFR-007</span></td><td>شدة صوت الإنذار</td><td>الـ <span class="en">buzzer</span> مصنّف عند <span class="v">80 dB</span> على الأقل من <span class="v">10 cm</span>، <b>وهذا التصنيف عند جهده الاسمي</b>. شدة الصوت عند <span class="v">2.5 V</span> غير مقيسة ومقبولة كما هي؛ ولا يتوفّر مقياس <span class="en">SPL</span></td><td><span class="en">Inspection</span> (<span class="en">datasheet</span> فقط)</td><td class="st-open">مفتوح</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">3</span>من أين جاءت هذه الأرقام<span class="hint">كلها Calculated ما لم يُذكر غير ذلك</span></h2>
+<ul class="tight">
+  <li><b>عتبة الـ <span class="v">200 kΩ</span> (<span class="v">FR-001</span>).</b> أسوأ حالة لمسار مبلَّل من <span class="v">A-001</span> و<span class="v">A-002</span>: <span class="v">R = d / (σ · A) = 20 kΩ</span>، ثم <b>هامش <span class="v">×10</span></b> للتبلّل الجزئي والأغشية السطحية وتأثيرات الأقطاب.</li>
+  <li><b><span class="v">250 µA</span> للانتظار (<span class="v">NFR-002</span>).</b> <span class="v">2200 mAh / 8760 h</span>. وأسوأ حالة <i>مُحاكاة</i> (<span class="en">Simulated</span>) هي <b><span class="v">54.80 µA</span></b> في <span class="v">SIM-08g</span> عند حالة <span class="v">2.0 V</span>، وهي <b>دون</b> حدّ الـ <span class="v">2.5 V</span>؛ أمّا داخل نطاق التشغيل فأسوأ قيمة <span class="v">25.50 µA</span> عند <span class="v">3.3 V</span> ← نحو <span class="v">4.6</span> سنة حتى التفريغ الكامل بحسب الرقم الأكثر تحفّظًا، ونحو <span class="v">3</span> سنوات إذا حُسبت السعة فوق <span class="v">1.25 V/cell</span> وحدها.</li>
+  <li><b><span class="v">30 mA</span> للإنذار (<span class="v">NFR-003</span>).</b> تُبقي إنذارًا عالقًا في حالة البلل يعمل نحو <span class="v">73 h</span> على <span class="v">2200 mAh</span>، وتقع ضمن النطاق المصنّف لأجهزة الـ <span class="en">buzzer</span> المغناطيسية على <span class="v">3 V</span>.</li>
+  <li><b>أدنى مقاومة في حالة البلل ≈ <span class="v">0.08 kΩ</span></b> — أُعيد اشتقاقها في <span class="v">2026-08-09</span> من الـ <span class="en">probe</span> الذي بُني فعلًا (كانت نحو <span class="v">0.3 kΩ</span>). ولا شيء يعتمد عليها: <span class="v">R1 = 180 kΩ</span> يهيمن على مسار الاستشعار في الحالتين (<span class="v">0.12 %</span> من الـ <span class="en">divider</span>).</li>
+</ul>
+
+<h2><span class="n">4</span>الـ Assumptions — وما الذي لم يُحسم منها</h2>
+<table>
+  <thead><tr><th style="width:9%">المعرّف</th><th style="width:37%">الافتراض</th><th style="width:54%">الحالة</th></tr></thead>
+  <tbody>
+    <tr><td><span class="v">A-001</span></td><td>موصلية ماء الصنبور عند الـ <span class="en">probe</span> لا تقل عن <span class="v">50 µS/cm</span> (أسوأ حالة: ماء يسر جدًا)</td><td><b>لم تُقَس قط، وستبقى كذلك في <span class="v">v1</span></b> (<span class="v">D-012</span>، <span class="v">2026-08-11</span>). صارت الآن حدًّا معلنًا لا مهمة مفتوحة — انظر <span class="v">§6</span>.</td></tr>
+    <tr><td><span class="v">A-002</span></td><td>قطبان تفصل بينهما نحو <span class="v">1 cm</span>، ومساحة مبلَّلة نحو <span class="v">1 cm²</span> (<span class="en">cell constant</span> نحو <span class="v">1 cm⁻¹</span>)</td><td><b>تجاوزها الواقع في <span class="v">2026-08-04</span> من جهة الهندسة.</b> الـ <span class="en">probe</span> المبني ملفّان مسطّحان، الفجوة <span class="v">10 mm</span> والغمر <span class="v">4 mm</span> — والـ <span class="en">cell constant</span> لا يقل عن <span class="v">2.8 cm⁻¹</span>، أي ثلاثة أضعاف القيمة المفترضة على الأقل. <b>ولم تُعَد صياغتها عمدًا</b>: قراءة مقاومة واحدة تحمل مجهولَين.</td></tr>
+    <tr><td><span class="v">A-003</span></td><td>السعة المفيدة لخلية <span class="v">AA</span> القلوية لا تقل عن <span class="v">2200 mAh</span> عند سحب لا يتجاوز <span class="v">1 mA</span></td><td>أرقام الـ <span class="en">datasheet</span> تُذكر عادة حتى <span class="v">0.8–1.0 V/cell</span>، بينما صار حدّ <span class="v">NFR-001</span> عند <span class="v">1.25 V/cell</span>، فصار الجزء المفيد أقل. وهذا لا يهدّد <span class="v">NFR-002</span>. النسبة المفيدة تبقى افتراضًا حتى يُذكر <span class="en">datasheet</span> الخلية.</td></tr>
+    <tr><td><span class="v">A-004</span></td><td>استعمال داخلي، <span class="v">5–40 °C</span>؛ ولا يبتلّ سوى الـ <span class="en">probe</span></td><td>يحدّد النطاق — ولا يحتاج تأكيدًا.</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">5</span>القرارات</h2>
+<table>
+  <thead><tr><th style="width:9%">المعرّف</th><th style="width:28%">القرار</th><th style="width:63%">المبرّر والنتيجة</th></tr></thead>
+  <tbody>
+    <tr><td><span class="v">D-001</span></td><td>عودة تلقائية فقط — بلا تثبيت للإنذار وبلا إعادة ضبط يدوية في <span class="v">v1</span></td><td>أبسط طوبولوجيا تُبقي الحلقة مركّزة على وظائف الـ <span class="en">resistors</span>. مفتاح أقل، وبلا مسار تغذية راجعة. ← <span class="v">FR-004</span></td></tr>
+    <tr><td><span class="v">D-002</span></td><td>التغذية بطاريتان <span class="v">AA</span> (<span class="v">3.0 V</span> اسميًا)</td><td>جهد <span class="v">1.5 V</span> دون نطاق تشغيل عناصر التبديل الشائعة وأجهزة الـ <span class="en">buzzer</span> العاملة على <span class="v">3 V</span>؛ وزيادة الخلايا تزيد الكلفة والحجم بلا مقابل. و<span class="v">3 V</span> تُبقي كل شيء ضمن <span class="en">SELV</span> الآمن. ← <span class="v">NFR-001</span></td></tr>
+    <tr><td><span class="v">D-003</span></td><td>نطاق الكشف: يُطلق عند <span class="v">200 kΩ</span> فأقل، ولا يُطلق عند <span class="v">2 MΩ</span> فأكثر</td><td>مشتقّ من <span class="v">A-001</span> و<span class="v">A-002</span> بهامش <span class="v">×10</span>. <b>وقُبِل كما هو لأجل <span class="v">v1</span> في <span class="v">2026-08-11</span></b> (<span class="v">D-012</span>) استنادًا إلى نتيجة ثنائية من الـ <span class="en">probe</span> المبني — مبلَّل <span class="v">13 … 79 kΩ</span> عبر أربع جلسات، وجاف <span class="v">OL</span> — بدل إعادة اشتقاقه من <span class="en">cell constant</span> مقيس. <b>وهذا قبول للماء الذي قيس فيه، لا تحقّق عام (validation).</b></td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">6</span>النقاط المفتوحة والحدود المقبولة</h2>
+<div class="plain">
+  <div class="cap">ثلاثة أمور لا تُغلقها هذه الوثيقة</div>
+  <ul>
+    <li><b>الماء اليسر (<span class="v">A-001</span>) — حدّ مقبول في <span class="v">v1</span>، لا مهمة.</b> الـ <span class="en">cell constant</span> وموصلية الماء يبقيان غير مقيسين. وفي أسوأ حالة ماء يسر بحسب <span class="v">A-001</span>، يقرأ هذا الـ <span class="en">probe</span> نحو <span class="v">1.2 MΩ</span> و<b>لا يُطلق الإنذار إطلاقًا</b>. ويجب قول ذلك بصراحة في الفيديو.</li>
+    <li><b>الإنذار قد يُلغي نفسه.</b> يمرّ في الـ <span class="en">probe</span> نحو <span class="v">9 µA</span> من التيار المستمر ما دام الإنذار يصدح. وإذا رفع استقطاب الأقطاب المقاومة الظاهرة فوق عتبة التحرير <span class="v">700 kΩ</span>، يتحرّر الـ <span class="en">Schmitt</span> والماء ما يزال موجودًا (<span class="v">FR-003</span>، <span class="v">FR-004</span>). الهامش <span class="v">5.8×</span>، والانحراف الملحوظ حتى الآن لا يتجاوز <span class="v">2.3×</span> مقابل <span class="v">8.9×</span> لازمة للتحرير. <b>ولا يمكن لأي <span class="en">simulation</span> أن تكشف هذا</b> — إذ يُنمذَج الـ <span class="en">probe</span> مقاومةً أومية بحتة. نُقل إلى مرحلة الـ <span class="en">bring-up</span>، حيث يُصدح الإنذار على <span class="en">probe</span> مبلَّل بحكم بناء الاختبار.</li>
+    <li><b>التكاثف والغشاء السطحي (<span class="v">P-8</span>) — الاختبار الوحيد الباقي قبل <span class="v">G3</span>.</b> الغشاء المحسوب للإطلاق سماكته <span class="v">7.9 µm</span> عند <span class="v">500 µS/cm</span>، وربما <span class="v">2.8 µm</span>. يمسّ <span class="v">FR-002</span>، وإن سقط فهو يمسّ عتبة الكشف نفسها. الإجراء في <span class="v">probe-measurement-protocol.md §P-8</span>.</li>
+  </ul>
+</div>
+
+<h2><span class="n">7</span>التغييرات بعد اعتماد G1<span class="hint">أربعة تغييرات بعد الاعتماد، اثنان منها ذوا أثر</span></h2>
+<table>
+  <thead><tr><th style="width:13%">التاريخ</th><th style="width:30%">التغيير</th><th style="width:57%">الأثر على البوابة</th></tr></thead>
+  <tbody>
+    <tr><td><span class="v">2026-07-23</span></td><td>رفع الحدّ الأعلى في <span class="v">NFR-001</span> من <span class="v">3.2 V</span> إلى <span class="v">3.3 V</span>؛ وتعريف <span class="v">NFR-003</span> بوصفه <i>إجمالي تيار البطارية</i>؛ وتوضيح نقطة التصنيف في <span class="v">NFR-007</span></td><td>نتائج مراجعة، وصياغة وشروط. <b>أُعيد تأكيد <span class="v">G1</span> في <span class="v">2026-07-25</span>.</b></td></tr>
+    <tr><td><span class="v">2026-08-04</span></td><td><b>رفع الحدّ الأدنى في <span class="v">NFR-001</span> من <span class="v">2.0 V</span> إلى <span class="v">2.5 V</span></b> (<span class="v">D-009</span>)</td><td>حدّ الـ <span class="v">2.0 V</span> لم تبلغه أي نسخة من التصميم، وهو يسقط على مستوى الـ <i>rail</i> نفسه — وهذا لا يصلحه اختيار <span class="en">driver</span> آخر (<span class="v">SIM-06 … SIM-08</span>). وثمنه على المستخدم: يتوقّف الجهاز عن الإنذار عند <span class="v">1.25 V/cell</span> بدل <span class="v">1.0 V/cell</span>، ولا يُعلن أنه صمت. <b>أُعيد تأكيد <span class="v">G1</span> في <span class="v">2026-08-04</span>.</b></td></tr>
+    <tr><td><span class="v">2026-08-09</span></td><td>تعديل <span class="v">NFR-004</span>: من «أقل من <span class="v">€3</span>» إلى «أقل من <span class="v">$15.00</span> لدى مصدر مرجعي محدَّد» (<span class="v">D-011</span>)</td><td>أول <span class="en">BOM</span> يُسعَّر مقابله بلغ <span class="v">$12.81</span> — <span class="v">4.3×</span> فوق السقف. <b>والعيب الحقيقي كان غياب المرجع</b>: الصياغة القديمة لم تذكر كمية ولا مصدرًا، فلم تكن قابلة للاختبار أصلًا.</td></tr>
+    <tr><td><span class="v">2026-08-09</span></td><td>إعادة اشتقاق أدنى مقاومة في حالة البلل من نحو <span class="v">0.3 kΩ</span> إلى نحو <span class="v">0.08 kΩ</span></td><td>آخر رقم حيّ ما زال ناتجًا عن الهندسة المتجاوَزة. عيب توثيق لا تغيير تصميم — بلا إعادة <span class="en">simulation</span> وبلا أثر على البوابات.</td></tr>
+    <tr><td><span class="v">2026-08-11</span></td><td><b>خفض <span class="v">NFR-004</span> إلى هدف؛ وقبول نطاق <span class="v">D-003</span> بدل إعادة اشتقاقه</b> (<span class="v">D-012</span>)</td><td>قرار نطاق: <span class="v">v1</span> بناء تعليمي بلا تصنيع، فميزانية كلفة لكل وحدة لا مخاطَب لها، و<span class="v">P-1…P-7</span> أُسقطت بعد أربع جلسات فاشلة. <b>وسُحب طلب إعادة تأكيد <span class="v">G1</span> الذي جاء مع <span class="v">D-011</span>.</b> والبوابة <span class="v">G1</span> لا تُفتح من جديد — إذ لم يتغيّر هنا متطلب من مستوى <span class="en">Must</span> في قيمته ولا وحدته ولا طريقة التحقّق منه.</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">8</span>القيود وأهداف التعلّم</h2>
+<table>
+  <thead><tr><th style="width:50%">القيود</th><th style="width:50%">أهداف التعلّم — وهي سبب وجود المشروع</th></tr></thead>
+  <tbody>
+    <tr>
+      <td>
+        <ul class="tight" style="margin-bottom:0">
+          <li>قطع <span class="en">THT</span> فقط (<span class="v">DEC-011</span>).</li>
+          <li>تغذية بالبطارية ضمن <span class="en">SELV</span> فقط — <b>ولا اتصال بشبكة الكهرباء في أي موضع</b>.</li>
+          <li>لا تصنيع في <span class="v">v1</span>؛ ومعيار <span class="v">IPC-2221</span> للاسترشاد.</li>
+          <li>تحلّل الأقطاب كهربائيًا تحت التغذية المستمرة حدّ مقبول في <span class="v">v1</span>، ويجب ذكره بصراحة في الفيديو.</li>
+          <li>أجهزة القياس: يحتاج الـ <span class="en">multimeter</span> إلى نطاق <span class="v">µA</span> بجهد عبء منخفض (<span class="v">NFR-002</span>)، وتدرّج <span class="v">FR-005</span> يجب أن يبلغ <span class="v">2 MΩ</span>.</li>
+        </ul>
+      </td>
+      <td>
+        <ul class="tight" style="margin-bottom:0">
+          <li><b><span class="v">LR-001</span></b> — أن يفهم المشاهد أن مسار الماء والـ <span class="en">probe</span> يسلك سلوك مقاومة متغيّرة. الدليل: قياس بالـ <span class="en">multimeter</span> أمام الكاميرا؛ والقراءة تنجرف، ومن هذا الانجراف يُقدَّم حدّ التحلّل الكهربائي.</li>
+          <li><b><span class="v">LR-002</span></b> — أن يفهم كيف يحوّل الـ <span class="en">voltage divider</span> تغيّر المقاومة إلى جهد صالح للاستعمال. الدليل: تدرّج في <span class="en">LTspice</span> إلى جوار قياس على الـ <span class="en">breadboard</span>.</li>
+          <li><b><span class="v">LR-003</span></b> — أن يستطيع المشاهد ذكر وظيفة <i>كل</i> <span class="en">resistor</span> ثابت. الدليل: مقطع مخصّص يمشي على الـ <span class="en">schematic</span> مقاومةً مقاومة.</li>
+          <li><b><span class="v">LR-004</span></b> — أن يرى المسار كاملًا: <span class="en">simulation</span> ← <span class="en">breadboard</span> ← تصميم <span class="en">KiCad</span> جاهز للتصنيع ← <span class="en">perfboard</span> مُلحَّم. <b>ولا تصنيع في <span class="v">v1</span>.</b></li>
+        </ul>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<p class="note">
+  هذه نسخة مختصرة للمراجعة ولنص الفيديو. لا تضيف شيئًا إلى الـ <span class="en">requirements</span> ولا تقرّر شيئًا.
+  وحيث تختلف عن <span class="v">docs/01-requirements/requirements.md</span>، فذلك الملف هو المرجع.
+  <b>وهذه النسخة العربية ملف مستقل عن <span class="v">requirements-summary.pdf</span> الإنجليزية</b> — لا آلية تُبقيهما
+  متطابقتين، فأي تعديل في إحداهما يجب أن يُجرى في الأخرى.
+</p>
+
+</td></tr></tbody>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MawjaLab — A1 Water Leak Detector — Simulation Summary</title>
+<style>
+  :root{
+    --paper:#FAFAF7; --ink:#22262B; --copper:#B85C1F; --grey:#9AA0A6;
+    --rule:#D8D4CC; --surface:#F2EFEA;
+  }
+  @page{ size:A4; margin:12mm 12mm 10mm 12mm; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"IBM Plex Sans","Noto Sans",sans-serif;
+    font-weight:400; font-size:8.1pt; line-height:1.37;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  code,.mono,td.mono{ font-family:"IBM Plex Mono","DejaVu Sans Mono",monospace; }
+
+  .brandbar{ display:flex; align-items:center; justify-content:space-between;
+             border-bottom:2px solid var(--copper); padding-bottom:5px; margin-bottom:10px; }
+  .lockup{ display:flex; align-items:center; gap:9px; }
+  .lockup svg{ width:34px; height:auto; display:block; }
+  .word{ font-size:14pt; font-weight:700; letter-spacing:-0.01em; }
+  .word .lab{ color:var(--copper); }
+  .ar{ font-family:"IBM Plex Sans Arabic","Noto Kufi Arabic",sans-serif;
+       font-size:11pt; color:var(--grey); direction:rtl; }
+
+  h1{ font-size:16pt; font-weight:700; margin:0 0 3px; letter-spacing:-0.01em; }
+  .sub{ color:var(--grey); font-size:8.1pt; margin:0 0 9px; }
+  .sub b{ color:var(--ink); font-weight:600; }
+
+  h2{ font-size:10pt; font-weight:700; margin:11px 0 5px; letter-spacing:-0.005em;
+      border-bottom:1px solid var(--rule); padding-bottom:2px;
+      break-after:avoid; page-break-after:avoid; break-inside:avoid; }
+  h2 .n{ color:var(--grey); font-weight:400; margin-right:7px; }
+  h2 .hint{ color:var(--grey); font-weight:400; font-size:7.4pt; margin-left:8px; }
+  p{ margin:0 0 6px; }
+  b,strong{ font-weight:600; }
+
+  table{ width:100%; border-collapse:collapse; margin:3px 0 6px; font-size:7.5pt; }
+  th{ text-align:left; font-weight:600; font-size:6.6pt; text-transform:uppercase;
+      letter-spacing:0.055em; color:var(--grey); border-bottom:1px solid var(--rule);
+      padding:2px 6px 2px 0; vertical-align:bottom; }
+  td{ padding:3px 6px 3px 0; border-bottom:1px solid #D8D4CC; vertical-align:top; }
+  tr:last-child td{ border-bottom:none; }
+  td.id{ font-family:"IBM Plex Mono",monospace; font-weight:600; white-space:nowrap; }
+  td.num,th.num{ text-align:right; white-space:nowrap; font-family:"IBM Plex Mono",monospace; }
+  .pass{ color:var(--copper); font-weight:600; }
+  .open{ color:var(--grey); }
+
+  .keys{ display:flex; flex-wrap:wrap; gap:0; border:1px solid var(--copper);
+         border-radius:3px; overflow:hidden; margin:2px 0 9px; break-inside:avoid; }
+  .key{ flex:1 1 16%; padding:5px 9px; border-right:1px solid #D8D4CC; }
+  .key:last-child{ border-right:none; }
+  .key .kv{ font-family:"IBM Plex Mono",monospace; font-size:9.6pt; font-weight:600;
+            color:var(--copper); display:block; line-height:1.2; }
+  .key .kl{ font-size:6.7pt; text-transform:uppercase; letter-spacing:0.05em;
+            color:var(--grey); display:block; margin-top:2px; }
+  .key .kr{ font-size:7.1pt; color:var(--ink); display:block; margin-top:1px; }
+
+  .plain{ background:var(--surface); border-radius:3px; padding:6px 10px; margin:6px 0 8px;
+          break-inside:avoid; }
+  .plain .cap{ font-size:6.8pt; font-weight:700; text-transform:uppercase;
+               letter-spacing:0.07em; color:var(--grey); margin-bottom:3px; }
+  .plain p:last-child{ margin-bottom:0; }
+  .plain ul{ margin:0; padding-left:14px; }
+  .plain li{ margin-bottom:2px; }
+  .plain li:last-child{ margin-bottom:0; }
+
+  ul.tight{ margin:0 0 6px; padding-left:14px; font-size:7.6pt; }
+  ul.tight li{ margin-bottom:2px; }
+  ul.tight li:last-child{ margin-bottom:0; }
+
+  .eq{ font-family:"IBM Plex Mono",monospace; font-size:8pt; background:var(--surface);
+       border-radius:3px; padding:5px 9px; margin:5px 0 7px; break-inside:avoid; }
+
+  .lead{ font-size:8.3pt; }
+  .note{ font-size:7.2pt; color:var(--grey); margin-top:-2px; }
+
+  /* The page footer is fixed at the bottom of the content box, so it would paint
+     over the last line of every page. .pagewrap's repeating <tfoot> reserves that
+     strip in the flow on every page — a negative offset does not work here, Chrome
+     drops such a footer out of its page box. */
+  .pagewrap{ width:100%; border-collapse:collapse; margin:0; font-size:inherit; }
+  .pagewrap > tbody > tr > td, .pagewrap > tfoot > tr > td{
+      padding:0; border:none; vertical-align:top; }
+  .footspace{ height:5mm; }
+
+  footer{ position:fixed; bottom:0; left:0; right:0; background:var(--paper);
+          font-size:6.7pt; color:var(--grey);
+          border-top:1px solid var(--rule); padding-top:3px;
+          display:flex; justify-content:space-between; }
+</style>
+</head>
+<body>
+
+<footer>
+  <span>MawjaLab · A1 Water Leak Detector · Simulation summary · 2026-08-12 · summary only — the SIM result documents govern</span>
+  <span>mawjalab.com · hello@mawjalab.com</span>
+</footer>
+
+<table class="pagewrap">
+<tfoot><tr><td><div class="footspace"></div></td></tr></tfoot>
+<tbody><tr><td>
+
+<div class="brandbar">
+  <div class="lockup">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 220" role="img" aria-label="MawjaLab">
+      <path d="M 45 110 H 68 C 86 18, 122 18, 142 110 C 162 202, 198 202, 216 110 L 216 40 H 290 V 180 H 364 V 110 H 387"
+            fill="none" stroke="#B85C1F" stroke-width="30" stroke-linecap="butt" stroke-linejoin="round"/>
+      <circle cx="36" cy="110" r="15.5" fill="none" stroke="#B85C1F" stroke-width="13"/>
+      <circle cx="396" cy="110" r="15.5" fill="none" stroke="#B85C1F" stroke-width="13"/>
+    </svg>
+    <span class="word">Mawja<span class="lab">Lab</span></span>
+  </div>
+  <span class="ar">موجة لاب</span>
+</div>
+
+<h1>Simulation phase — summary</h1>
+<p class="sub">
+  A1 Water Leak Detector · <b>SIM-01 … SIM-08</b>, LTspice · phase exit criteria met <b>2026-08-04</b> ·
+  condensed from <b>simulation-plan.md</b> and <b>sim-01…sim-08-results.md</b> — the reasoning, the data tables
+  and the risk lists live there
+</p>
+
+<p class="lead">
+  Eight simulations took the circuit from "a divider and a threshold" to a frozen value set, and decided four
+  numbered decisions along the way (D-006, D-008, D-009, D-010). <b>Everything here is <i>Simulated</i>.</b>
+  A simulation in this project never closes a requirement — every FR and NFR keeps the bench verification
+  defined in the requirements document. The phase answers whether the design is <i>worth building</i>,
+  not whether it works.
+</p>
+
+<div class="keys">
+  <div class="key"><span class="kv">428 kΩ</span><span class="kl">Trigger point</span><span class="kr">SIM-02 · release 700 kΩ</span></div>
+  <div class="key"><span class="kv">25.50 µA</span><span class="kl">Worst standby</span><span class="kr">SIM-08g @ 3.3 V · in range</span></div>
+  <div class="key"><span class="kv">5.42 mA</span><span class="kl">Worst alarm</span><span class="kr">SIM-08g · 18 % of NFR-003</span></div>
+  <div class="key"><span class="kv">5.75 ms</span><span class="kl">Response</span><span class="kr">SIM-08h · 0.57 % of FR-007</span></div>
+  <div class="key"><span class="kv">2.5 V</span><span class="kl">Lower corner</span><span class="kr">SIM-08g · 360 runs</span></div>
+  <div class="key"><span class="kv">49 mV</span><span class="kl">Switch drop</span><span class="kr">was 740 mV low-side</span></div>
+</div>
+
+<h2><span class="n">1</span>The value set the phase produced<span class="hint">frozen at G3, not here — schematic designators in brackets</span></h2>
+<table>
+  <thead><tr><th style="width:10%">Name</th><th style="width:8%">Sch.</th><th style="width:9%">Value</th><th style="width:43%">What it sets</th><th style="width:30%">Decided by</th></tr></thead>
+  <tbody>
+    <tr><td class="id">Rpart</td><td class="id">R1</td><td class="id">180 kΩ</td><td>Sense divider lower leg — turns probe resistance into a voltage, <b>and fixes the threshold voltage</b></td><td>SIM-02 (supersedes SIM-01's 620 kΩ)</td></tr>
+    <tr><td class="id">Rc1</td><td class="id">R2</td><td class="id">470 kΩ</td><td>Q1 collector load; upper half of the reference divider</td><td>SIM-02, 12-candidate screen</td></tr>
+    <tr><td class="id">Rb</td><td class="id">R3</td><td class="id">300 kΩ</td><td>Lower half of the reference divider — with Rc1 and Rpart sets the trigger point</td><td>SIM-02</td></tr>
+    <tr><td class="id">Rc2</td><td class="id">R4</td><td class="id">150 kΩ</td><td>Schmitt output load. Saturating Q2 makes V<sub>OL</sub> β-independent — <b>this is what collapses the trigger point's β sensitivity from 10.4 % to 1.7 %</b></td><td>SIM-02, finding 3</td></tr>
+    <tr><td class="id">Re</td><td class="id">R5</td><td class="id">24 kΩ</td><td>Shared emitter resistor — the hysteresis core (165 mV at the sense node)</td><td>SIM-02</td></tr>
+    <tr><td class="id">Rbe</td><td class="id">R6</td><td class="id">220 kΩ</td><td>Darlington base–emitter bleed. <b>Large, against the convention</b> — it works as emitter degeneration, not as a leakage drain</td><td>SIM-05, finding 2</td></tr>
+    <tr><td class="id">Rb3</td><td class="id">R7</td><td class="id">2.2 kΩ</td><td>Q4 base drive</td><td>SIM-08g (over 1 kΩ)</td></tr>
+    <tr><td class="id">Reb</td><td class="id">R8</td><td class="id">4.7 kΩ</td><td>Q4 emitter–base hold-off — the false-alarm defence. <b>Sized as a pair with Rb3, never independently</b></td><td>SIM-08c/08d</td></tr>
+    <tr><td class="id">Csense</td><td class="id">C1</td><td class="id">100 nF</td><td>Sense-node filter, ceramic or film — <b>never electrolytic</b> (its leakage lands in the standby budget)</td><td>SIM-04</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">2</span>The eight simulations<span class="hint">run counts as recorded in each results document</span></h2>
+<table>
+  <thead><tr><th style="width:7%">Sim</th><th style="width:26%">The question</th><th style="width:12%">Runs</th><th style="width:43%">Result</th><th style="width:12%">Status</th></tr></thead>
+  <tbody>
+    <tr><td class="id">SIM-01</td><td>What divider partner?</td><td class="num">120 op pts</td><td><b>620 kΩ</b> — the geometric mean √(200 kΩ · 2 MΩ) maximises the voltage separation. Probe high-side on signal polarity. Sense path ≤ 4.83 µA anywhere</td><td class="pass">pass</td></tr>
+    <tr><td class="id">SIM-02</td><td>Where do the thresholds land?</td><td class="num">24</td><td><b>Trigger 428 kΩ, release 700 kΩ</b>, hysteresis ratio 1.64. Chosen from 12 candidates for β insensitivity — 1.7 % across a 7.5× β range. <b>Overturns SIM-01</b></td><td class="pass">pass</td></tr>
+    <tr><td class="id">SIM-03</td><td>What does it draw when dry?</td><td class="num">36 op pts</td><td><b>23.48 µA at 3.3 V</b> — 9.4 % of NFR-002. The conducting Q2 branch is 79 % of it. D-006 decided provisionally</td><td class="pass">pass</td></tr>
+    <tr><td class="id">SIM-04</td><td>Will it chatter?</td><td class="num">16</td><td>Chatter is a <b>disturbance</b> question, not a topology one — an undisturbed ramp cannot chatter at all. <b>C_sense = 100 nF</b>: ×5 attenuation, 2.9 ms cost, thresholds within 2 %</td><td class="pass">pass</td></tr>
+    <tr><td class="id">SIM-05</td><td>What drives the buzzer?</td><td class="num">3 V × 2 β<br>+ Rbe sweep</td><td>Darlington from 2× 2N3904. <b>18.92 mA at 3.3 V</b> (63 % of NFR-003), response 5.1 ms. <b>Open risk:</b> at a 2.0 V battery the buzzer gets 1.06 V</td><td class="pass">pass</td></tr>
+    <tr><td class="id">SIM-06</td><td>Does it hold at the corners?</td><td class="num">288</td><td><b>Band holds everywhere</b> — worst trigger 317 kΩ (1.59×), worst release 850 kΩ (2.35×). <b>The 2.0 V corner fails</b>: Q2 leaves saturation, hysteresis falls to 6 %, buzzer left 0.456 V</td><td class="open">partial</td></tr>
+    <tr><td class="id">SIM-07</td><td>Can a single NPN replace the Darlington?</td><td class="num">212</td><td><b>No — at no value set and no supply.</b> Off-state best 1.62 µA against ≤ 1 µA, worst 1913 µA; output swing never exceeded 181 mV. The low-current piezo half survives and needs no schematic change</td><td class="pass">pass</td></tr>
+    <tr><td class="id">SIM-08</td><td>Does a high-side switch recover the drop?</td><td class="num">1,484</td><td><b>Yes — 0.65…0.69 V.</b> The Darlington's 740 mV structural floor becomes a saturated PNP's 49 mV. Corner 2.5 V. <b>Standby unchanged</b> — 25.50 µA at 3.3 V in range, 54.80 µA at the 2.0 V case below the corner, against SIM-06's 55.10 µA. <b>Creates one new failure mode</b> (finding below)</td><td class="pass">pass</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">3</span>The three reversals that shaped the circuit<span class="hint">each overturned by evidence, not by opinion</span></h2>
+<table>
+  <thead><tr><th style="width:24%">What was decided</th><th style="width:22%">What overturned it</th><th style="width:54%">Why the first answer was wrong</th></tr></thead>
+  <tbody>
+    <tr><td>R_part = 620 kΩ (SIM-01)</td><td>R_part = 180 kΩ (SIM-02)</td><td>Correct for the divider <i>alone</i>. With the Schmitt attached, R_part also fixes the threshold voltage → which sets the emitter node → which sets the output low level. At 620 kΩ, V<sub>OL</sub> ≈ 1.3 V, which no ground-referenced driver reads as off. Cost: 25 % of the voltage separation. Bought: a usable output</td></tr>
+    <tr><td>Single NPN rejected on <b>drive</b> (SIM-05, July)</td><td>Single NPN rejected on <b>off-state</b> (SIM-07, August)</td><td>The July reason was real but not the binding one. In an emitter-coupled Schmitt, V<sub>OL</sub> = V(ve) + V<sub>CE(sat)</sub>, and V(ve) is the element that <i>creates</i> the hysteresis — it cannot be moved to ground. It wanders 502…632 mV, straddling an NPN's ~0.7 V turn-on, and the off-current is exponential in the difference</td></tr>
+    <tr><td>No candidate exists for a driver that both saturates and can be turned off by this Schmitt (2026-08-03)</td><td>A high-side PNP is that candidate (SIM-08, 2026-08-04)</td><td>SIM-07's rejection is an argument about a <b>ground-referenced</b> switch. A PNP on the rail turns on when the output is low and off when it is at the rail — <b>it does not meet the same wall because it is not the same wall.</b> Nobody had checked, because the low-side result read like a general one</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">4</span>The failure mode the high-side topology creates<span class="hint">designed out, but now permanent in the circuit</span></h2>
+<p>
+  A high-side PNP <b>multiplies the pre-driver's off-state current by its own β.</b> At 2.0 V / 5 °C / TC 2 — the exact
+  corner where SIM-06 measured 47 µA of Darlington off-conduction because Q2 leaves saturation — that becomes
+  <b>1.74 mA in the buzzer with no water present</b>, plus 7× the NFR-002 standby limit. The low-side design was
+  quietly out of budget there; this one cries wolf on flat cells.
+</p>
+<div class="plain">
+  <div class="cap">Fixed by a ratio, not by a value — and the method finding is worth more than the fix</div>
+  <p>Sweeping Reb alone at fixed Rb3 produced a clean table showing that <b>every Reb that stops the false alarm
+  also collapses the alarm</b> — an impossibility result, apparently well evidenced. It is wrong. Both requirements
+  act on the same divider, so a shunt small enough to bleed the off-state current bleeds the drive too —
+  <i>unless Rb3 comes down with it</i>. Sweeping the plane found a plateau exactly where the hand calculation
+  predicted it. <b>A one-variable sweep of a two-variable constraint can only produce a trade-off curve, and a
+  trade-off curve through the wrong slice is indistinguishable from a proof of impossibility.</b></p>
+  <p>Usable region: the SIM-08d plateau <code>{Rb3 ≤ 2.2 kΩ} × {Reb 2.2…4.7 kΩ}</code>. Frozen pair
+  <b>Rb3 = 2.2 kΩ / Reb = 4.7 kΩ</b>, zero dry-state buzzer current in all 360 verification runs. A substitution
+  must stay inside that region.</p>
+</div>
+
+<h2><span class="n">5</span>Model assumptions — what every number here rests on</h2>
+<table>
+  <thead><tr><th style="width:9%">ID</th><th style="width:40%">Assumption</th><th style="width:51%">What it costs</th></tr></thead>
+  <tbody>
+    <tr><td class="id">MA-002</td><td>The buzzer is a <b>resistor</b> — 690 Ω, the AI-3035 equivalent at its operating point</td><td><b>The assumption that bites hardest.</b> A real active piezo is a switching load with a turn-on inrush; the corner margin is 234 mV against a modelled switch drop of 49 mV. Replaced by a measured V/I curve at bring-up</td></tr>
+    <tr><td class="id">MA-003</td><td>The probe path is <b>pure ohmic</b>, no capacitance, no electrode effects</td><td>Excludes electrode polarisation <i>by construction</i> — which is why <b>no simulation in this project can find the self-cancelling alarm.</b> That is a bench item, not a modelling gap that a better run closes</td></tr>
+    <tr><td class="id">MA-001<br>MA-006</td><td>2N3904 / 2N3906 parameter sets shipped with LTspice 26, with β stepped 40 / 300</td><td><b>β = 40 is a sensitivity case, not a datasheet figure.</b> The shipped model has no low-current β roll-off, so a deliberately low value is swept alongside it. Conservative twice over for a saturated switch</td></tr>
+    <tr><td class="id">MA-005</td><td>1N5817-class Schottky in series in <b>every</b> netlist (D-007)</td><td>Every threshold, base-drive and buzzer check works from V<sub>BAT</sub> − V<sub>D</sub>, not the battery. At microamps the drop is 10–20 mV; at alarm current it is ~0.21 V, and that is where it matters</td></tr>
+    <tr><td class="id">MA-004</td><td>±5 % resistor tolerance, applied as a <b>directed</b> worst case per metric</td><td>Not combinatorial, not Monte Carlo. <b>A corner that no case points at can still exist</b> — and SIM-06 finding 4 is a live example: the predicted worst case was wrong, and only the bracketing runs caught it</td></tr>
+  </tbody>
+</table>
+
+<h2><span class="n">6</span>Six times the predicted constraint was not the binding one<span class="hint">the pattern the phase is really about</span></h2>
+<ul class="tight">
+  <li><b>SIM-01 → SIM-02.</b> Sense-node loading was expected to bind at ≤ 10 % threshold shift. Measured: <b>0.3 %</b>. The base current only becomes large <i>after</i> the switch, where it deepens saturation instead of moving the threshold.</li>
+  <li><b>SIM-04.</b> Chatter was set up as a topology question. It is a disturbance question — the run had to inject 50 Hz current to test FR-005 honestly at all.</li>
+  <li><b>SIM-06.</b> TC 1 and TC 2 were left out of the alarm file as threshold cases that cannot act on a driven alarm state. Correct for the alarm phase; <b>TC 2 turned out to be the worst off-state case</b>, 23× worse than the predicted TC 4.</li>
+  <li><b>SIM-07.</b> The single NPN was expected to fail on drive. It fails on the off-state, which is a different and structural reason.</li>
+  <li><b>SIM-08f.</b> TC 4 (lowest drive) was predicted as the worst response corner. The data says <b>TC 1</b> at every supply — the case that moves the <i>threshold</i> furthest. Response is a sense-path property, not a driver property, which is why adding a whole switching stage moved the number by 0.05 ms.</li>
+  <li><b>SIM-08.</b> The study was set up expecting the buzzer voltage to bind. What bound was the <b>off</b> state — a false alarm the low-side topology cannot produce.</li>
+</ul>
+<p class="note">
+  Each time, the work was set up to measure the predicted constraint <i>and</i> report what actually bound.
+  That is the only reason any of them was caught.
+</p>
+
+<h2><span class="n">7</span>What the phase did not settle</h2>
+<table>
+  <thead><tr><th style="width:30%">Item</th><th style="width:70%">Where it goes</th></tr></thead>
+  <tbody>
+    <tr><td><b>The 2.0 V corner still fails</b></td><td>Not cured — made <i>quiet</i>. Below 2.5 V the device still detects (SIM-06a) and simply cannot sound. It does not announce that; v1 has no low-battery indication</td></tr>
+    <tr><td><b>The buzzer's real behaviour</b></td><td>MA-002 is ohmic. Inrush acts on the 34.4 mV collective spare, not on the 234 mV it looks like. Bring-up (open point 4)</td></tr>
+    <tr><td><b>The detection band was not re-run on the final topology</b></td><td>Carried over from SIM-06a <b>by netlist identity</b> — the sense divider and Schmitt are untouched. That claim is exactly as strong as that statement of identity, and is recorded as such</td></tr>
+    <tr><td><b>D-007's Schottky</b></td><td>Untouched, still costs ~0.19 V at alarm current. Deliberately kept separable — reclaiming it stays available as its own decision</td></tr>
+    <tr><td><b>Nothing here is measured</b></td><td>Every figure is a model result at MA-001…MA-006. The 2.5 V corner is <i>Simulated</i>, and component selection could not raise it to <i>Inspected</i> — it became a bring-up measurement</td></tr>
+  </tbody>
+</table>
+
+<p class="note">
+  Condensed view for review and for the video script. It adds no analysis and decides nothing. Where it disagrees
+  with <code>simulation-plan.md</code> or the <code>sim-0X-results.md</code> documents, those govern.
+</p>
+
+</td></tr></tbody>
+</table>
+
+</body>
+</html>

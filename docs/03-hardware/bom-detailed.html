@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MawjaLab — A1 Water Leak Detector — Detailed BOM</title>
+<style>
+  :root{
+    --paper:#FAFAF7; --ink:#22262B; --copper:#B85C1F; --grey:#9AA0A6;
+    --rule:#D8D4CC; --surface:#F2EFEA;
+  }
+  @page{ size:A4; margin:15mm 14mm 18mm 14mm; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"IBM Plex Sans","Noto Sans",sans-serif;
+    font-weight:400; font-size:8.3pt; line-height:1.42;
+    -webkit-print-color-adjust:exact; print-color-adjust:exact;
+  }
+  code,.mono,td.num,th.num{ font-family:"IBM Plex Mono","DejaVu Sans Mono",monospace; }
+
+  /* ---------- brand header ---------- */
+  .brandbar{ display:flex; align-items:center; justify-content:space-between;
+             border-bottom:2px solid var(--copper); padding-bottom:6px; margin-bottom:14px; }
+  .lockup{ display:flex; align-items:center; gap:9px; }
+  .lockup svg{ width:34px; height:auto; display:block; }
+  .word{ font-size:14pt; font-weight:700; letter-spacing:-0.01em; }
+  .word .lab{ color:var(--copper); }
+  .ar{ font-family:"IBM Plex Sans Arabic","Noto Kufi Arabic",sans-serif;
+       font-size:11pt; color:var(--grey); direction:rtl; }
+
+  h1{ font-size:17pt; font-weight:700; margin:0 0 3px; letter-spacing:-0.01em; }
+  .sub{ color:var(--grey); font-size:8.6pt; margin:0 0 12px; }
+  .sub b{ color:var(--ink); font-weight:600; }
+
+  h2{ font-size:11pt; font-weight:700; margin:16px 0 7px; letter-spacing:-0.005em;
+      border-bottom:1px solid var(--rule); padding-bottom:3px;
+      break-after:avoid; page-break-after:avoid; break-inside:avoid; }
+  h2 .n{ color:var(--grey); font-weight:400; margin-right:7px; }
+  p{ margin:0 0 7px; }
+  .lead{ font-size:8.6pt; }
+  b,strong{ font-weight:600; }
+
+  /* ---------- tables ---------- */
+  table{ width:100%; border-collapse:collapse; margin:5px 0 9px; font-size:7.7pt; }
+  th{ text-align:left; font-weight:600; font-size:6.9pt; text-transform:uppercase;
+      letter-spacing:0.055em; color:var(--grey); border-bottom:1px solid var(--rule);
+      padding:3px 6px 3px 0; vertical-align:bottom; }
+  td{ padding:3.5px 6px 3.5px 0; border-bottom:1px solid #D8D4CC; vertical-align:top; }
+  tr:last-child td{ border-bottom:none; }
+  td.num,th.num{ text-align:right; padding-right:9px; white-space:nowrap; }
+  tr td.num:last-child,tr th.num:last-child{ padding-right:0; }
+  .ref{ font-family:"IBM Plex Mono",monospace; font-weight:600; white-space:nowrap; }
+  tfoot td{ font-weight:600; border-top:1.5px solid var(--ink); border-bottom:none; padding-top:5px; }
+
+  /* ---------- part cards ---------- */
+  .part{ margin:0 0 13px;
+         border:1px solid var(--rule); border-radius:3px; overflow:hidden; }
+  .part-head{ break-after:avoid; page-break-after:avoid; display:flex; gap:11px; align-items:baseline;
+              background:var(--surface); padding:6px 9px; border-bottom:1px solid var(--rule); }
+  .part-head .desig{ font-family:"IBM Plex Mono",monospace; font-weight:700; font-size:10pt;
+                     white-space:nowrap; min-width:58px; }
+  .part-head .pn{ font-weight:600; font-size:9pt; }
+  .part-head .mfr{ font-weight:400; color:var(--grey); }
+  .part-head .role{ font-size:7.6pt; color:var(--ink); margin-top:1px; }
+  .part-head .grow{ flex:1; }
+  .part-head .buy{ font-family:"IBM Plex Mono",monospace; font-size:7.1pt;
+                   color:var(--grey); text-align:right; white-space:nowrap; line-height:1.35; }
+  .part-body{ padding:7px 9px 8px; }
+
+  .crit{ break-inside:avoid; page-break-inside:avoid; border-left:3px solid var(--copper); padding-left:8px; margin-bottom:8px; }
+  .crit > .cap{ font-size:6.9pt; font-weight:700; text-transform:uppercase;
+                letter-spacing:0.07em; color:var(--copper); margin-bottom:1px; }
+  .gen > .cap{ font-size:6.9pt; font-weight:700; text-transform:uppercase;
+               letter-spacing:0.07em; color:var(--grey); margin-bottom:1px; }
+  .gen{ break-inside:avoid; page-break-inside:avoid; border-left:3px solid var(--rule); padding-left:8px; }
+
+  .note{ break-inside:avoid; page-break-inside:avoid; font-size:7.4pt; color:var(--ink); margin:7px 0 0; padding-left:11px;
+         border-left:3px solid var(--rule); }
+  .note b{ font-weight:600; }
+
+  /* ---------- status pills ---------- */
+  .s{ font-family:"IBM Plex Mono",monospace; font-size:6.6pt; font-weight:600;
+      padding:0.5px 4px; border-radius:2px; white-space:nowrap;
+      border:1px solid var(--rule); color:var(--ink); }
+  .s.pass{ border-color:var(--ink); background:var(--paper); }
+  .s.bench{ border-color:var(--copper); color:var(--copper); background:#F2EFEA; }
+  .s.calc{ border-color:var(--rule); background:#F2EFEA; color:var(--grey); }
+
+  .callout{ border:1px solid var(--copper); border-radius:3px; background:#F2EFEA;
+            padding:8px 10px; margin:9px 0 12px; break-inside:avoid; }
+  .callout .cap{ font-size:6.9pt; font-weight:700; text-transform:uppercase;
+                 letter-spacing:0.07em; color:var(--copper); margin-bottom:3px; }
+  .callout p{ margin:0 0 4px; }
+  .callout p:last-child{ margin-bottom:0; }
+
+  .legend{ background:var(--surface); border-radius:3px; padding:8px 10px; margin:0 0 12px; }
+  .legend dl{ margin:0; display:grid; grid-template-columns:auto 1fr; gap:2px 9px; font-size:7.6pt; }
+  .legend dt{ font-family:"IBM Plex Mono",monospace; font-weight:600; white-space:nowrap; }
+  .legend dd{ margin:0; }
+
+  footer{ position:fixed; bottom:0; left:0; right:0; background:var(--paper);
+          font-size:6.7pt; color:var(--grey);
+          border-top:1px solid var(--rule); padding-top:3px;
+          display:flex; justify-content:space-between; }
+  .pagebreak{ break-before:page; page-break-before:always; }
+</style>
+</head>
+<body>
+
+<footer>
+  <span>MawjaLab · A1 Water Leak Detector · Detailed BOM · Rev 0.1 · 2026-08-11</span>
+  <span>mawjalab.com · hello@mawjalab.com</span>
+</footer>
+
+<div class="brandbar">
+  <div class="lockup">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 432 220" role="img" aria-label="MawjaLab">
+      <path d="M 45 110 H 68 C 86 18, 122 18, 142 110 C 162 202, 198 202, 216 110 L 216 40 H 290 V 180 H 364 V 110 H 387"
+            fill="none" stroke="#B85C1F" stroke-width="30" stroke-linecap="butt" stroke-linejoin="round"/>
+      <circle cx="36" cy="110" r="15.5" fill="none" stroke="#B85C1F" stroke-width="13"/>
+      <circle cx="396" cy="110" r="15.5" fill="none" stroke="#B85C1F" stroke-width="13"/>
+    </svg>
+    <span class="word">Mawja<span class="lab">Lab</span></span>
+  </div>
+  <span class="ar">موجة لاب</span>
+</div>
+
+<h1>A1 Water Leak Detector — Detailed Bill of Materials</h1>
+<p class="sub">
+  Rev <b>0.1</b> · 2026-08-11 · against schematic <b>water-leak-detector.kicad_sch</b>, itself verified identical to
+  <b>sim-08g-rb3-2k2.net</b> · <b>10 lines, 20 pieces</b> — all 18 schematic parts, plus the perfboard and the probe wire,
+  which are not schematic symbols · <b>$12.81</b> at Digi-Key qty 1 ·
+  <b>Not a release BOM</b> — G3 is open and no footprints are assigned
+</p>
+
+<h2><span class="n">1</span>How to read this document</h2>
+<p class="lead">
+  Every part below is split into two blocks. <b style="color:#B85C1F">Characteristics this project depends on</b> —
+  copper rule on the left — are the numbers that decide whether the circuit works: each one names the operating point
+  it must be read at, the limit it must meet, and the margin. <b>Part characteristics</b> — grey rule — are what the
+  part is: package, ratings, tolerances, the things that are true of it regardless of this project. Read the copper
+  block to build the circuit; read the grey block to substitute a part.
+</p>
+
+<div class="legend">
+  <dl>
+    <dt><span class="s pass">INSPECTED</span></dt>
+    <dd>Read from the datasheet named in the row, with its revision and page. The verdict is decided.</dd>
+    <dt><span class="s calc">CALCULATED</span></dt>
+    <dd>Derived from a simulated or inspected number. Arithmetic, not evidence about a physical part.</dd>
+    <dt><span class="s bench">BENCH</span></dt>
+    <dd>No datasheet can close it. It becomes a measurement at bring-up, and until then the claim it supports
+        stays <i>Simulated</i>. Five of the nine acceptance limits are in this state.</dd>
+  </dl>
+</div>
+
+<div class="legend" style="margin-top:-4px">
+  <p style="margin:0;font-size:7.5pt;color:#9AA0A6"><b style="color:#22262B">Designator note.</b> The Darlington pair is <code>Q3a</code>/<code>Q3b</code> in the simulations and in
+  the acceptance limits, and <b style="color:#22262B">Q3</b>/<b style="color:#22262B">Q5</b> on the schematic and in this BOM,
+  because KiCad annotation requires a numeric suffix. <b style="color:#22262B">Q4 deliberately keeps its number.</b>
+  Resistors carry their simulation names in the Value field. Full mapping: <code>docs/03-hardware/schematic-notes.md</code>.<br>
+  <b style="color:#22262B">Sources.</b> Datasheet rows cite the document, revision and page held in <code>docs/03-hardware/</code>.
+  Limits and margins come from <code>component-acceptance-limits.md</code> (Calculated from the 360-run SIM-08g set); prices and
+  stock from <code>component-selection-results.md</code> §Prices, Digi-Key, checked 2026-08-09, USD list, quantity 1.
+  <b style="color:#22262B">Nothing in this document is Measured.</b><br>
+  <b style="color:#22262B">Coverage, checked rather than asserted.</b> The schematic's exported component list was compared
+  against the summary table below: <b style="color:#22262B">18 of 18 schematic parts appear here, and no BOM line is absent
+  from the schematic.</b> PCB1 and E1/E2 are the two deliberate exceptions — a perfboard and a length of wire are not
+  schematic symbols.</p>
+</div>
+
+<div class="callout">
+  <div class="cap">The one budget that dominates this BOM — 34.4 mV</div>
+  <p>The alarm chain reduces to <code>V_buzz = V_BAT − V_F(D1) − V_CE(sat)(Q4)</code>, and BZ1 must see its
+  minimum operating voltage plus 200 mV of margin. With the modelled worst-case values that puts NFR-001's
+  lower corner at 2.5 V — with <b>34.4 mV of spare in total</b>.</p>
+  <p><b>D1, Q4 and BZ1 share that 34.4 mV.</b> It is the amount by which those three real parts may collectively be
+  worse than their models before the 2.5 V corner stops holding. Every millivolt beyond it moves the corner 1:1.
+  The other six acceptance limits have margins between 4× and 85× — this design is tight in exactly one place, and
+  the rest of the BOM is comfortable.</p>
+</div>
+
+<h2><span class="n">2</span>Summary</h2>
+<table>
+  <thead>
+    <tr>
+      <th style="width:12%">Ref</th><th style="width:6%" class="num">Qty</th>
+      <th style="width:31%">Part</th><th style="width:20%">Package / mount</th>
+      <th style="width:10%" class="num">@1</th><th style="width:10%" class="num">Line</th>
+      <th style="width:12%" class="num">DK stock</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="ref">BZ1</td><td class="num">1</td><td>AI-3035-TWT-3V-R — PUI Audio<br><span style="color:#9AA0A6">DK 668-1204-ND</span></td><td>Ø30 × 20.1 mm, 2 pins @ 15 mm</td><td class="num">$4.29</td><td class="num">$4.29</td><td class="num">5,117</td></tr>
+    <tr><td class="ref">PCB1</td><td class="num">1</td><td>DKS-SOLDERBREAD-02 — Digi-Key</td><td>81.3 × 50.8 mm, 2.54 mm, 2-sided</td><td class="num">$3.49</td><td class="num">$3.49</td><td class="num">8,409</td></tr>
+    <tr><td class="ref">BT1</td><td class="num">1</td><td>Keystone 2462 — 2×AA, no switch<br><span style="color:#9AA0A6">DK 36-2462-ND</span></td><td>PC pin, THT</td><td class="num">$1.40</td><td class="num">$1.40</td><td class="num">48,462</td></tr>
+    <tr><td class="ref">Q1 Q2 Q3 Q5</td><td class="num">4</td><td>2N3904BU — onsemi, NPN</td><td>TO-92</td><td class="num">$0.28</td><td class="num">$1.12</td><td class="num">180,186</td></tr>
+    <tr><td class="ref">J1</td><td class="num">1</td><td>OSTVN02A150 — On Shore, 2-pos</td><td>screw terminal, 2.54 mm pitch</td><td class="num">$0.94</td><td class="num">$0.94</td><td class="num">—</td></tr>
+    <tr><td class="ref">R1 … R8</td><td class="num">8</td><td>CF14JT series — Stackpole<br><span style="color:#9AA0A6">carbon film, priced on the 150 kΩ line</span></td><td>axial THT, 1/4 W</td><td class="num">$0.10</td><td class="num">$0.80</td><td class="num">85,519</td></tr>
+    <tr><td class="ref">C1</td><td class="num">1</td><td>K104K10X7RF5UH5 — Vishay BC</td><td>radial, 5.00 mm pitch</td><td class="num">$0.28</td><td class="num">$0.28</td><td class="num">224,189</td></tr>
+    <tr><td class="ref">Q4</td><td class="num">1</td><td>2N3906BU — onsemi, PNP</td><td>TO-92</td><td class="num">$0.27</td><td class="num">$0.27</td><td class="num">34,258</td></tr>
+    <tr><td class="ref">D1</td><td class="num">1</td><td>1N5817-T — Diodes Inc.</td><td>DO-41 (DO-204AL)</td><td class="num">$0.22</td><td class="num">$0.22</td><td class="num">54,086</td></tr>
+    <tr><td class="ref">E1 E2</td><td class="num">1</td><td>Conrad 607615 — silver-plated Cu, 0.60 mm<br><span style="color:#9AA0A6">probe electrodes, off a 40 m spool</span></td><td>bare wire, hand-formed</td><td class="num">n/p</td><td class="num">n/p</td><td class="num">—</td></tr>
+  </tbody>
+  <tfoot>
+    <tr><td colspan="5">Total, quantity 1, Digi-Key list in USD, 2026-08-09</td><td class="num">$12.81</td><td class="num"></td></tr>
+  </tfoot>
+</table>
+<p style="font-size:7.4pt;color:#9AA0A6;margin-top:-3px">
+  Excluded, per NFR-004's scope: the two AA cells, hookup wire and solder. <b style="color:#22262B">n/p = not priced</b> —
+  the probe wire is a few centimetres off a spool and its per-prototype cost is not meaningfully separable; recorded rather
+  than estimated. NFR-004 became a <b style="color:#22262B">target rather than a requirement</b> on 2026-08-11 (D-012),
+  because nothing here is manufactured; it is met with $2.19 of headroom.
+</p>
+
+<div class="callout">
+  <div class="cap">Where the money is, and why it is worth saying on camera</div>
+  <p>BZ1 ($4.29) and PCB1 ($3.49) are <b>61 % of the BOM, and each one alone exceeds the original €3 budget</b>.
+  The eight resistors — the focus topic of the whole episode — are <b>$0.80, about 6 %</b>. The parts this project is
+  <i>about</i> are nearly free; the cost sits in the transducer and the substrate. Quantity 1 at a broadline
+  distributor is close to the most expensive way to buy these parts: the priced lines fall 20–73 % at quantity 10.</p>
+</div>
+
+
+<h2><span class="n">3</span>The three parts that share the 34.4 mV</h2>
+
+<!-- ============================ BZ1 ============================ -->
+<section class="part">
+  <div class="part-head">
+    <div class="desig">BZ1</div>
+    <div class="grow">
+      <div><span class="pn">AI-3035-TWT-3V-R</span> <span class="mfr">— PUI Audio · active piezo indicator</span></div>
+      <div class="role">The alarm. Selected as D-010; its 2.0 V minimum is what NFR-001's 2.5 V corner is built on.</div>
+    </div>
+    <div class="buy">1 off · $4.29 · $3.278 @10<br>DK 668-1204-ND · 5,117 in stock<br>25-week factory lead time</div>
+  </div>
+  <div class="part-body">
+    <div class="crit">
+      <div class="cap">Characteristics this project depends on</div>
+      <table>
+        <thead><tr><th style="width:20%">Characteristic</th><th style="width:16%">Design point</th><th style="width:18%">Limit it must meet</th><th style="width:22%">Datasheet</th><th style="width:24%">Verdict</th></tr></thead>
+        <tbody>
+          <tr><td><b>Minimum operating voltage</b></td><td>buzzer sees 2.234 V at the 2.5 V corner</td><td class="mono">L-4: ≤ 2.034 V</td><td><b>2.0 V</b> — "Operating Voltage Range 2 ~ 5 VDC", p. 1</td><td><span class="s pass">INSPECTED</span> Pass, <b>34 mV spare</b>. This is the single number the corner rests on</td></tr>
+          <tr><td><b>Steady current</b></td><td>3.2 mA modelled at the corner</td><td class="mono">L-8: ≤ 29.3 mA</td><td><b>9 mA max</b> at rated 3 VDC, p. 1</td><td><span class="s pass">INSPECTED</span> Pass — 9.74 mA total = 32 % of NFR-003</td></tr>
+          <tr><td><b>Loudness at the low corner</b></td><td>2.23 V</td><td class="mono">NFR-007: ≥ 80 dB @ 10 cm</td><td>min 100 dBA @ 10 cm (p. 1); curve p. 2 is ≈ 3 dB down at the corner</td><td><span class="s pass">INSPECTED</span> ≈ 97 dB, <b>17 dB of headroom</b>. Relative read — the p. 2 axis says 30 cm and the spec says 10 cm, and only the <i>difference</i> survives that contradiction</td></tr>
+          <tr><td><b>Turn-on inrush</b></td><td>capacitive load behind an internal oscillator</td><td>acts on L-2's 34.4 mV</td><td><b>not specified</b> — anywhere</td><td><span class="s bench">BENCH</span> The assumption in this design that bites hardest</td></tr>
+          <tr><td><b>Maximum current at the operating point</b></td><td>2.23 V</td><td>—</td><td><b>none exists.</b> 9 mA is a max at 3 VDC; everything else comes from a graph captioned "<i>Typical</i>"</td><td><span class="s bench">BENCH</span> Max/typical ratio is 2.3× where both exist, so the worst part may draw ~7 mA at the corner — which pushes L-2's read point from 3.2 mA to 7 mA</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="gen">
+      <div class="cap">Part characteristics — datasheet Rev F, 2024-07-23</div>
+      <table>
+        <tbody>
+          <tr><td style="width:20%"><b>Type</b></td><td style="width:30%">Active piezo indicator, internally driven, continuous tone</td><td style="width:20%"><b>Body</b></td><td>Ø30 × 20.1 mm overall (19.3 mm body), 8 g — p. 3</td></tr>
+          <tr><td><b>Supply range</b></td><td>2 – 5 VDC</td><td><b>Pins</b></td><td>2 × Ø0.8 ± 0.05 mm, ≈ 4.5 mm long, <b>15 mm pitch</b> — p. 3</td></tr>
+          <tr><td><b>Rated point</b></td><td>3 VDC</td><td><b>Polarity</b></td><td>"+" mark only; the negative mark was removed in Rev D (2011) — p. 3, p. 5</td></tr>
+          <tr><td><b>Operating temp.</b></td><td>−30 … +70 °C (covers A-004's 5–40 °C)</td><td><b>Housing</b></td><td>PBT; Sn-plated copper terminals — p. 1</td></tr>
+          <tr><td><b>Soldering</b></td><td>Hand and wave; wash allowed with the masking label fitted</td><td><b>Simulated as</b></td><td>690 Ω resistive stand-in (MA-002) — not a switching model</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><b>Two things to get right at the bench.</b> The 15 mm pitch is <b>off the 2.54 mm perfboard grid</b>
+    (15 mm = 5.906 × 2.54). Splaying each pin outward by 0.12 mm puts it on the grid — trivial on Ø0.8 mm pins — or use two
+    short wire tails. And it is polarised with only one pin marked: on the high-side topology the <b>"+" pin goes to Q4's
+    collector</b>. A reversed active indicator generally just stays silent, which is a plausible bring-up red herring, so
+    mark it before soldering. At 8 g it also needs mechanical support, not just its two pins.</p>
+  </div>
+</section>
+
+<!-- ============================ Q4 ============================ -->
+<section class="part">
+  <div class="part-head">
+    <div class="desig">Q4</div>
+    <div class="grow">
+      <div><span class="pn">2N3906BU</span> <span class="mfr">— onsemi · PNP general purpose</span></div>
+      <div class="role">The high-side switch (D-009) — the one transistor that recovered 0.65 V and made the 2.5 V corner possible.</div>
+    </div>
+    <div class="buy">1 off · $0.27<br>34,258 in stock</div>
+  </div>
+  <div class="part-body">
+    <div class="crit">
+      <div class="cap">Characteristics this project depends on</div>
+      <table>
+        <thead><tr><th style="width:20%">Characteristic</th><th style="width:16%">Design point</th><th style="width:18%">Limit it must meet</th><th style="width:22%">Datasheet</th><th style="width:24%">Verdict</th></tr></thead>
+        <tbody>
+          <tr><td><b>V<sub>CE</sub>(sat)</b> — the most sensitive number in the BOM</td><td>I<sub>C</sub> = 3.2 mA, I<sub>B</sub> = 380 µA, forced β ≈ 7, at 5 °C</td><td class="mono">L-2: ≤ 89.5 mV</td><td>250 mV max at <b>10 mA</b> / I<sub>B</sub> = 1 mA — p. 2. The low-current curve is a <i>typical</i></td><td><span class="s bench">BENCH</span> <b>Cannot be closed.</b> The only guaranteed number is 2.8× over the limit, at 3.1× the current. Modelled 55.1 mV</td></tr>
+          <tr><td><b>Current gain h<sub>FE</sub></b></td><td>I<sub>C</sub> = 3.2 mA</td><td class="mono">L-5: ≥ 7</td><td><b>80 min</b> at 1.0 mA; 100 min at 10 mA — p. 2</td><td><span class="s pass">INSPECTED</span> Pass, <b>≥ 11×</b>. β is not a risk here</td></tr>
+          <tr><td><b>Collector cutoff I<sub>CEX</sub></b> — the false-alarm defence</td><td>dry state, 40 °C</td><td class="mono">L-6: I<sub>off</sub> ≤ 106 µA</td><td><b>≤ 50 nA</b> at 25 °C, V<sub>CE</sub> = 30 V — p. 2</td><td><span class="s pass">INSPECTED</span> Pass — ≈ 0.14 µA at 40 °C, <b>0.13 % of the limit</b>. The transistor is not the leakage risk</td></tr>
+          <tr><td><b>V<sub>EBO</sub></b> — reverse insertion</td><td>3 V applied backwards (D-005 makes insertion the on-switch)</td><td>&gt; 3 V</td><td><b>5.0 V</b> — p. 2</td><td><span class="s pass">INSPECTED</span> Reverse insertion cannot break down the emitter–base junction</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="gen">
+      <div class="cap">Part characteristics — Fairchild <i>2N3906/MMBT3906/PZT3906</i>, © 1997</div>
+      <table>
+        <tbody>
+          <tr><td style="width:20%"><b>Absolute maxima</b></td><td style="width:30%">V<sub>CEO</sub> 40 V · I<sub>C</sub> 200 mA · P<sub>D</sub> 625 mW</td><td style="width:20%"><b>Used at</b></td><td>3.3 V · 5.4 mA · ≈ 13 mW — trivially met</td></tr>
+          <tr><td><b>Package</b></td><td>TO-92, THT (NFR-005)</td><td><b>V<sub>BE</sub>(sat)</b></td><td>0.65 V min / 0.85 V max at 10 mA — makes L-6's 0.5 V onset conservative</td></tr>
+          <tr><td><b>Process</b></td><td>Process 66, unchanged for decades</td><td><b>Simulated as</b></td><td>MA-006, β bracketed 40 … 300</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><b>Two ordering notes.</b> The datasheet on file is the <b>Fairchild</b> document; Digi-Key stocks the
+    <b>onsemi</b> 2N3906BU, and onsemi acquired Fairchild, so the numbers are the same Process-66 figures. Confirm against the
+    onsemi-branded sheet before ordering — the values should be identical but figure numbering may differ, and L-2 depends on a
+    figure. And: <b>this datasheet's TO-92 outline labels the pins C–B–E. Do not carry that across to the 2N3904</b> — check its
+    own drawing. A perfboard build gives no second chance.</p>
+  </div>
+</section>
+
+<!-- ============================ D1 ============================ -->
+<section class="part">
+  <div class="part-head">
+    <div class="desig">D1</div>
+    <div class="grow">
+      <div><span class="pn">1N5817-T</span> <span class="mfr">— Diodes Inc. · Schottky barrier rectifier</span></div>
+      <div class="role">Reverse-battery protection (D-007). Chosen for its low forward drop — which is exactly the property its datasheet does not specify at this current.</div>
+    </div>
+    <div class="buy">1 off · $0.22<br>54,086 in stock</div>
+  </div>
+  <div class="part-body">
+    <div class="crit">
+      <div class="cap">Characteristics this project depends on</div>
+      <table>
+        <thead><tr><th style="width:20%">Characteristic</th><th style="width:16%">Design point</th><th style="width:18%">Limit it must meet</th><th style="width:22%">Datasheet</th><th style="width:24%">Verdict</th></tr></thead>
+        <tbody>
+          <tr><td><b>Forward voltage V<sub>F</sub></b></td><td>I<sub>F</sub> = 3.6 mA at 5 °C (cold is worst, ≈ −2 mV/K)</td><td class="mono">L-3: ≤ 244.9 mV</td><td><b>450 mV max at 1.0 A</b> — p. 1. Fig. 3's axis <b>starts at 10 mA</b>, where it reads ≈ 0.20 V</td><td><span class="s bench">BENCH</span> <b>Worse than L-2:</b> the only guaranteed number is at <b>278× the design current</b>, and the curve does not even reach the operating point. Modelled 210.5 mV — not contradicted, not confirmed</td></tr>
+          <tr><td><b>Reverse leakage</b> — what a reversed battery drains</td><td>3 V reverse = 15 % of the rated 20 V</td><td>must not be a fault</td><td>spec <b>1.0 mA</b> at 25 °C <i>at rated blocking</i>; Fig. 4 reads ≈ <b>4 µA</b> at 15 % — p. 1, p. 2</td><td><span class="s pass">INSPECTED</span> 4 µA is negligible against the 25.5 µA the circuit draws anyway. Even at the guaranteed 1 mA a reversed pair takes ≈ 92 days to flatten — a slow drain, not a fault</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="gen">
+      <div class="cap">Part characteristics — Vishay doc 88525, Rev. 01-Jul-2020</div>
+      <table>
+        <tbody>
+          <tr><td style="width:20%"><b>Ratings</b></td><td style="width:30%">20 V blocking · 1 A average</td><td style="width:20%"><b>Package</b></td><td>DO-41 (DO-204AL), axial THT</td></tr>
+          <tr><td><b>V<sub>F</sub> max</b></td><td>0.450 V @ 1.0 A · 0.750 V @ 3.1 A</td><td><b>I<sub>R</sub> max</b></td><td>1.0 mA @ 25 °C · 10 mA @ 100 °C</td></tr>
+          <tr><td><b>C<sub>J</sub> typ</b></td><td>125 pF at 4.0 V, 1.0 MHz</td><td><b>Test method</b></td><td>V<sub>F</sub> rows are a 300 µs pulse at 1 % duty — self-heating excluded, mildly favourable here</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><b>Why this row is the honest one.</b> Nobody specifies a 1 A Schottky at 3.6 mA. Guaranteed numbers live at
+    the top of a part's range, where drops are large and a maximum is cheap to promise — and this design runs two to three
+    orders of magnitude below that. Reading 3.6 mA off Fig. 3 would mean extrapolating below the plotted range, so the record
+    says <b>bench measurement</b>, not inspection. D1 is also the ≈ 0.19–0.21 V that the still-open "reclaim D-007" decision
+    would recover.</p>
+  </div>
+</section>
+
+<h2><span class="n">4</span>The rest of the active parts</h2>
+
+<!-- ============================ 2N3904 ============================ -->
+<section class="part">
+  <div class="part-head">
+    <div class="desig">Q1 Q2<br>Q3 Q5</div>
+    <div class="grow">
+      <div><span class="pn">2N3904BU</span> <span class="mfr">— onsemi · NPN general purpose · 4 off</span></div>
+      <div class="role">Q1/Q2 are the emitter-coupled Schmitt trigger (D-004). Q3/Q5 are the Darlington pre-driver that feeds Q4.</div>
+    </div>
+    <div class="buy">4 off · $0.28 ea · $1.12<br>180,186 in stock</div>
+  </div>
+  <div class="part-body">
+    <div class="crit">
+      <div class="cap">Characteristics this project depends on</div>
+      <table>
+        <thead><tr><th style="width:20%">Characteristic</th><th style="width:16%">Design point</th><th style="width:18%">Limit it must meet</th><th style="width:22%">Datasheet</th><th style="width:24%">Verdict</th></tr></thead>
+        <tbody>
+          <tr><td><b>β at low current</b> (Q1, Q2) — sets the bias-chain currents and therefore standby</td><td>I<sub>C</sub> = 10 – 20 µA</td><td class="mono">L-9: standby ≤ 250 µA (NFR-002)</td><td><b>not characterised</b> — 10–20 µA is below the range manufacturers specify</td><td><span class="s bench">BENCH</span> Modelled worst 25.5 µA → <b>9.8× margin</b>. A β that disappoints at low current costs endurance, not compliance</td></tr>
+          <tr><td><b>Darlington saturation floor</b> (Q3, Q5)</td><td>V<sub>BE</sub> + V<sub>CE</sub>(sat) at ≈ 0.5 mA</td><td class="mono">L-7: I<sub>base</sub>(Q4) ≥ ~40 µA</td><td>model figure 0.698 – 0.740 V (open point 5)</td><td><span class="s bench">BENCH</span> The floor may rise <b>≈ 0.75 V</b> above its modelled value before Q4 leaves saturation. <b>Not load-bearing</b> — read it after L-2, L-3, L-4</td></tr>
+          <tr><td><b>Trigger-point stability vs β</b></td><td>β swept 40 … 300 (7.5×)</td><td>FR-001 / FR-002 band</td><td>—</td><td><span class="s calc">SIMULATED</span> Trigger moves <b>1.7 %</b> across the whole β range — the Schmitt values were chosen for exactly this insensitivity</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="gen">
+      <div class="cap">Part characteristics</div>
+      <table>
+        <tbody>
+          <tr><td style="width:20%"><b>Package</b></td><td style="width:30%">TO-92, THT (NFR-005)</td><td style="width:20%"><b>Simulated as</b></td><td>MA-001, β bracketed 40 … 300, both polarities</td></tr>
+          <tr><td><b>Circuit currents</b></td><td>10 – 20 µA (Schmitt) · ≈ 0.5 mA (Darlington collector)</td><td><b>Pinout</b></td><td><b>Must be read from its own drawing</b> — the 2N3906's C–B–E order does not transfer</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><b>Finding, and it is the one gap in this BOM's paperwork: there is no 2N3904 datasheet in the repository.</b>
+    The 1N5817, 2N3906 and AI-3035 sheets are on file and cited above; the 2N3904's are not, so none of its numbers is
+    <i>Inspected</i>. Nothing here depends on them — both of its limits have ~10× margin and both are bench items regardless —
+    but the pinout has to be confirmed from the onsemi sheet before the perfboard build, and the sheet should be filed next to
+    the other three.</p>
+  </div>
+</section>
+
+<h2><span class="n">5</span>Passives, and why their tolerance is the interesting part</h2>
+
+<!-- ============================ Resistors ============================ -->
+<section class="part">
+  <div class="part-head">
+    <div class="desig">R1 … R8</div>
+    <div class="grow">
+      <div><span class="pn">CF14JT series</span> <span class="mfr">— Stackpole · carbon film · 1/4 W · ±5 % · 8 off</span></div>
+      <div class="role">The focus topic of the whole episode (LR-003) and 6 % of the BOM cost.</div>
+    </div>
+    <div class="buy">8 off · $0.10 ea · $0.80<br>$0.027 @10 · 85,519 in stock</div>
+  </div>
+  <div class="part-body">
+    <div class="crit">
+      <div class="cap">Characteristics this project depends on</div>
+      <table>
+        <thead><tr><th style="width:9%">Ref</th><th style="width:9%">Value</th><th style="width:13%">Sim name</th><th style="width:39%">What it does, and what depends on its value</th><th style="width:15%" class="num">P worst case</th><th style="width:15%" class="num">vs 250 mW</th></tr></thead>
+        <tbody>
+          <tr><td class="ref">R1</td><td class="mono">180 k</td><td class="mono">Rpart</td><td>Sense-divider lower leg. With the probe it forms the divider the Schmitt reads; it dominates the sense path at every probe value, which is why the wet-floor correction of 2026-08-09 had no design consequence</td><td class="num mono">60 µW</td><td class="num">4 200×</td></tr>
+          <tr><td class="ref">R2</td><td class="mono">470 k</td><td class="mono">Rc1</td><td>Q1 collector load and upper half of the B2 divider</td><td class="num mono">23 µW</td><td class="num">11 000×</td></tr>
+          <tr><td class="ref">R3</td><td class="mono">300 k</td><td class="mono">Rb</td><td>Lower half of the B2 divider — R2/R3 set where Q2's base sits</td><td class="num mono">36 µW</td><td class="num">6 900×</td></tr>
+          <tr><td class="ref">R4</td><td class="mono">150 k</td><td class="mono">Rc2</td><td>Q2 collector load — the Schmitt output that drives the Darlington</td><td class="num mono">73 µW</td><td class="num">3 400×</td></tr>
+          <tr><td class="ref">R5</td><td class="mono">24 k</td><td class="mono">Re</td><td><b>Sets the hysteresis.</b> Trigger 428 kΩ, release 700 kΩ — the gap that keeps FR-005 free of chatter</td><td class="num mono">454 µW</td><td class="num">550×</td></tr>
+          <tr><td class="ref">R6</td><td class="mono">220 k</td><td class="mono">Rbe</td><td>Darlington base–emitter bleed — drains Q3's leakage so the pair turns fully off</td><td class="num mono">49 µW</td><td class="num">5 100×</td></tr>
+          <tr><td class="ref">R7</td><td class="mono">2.2 k</td><td class="mono">Rb3</td><td><b>Q4's base drive.</b> 379 µA at the corner. Frozen at 2.2 k by SIM-08g — 13–15 % less alarm current than the 1 k it replaced, at the same corner</td><td class="num mono">4.95 mW</td><td class="num">50×</td></tr>
+          <tr><td class="ref">R8</td><td class="mono">4.7 k</td><td class="mono">Reb</td><td><b>The false-alarm defence.</b> Absorbs the pre-driver's off-state current before it develops enough V<sub>EB</sub> to turn Q4 on — 85× margin inside the operating range</td><td class="num mono">2.32 mW</td><td class="num">108×</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="gen">
+      <div class="cap">Part characteristics</div>
+      <table>
+        <tbody>
+          <tr><td style="width:20%"><b>Tolerance</b></td><td style="width:30%">±5 % — <b>the exact spread the 360-run corner set used</b></td><td style="width:20%"><b>Power rating</b></td><td>1/4 W (250 mW) — chosen for handling and availability, not dissipation</td></tr>
+          <tr><td><b>Type</b></td><td>Carbon film, axial THT</td><td><b>Voltage across any of them</b></td><td>≤ 3.3 V, against a part rated for hundreds</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><b>The one substitution rule that is not obvious.</b> R7 and R8 (Rb3/Reb) <b>may not be re-valued
+    independently</b>. The usable region is the SIM-08d plateau <code>{Rb3 ≤ 2.2 kΩ} × {Reb 2.2 … 4.7 kΩ}</code>, with
+    <code>Reb ≲ 5.4 kΩ</code> as the off-state bound; the frozen pair was verified over 360 corner runs. Reb = 10 kΩ and
+    22 kΩ both produce false alarms. Everything else on this list may be substituted freely at ±5 %.<br>
+    <b>P worst case</b> is <span class="s calc">CALCULATED</span> as V<sub>BAT,max</sub>²/R at NFR-001's 3.3 V upper corner —
+    a rigorous upper bound, since no node exceeds the rail. The real dissipation is lower.</p>
+  </div>
+</section>
+
+<!-- ============================ C1 ============================ -->
+<section class="part">
+  <div class="part-head">
+    <div class="desig">C1</div>
+    <div class="grow">
+      <div><span class="pn">K104K10X7RF5UH5</span> <span class="mfr">— Vishay BC · 100 nF ±10 % · 50 V · X7R</span></div>
+      <div class="role">Sense-node filter, <span class="mono">Csense</span>. Fitted because of a simulation result that went against intuition (SIM-04).</div>
+    </div>
+    <div class="buy">1 off · $0.28 · $0.163 @10<br>224,189 in stock</div>
+  </div>
+  <div class="part-body">
+    <div class="crit">
+      <div class="cap">Characteristics this project depends on</div>
+      <table>
+        <thead><tr><th style="width:24%">Characteristic</th><th style="width:20%">Design point</th><th style="width:30%">What it buys</th><th style="width:26%">Verdict</th></tr></thead>
+        <tbody>
+          <tr><td><b>Capacitance = 100 nF</b></td><td>at the sense node, to ground</td><td><b>5× reduction in mains pickup</b>, and a single clean output transition at every disturbance level tested — uncapped, the circuit fails at 2 µA of pickup</td><td><span class="s calc">SIMULATED</span> SIM-04, stepped 1 pF / 10 nF / 100 nF / 1 µF</td></tr>
+          <tr><td><b>Cost in response time</b></td><td>FR-007's 1 s budget</td><td>2.9 ms — 0.3 % of the budget</td><td><span class="s calc">SIMULATED</span> Cheap enough that it was not a trade-off</td></tr>
+          <tr><td><b>Effect on the thresholds</b></td><td>trigger / release</td><td>shifts them by <b>&lt; 2 %</b></td><td><span class="s calc">SIMULATED</span> Does not move the detection band</td></tr>
+          <tr><td><b>Voltage rating vs bias</b></td><td>3.3 V on a 50 V part</td><td>6.6 % of rated — DC-bias capacitance loss is negligible, which is <i>not</i> true of an X7R run near its rating</td><td><span class="s calc">CALCULATED</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="gen">
+      <div class="cap">Part characteristics</div>
+      <table>
+        <tbody>
+          <tr><td style="width:20%"><b>Dielectric</b></td><td style="width:30%">X7R — EIA class II, ±15 % over −55 … +125 °C</td><td style="width:20%"><b>Tolerance</b></td><td>±10 % at 25 °C</td></tr>
+          <tr><td><b>Rating</b></td><td>50 V DC</td><td><b>Package</b></td><td>Radial, 5.00 mm lead pitch, THT</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><b>Keep the footprint even if the environment turns out quiet</b> — SIM-04's own recommendation. An
+    unpopulated footprint costs nothing and cannot be added after fabrication. Ceramic or film both work; the part above is
+    the priced ceramic.</p>
+  </div>
+</section>
+
+<h2><span class="n">6</span>Interface, mechanics and the probe</h2>
+
+<!-- ============================ J1 ============================ -->
+<section class="part">
+  <div class="part-head">
+    <div class="desig">J1</div>
+    <div class="grow">
+      <div><span class="pn">OSTVN02A150</span> <span class="mfr">— On Shore · 2-position screw terminal</span></div>
+      <div class="role">Where the probe attaches. The only user-serviceable connection on the board.</div>
+    </div>
+    <div class="buy">1 off · $0.94</div>
+  </div>
+  <div class="part-body">
+    <div class="crit">
+      <div class="cap">Characteristics this project depends on</div>
+      <table>
+        <thead><tr><th style="width:24%">Characteristic</th><th style="width:24%">Design point</th><th style="width:52%">Why it matters here</th></tr></thead>
+        <tbody>
+          <tr><td><b>Surface leakage across the two terminals</b></td><td>the sense node runs at 180 kΩ</td><td>Any leakage path here sits <b>in parallel with the probe</b> and is indistinguishable from water. FR-002 names flux residue explicitly, and the trigger point is 428 kΩ — a path of that order across this connector raises a false alarm. Clean the board and inspect after soldering</td></tr>
+          <tr><td><b>Pitch</b></td><td>2.54 mm</td><td>On the perfboard grid. <b>The worksheet asked for 5.08 mm</b> — this is fine electrically and mechanically, but <b>confirm the clamp accepts 0.60 mm probe wire</b> before ordering</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="gen">
+      <div class="cap">Part characteristics</div>
+      <table><tbody>
+        <tr><td style="width:20%"><b>Positions</b></td><td style="width:30%">2</td><td style="width:20%"><b>Mount</b></td><td>THT, screw clamp</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ E1/E2 ============================ -->
+<section class="part">
+  <div class="part-head">
+    <div class="desig">E1 E2</div>
+    <div class="grow">
+      <div><span class="pn">Conrad Components 607615</span> <span class="mfr">— silver-plated copper wire, 0.60 mm, unlacquered</span></div>
+      <div class="role">The probe electrodes. Not a schematic object — the two conductors water bridges.</div>
+    </div>
+    <div class="buy">a few cm off a 40 m spool<br>not priced (n/p)</div>
+  </div>
+  <div class="part-body">
+    <div class="crit">
+      <div class="cap">Characteristics this project depends on</div>
+      <table>
+        <thead><tr><th style="width:24%">Characteristic</th><th style="width:24%">Value</th><th style="width:52%">Why it matters here</th></tr></thead>
+        <tbody>
+          <tr><td><b>Wetted metal is silver</b>, not tin and not copper</td><td>electrolytic copper, silver-plated surface, explicitly unlacquered</td><td>Corrected on 2026-08-09; it supersedes an earlier photo inference of "tinned". <b>LR-001's electrolysis beat is therefore about silver</b>, and Ag/AgCl is the classic non-polarisable pair — mild evidence against the ~60 kΩ interface hypothesis (H-1) that v1 ships without settling</td></tr>
+          <tr><td><b>Plating thickness</b></td><td>a few µm over copper</td><td><b>Wear-through exposes copper.</b> Irrelevant to a v1 demo, relevant to any endurance test</td></tr>
+          <tr><td><b>Geometry (v3, as built)</b></td><td>two hairpins, 5.08 mm gap, 30 mm facing length, K = 60 m⁻¹</td><td>Lies <b>flat</b>, not vertical — held vertically the wetted length grows with depth and no plateau can exist. The predicted 0.4 … 12 kΩ band was never confirmed; measured wet readings sit at 13 … 79 kΩ</td></tr>
+          <tr><td><b>Measured wet / dry</b></td><td>≈ 13 … 79 kΩ wet · <b>OL</b> dry</td><td>The worst wet reading is <b>2.5× below FR-001's 200 kΩ</b> and 5.4× below the 428 kΩ trigger. This is what D-003 is accepted on — <b>for this probe in this water</b>, not in general</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note"><b>The stated limitation of v1, and it belongs in the video.</b> In A-001's worst-case soft water this probe
+    would read ≈ 1.2 MΩ and <b>would not trigger</b>. The cell constant and the test water's conductivity were never measured —
+    that programme was descoped on 2026-08-11 (D-012) — so the detection band is accepted on binary evidence rather than
+    re-derived. It is the largest known limitation of this build.</p>
+  </div>
+</section>
+
+<!-- ============================ BT1 ============================ -->
+<section class="part">
+  <div class="part-head">
+    <div class="desig">BT1</div>
+    <div class="grow">
+      <div><span class="pn">Keystone 2462</span> <span class="mfr">— 2×AA holder, PC pins, no switch</span></div>
+      <div class="role">The supply, and — by D-005 — the on-switch: inserting the cells powers the device.</div>
+    </div>
+    <div class="buy">1 off · $1.40 · $1.162 @10<br>DK 36-2462-ND · 48,462 in stock</div>
+  </div>
+  <div class="part-body">
+    <div class="crit">
+      <div class="cap">Characteristics this project depends on</div>
+      <table>
+        <thead><tr><th style="width:24%">Characteristic</th><th style="width:24%">Design point</th><th style="width:52%">Why it matters here</th></tr></thead>
+        <tbody>
+          <tr><td><b>No switch</b></td><td>D-005</td><td>Deliberate: it removes a part and a failure mode, and it makes <b>reverse insertion a foreseeable user action</b> — which is why D1 exists at all</td></tr>
+          <tr><td><b>2 cells, 3.0 V nominal</b></td><td>D-002 · NFR-001 window <b>2.5 … 3.3 V</b></td><td>3.3 V is the fresh-cell open-circuit voltage at µA loads, not a typo; 2.5 V is the corner D-009 bought. Below 2.5 V <b>detection still works and the alarm does not</b> — and the device does not announce that, because low-battery indication is out of scope for v1</td></tr>
+          <tr><td><b>Capacity</b></td><td>2200 mAh assumed</td><td><span class="s calc">CALCULATED</span> All endurance figures (≈ 17 days stuck wet on the typical buzzer, ≈ 9.4 days at its specified maximum) rest on this. <b>A-003 — citing a real cell datasheet — is still open</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="gen">
+      <div class="cap">Part characteristics</div>
+      <table><tbody>
+        <tr><td style="width:20%"><b>Cells</b></td><td style="width:30%">2 × AA, series</td><td style="width:20%"><b>Mount</b></td><td>PC pins, THT</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ PCB1 ============================ -->
+<section class="part">
+  <div class="part-head">
+    <div class="desig">PCB1</div>
+    <div class="grow">
+      <div><span class="pn">DKS-SOLDERBREAD-02</span> <span class="mfr">— Digi-Key · double-sided perfboard</span></div>
+      <div class="role">The substrate for the soldered prototype. No PCB is fabricated in v1 (LR-004).</div>
+    </div>
+    <div class="buy">1 off · $3.49 · $3.19 @10<br>8,409 in stock</div>
+  </div>
+  <div class="part-body">
+    <div class="crit">
+      <div class="cap">Characteristics this project depends on</div>
+      <table>
+        <thead><tr><th style="width:24%">Characteristic</th><th style="width:24%">Value</th><th style="width:52%">Why it matters here</th></tr></thead>
+        <tbody>
+          <tr><td><b>2.54 mm grid</b></td><td>81.3 × 50.8 mm, double-sided</td><td><b>BZ1's 15 mm pin pitch is off this grid</b> — the one mechanical conflict in the BOM. Splay each pin 0.12 mm, or use wire tails</td></tr>
+          <tr><td><b>Board surface leakage</b></td><td>dry state, in a <i>water</i> detector</td><td>L-6 excludes it explicitly and no datasheet covers it. A board that was in water yesterday read <b>65 kΩ</b> between the electrodes the next morning — residual moisture, not a defect, but it is why every measurement now starts with a dry-board pre-flight</td></tr>
+          <tr><td><b>27 % of the BOM cost</b></td><td>$3.49</td><td>Second only to the buzzer, and more than the eight resistors, both transistor types and the diode combined</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<h2><span class="n">7</span>What this BOM cannot tell you</h2>
+<table>
+  <thead><tr><th style="width:22%">Item</th><th style="width:14%">Acts on</th><th style="width:64%">Why no datasheet closes it, and where it gets settled</th></tr></thead>
+  <tbody>
+    <tr><td><b>Q4 V<sub>CE</sub>(sat) at 3.2 mA</b></td><td class="mono">L-2</td><td>Specified only at 10 mA and 50 mA; the low-current curve is a typical. Bring-up: one voltmeter reading across Q4 with the alarm sounding</td></tr>
+    <tr><td><b>D1 V<sub>F</sub> at 3.6 mA</b></td><td class="mono">L-3</td><td>Specified only at 1.0 A and 3.1 A; the curve's axis stops at 10 mA. Bring-up: one voltmeter reading across D1</td></tr>
+    <tr><td><b>Their sum</b></td><td class="mono">L-1</td><td>Only the sum is binding — either part may take more if the other takes less. <b>Until both are measured, NFR-001's 2.5 V corner stays <i>Simulated</i></b>, and component selection cannot raise it</td></tr>
+    <tr><td><b>Buzzer turn-on inrush</b></td><td class="mono">L-2</td><td>Not specified; MA-002 models a piezo as 690 Ω. A capacitive load's inrush raises Q4's instantaneous drop against 34.4 mV of spare</td></tr>
+    <tr><td><b>Q1/Q2 β at 10–20 µA</b></td><td class="mono">L-9</td><td>Below the range manufacturers characterise. ~10× margin, so it costs endurance rather than compliance</td></tr>
+    <tr><td><b>Darlington floor</b></td><td class="mono">L-7</td><td>A model figure. It may be 0.75 V wrong before Q4 leaves saturation — read after the three above</td></tr>
+    <tr><td><b>Board surface leakage</b></td><td class="mono">L-6</td><td>Excluded from L-6 by construction. Dry-state measurement at the lowest supply the bench can set</td></tr>
+    <tr><td><b>Condensation false alarm</b></td><td class="mono">FR-002</td><td>The calculated trigger film is 7.9 µm, possibly 2.8 µm. <b>P-8 — the one test still ahead of the schematic freeze</b></td></tr>
+    <tr><td><b>Footprints</b></td><td>PCB layout</td><td>Packages are named throughout, but no schematic symbol carries a footprint yet. Assigned in the PCB layout phase</td></tr>
+  </tbody>
+</table>
+
+
+</body>
+</html>
