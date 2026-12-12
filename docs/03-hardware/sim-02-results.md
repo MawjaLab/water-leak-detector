@@ -129,7 +129,7 @@ A single NPN driver fails on both counts: 0.48 V is not a clean "off" for a 0.6 
 3. **SIM-05 (driver):** interface specification in finding 4; the driver topology is an open decision.
 4. **SIM-06 (corners):** the threshold contains a V_BE term (D-004's accepted risk). The β sensitivity is now bounded (1.7 %), but supply and temperature are untested — V_BE drift moves V(ve) directly, and V_OL with it.
 5. **Component selection:** the transistor's low-current β no longer needs to be high (the 1.7 % spread from β = 40 to 300 shows the design is insensitive), but V_CE(sat) at ~17 µA does matter, since V_OL rests on it.
-6. **All values stay provisional against A-001/A-002** — the tap-water measurement before G3 is still blocking. If the detection band moves, R_part follows and the whole chain above is re-run.
+6. ~~**All values stay provisional against A-001/A-002** — the tap-water measurement before G3 is still blocking.~~ **Superseded 2026-08-11 (D-012): no longer blocking.** The detection band is accepted as measured (wet ≈ 13…79 kΩ, dry OL) instead of re-derived, and SIM-02 is **not** reopened. If the band ever did move, R_part would follow and the whole chain above would be re-run — but nothing in v1 will move it.
 
 ## Risks
 

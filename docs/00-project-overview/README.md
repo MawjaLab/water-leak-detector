@@ -4,6 +4,8 @@
 
 Undetected water leaks behind washing machines or under kitchen sinks can cause significant damage before anyone notices. This is a common enough problem that dedicated commercial leak alarms (e.g. Flood Buzz, SABRE) already exist for exactly this function — an indicator of a real, everyday need. Rather than buying a sealed commercial unit, this project builds the same core function — conductivity-based water detection with an audible buzzer alarm — from individual components, so learners understand the electronics behind it.
 
+**Method background.** [`leak-detection-methods.md`](leak-detection-methods.md) surveys fourteen physical principles used in practical leak sensors, and §10 places this project on that map: A1 builds row 1 — conductive/resistive point electrodes — which the survey rates difficulty 1–2 / 5 and calls the baseline solution for compact sensors. It is a **survey document, not a project result**, and it carries no A1 measurement. Rendered editions: `leak-detection-methods.pdf` (English) and `leak-detection-methods-ar.pdf` (Arabic).
+
 ## Project Goal
 
 Design and build a simple analog circuit that detects water via two conductive probes and sounds a buzzer, replicating the core function of commercial leak alarms. The project demonstrates the complete development flow of an electronic device — LTspice simulation, breadboard and soldered perfboard prototype, KiCad schematic and PCB layout up to a fab-ready design presented as a 3D render. As in every MawjaLab project, one focus topic is taught in depth — here: resistors and resistive (conductive) behavior — while all other stages are explained only as far as needed to follow the circuit.
@@ -14,7 +16,7 @@ After this project, the viewer should understand how resistance and conductivity
 
 ## Target Audience
 
-- [x] Electronics beginners
+- [x] Electronics learners
 - [x] Students
 - [x] Makers
 - [ ] Embedded developers

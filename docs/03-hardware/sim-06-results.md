@@ -214,7 +214,7 @@ Options 2 and 3 address different symptoms and are not alternatives to each othe
 | Tolerance is directed, not exhaustive | Five directed cases, not 3^6 combinations or a Monte Carlo run. Finding 4 is a live example of the limitation: one directed case was predicted wrongly and only the bracketing runs caught it. A corner that no case points at can still exist. |
 | Resistor temperature coefficient not modelled | ~100 ppm/K gives ±0.35 % over 5…40 °C, an order of magnitude under the ±5 % tolerance already applied. |
 | Ramp is not perfectly quasi-static | With C_sense fitted, τ = 12.7 ms at the sense node against ~0.6 V/s gives a systematic threshold lag of ~1 %, which *widens* apparent hysteresis. The cross-check against SIM-02 bounds it (−1.4 % on the trigger, −0.1 % on the release), and it makes finding 2 conservative. |
-| Provisional against A-001/A-002 | Unchanged and still blocking for G3. If the tap-water measurement moves the detection band, R_part changes and this entire sweep is re-run. |
+| Provisional against A-001/A-002 | **No longer blocking for G3 (D-012, 2026-08-11):** the band is accepted on binary evidence (wet ≈ 13…79 kΩ, dry OL) rather than re-derived, and this sweep is **not** reopened. The conditional stands in principle — if a future measurement moved the detection band, R_part would change and this entire sweep would be re-run — but no such measurement is planned in v1. |
 
 ## Model note
 

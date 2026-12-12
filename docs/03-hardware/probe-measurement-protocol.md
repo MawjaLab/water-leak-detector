@@ -1,4 +1,10 @@
-# Probe Measurement Protocol (P-1 … P-7)
+# Probe Measurement Protocol (P-1 … P-8)
+
+> **Scope status, 2026-08-11 (D-012): P-1 … P-7 are descoped for v1. P-8 is the only test still live.**
+>
+> The detection band is accepted on binary evidence instead of re-derived from a measured cell constant — see the decision journal entry of 2026-08-11 and requirements §Post-G1 Changes. The consequence for this document: **nothing below the Equipment section needs to be run.** It is kept in full, and not out of sentiment — the reasoning in it is sound, four failed attempts at P-7 are a lessons-learned chapter of their own, and P-1/P-6 are exactly where a v2 that wants to settle H-1 should start. **Do not read a descoped test as a discredited one.**
+>
+> What survives, and why: **P-8** (§ below), the condensation/film false alarm. It is the only remaining item that can still move a threshold, it is a real field failure mode, and it is passive — no depth control, no plateau, no immersion geometry, i.e. none of what defeated four sessions. It also inherits the step-0 pre-flight and the hands-off rule from open point 16, which apply to any wet-probe measurement.
 
 Status: **Planned.** This document is a procedure, not a result. It contains no measured values — those are entered in the recording tables and the result is written up in `probe-characterisation.md` and the decision journal.
 
@@ -17,6 +23,7 @@ Sources: `probe-characterisation.md` §6 (open questions 1–5), `docs/00-projec
 | P-5 | Open question 5 — trapped air between the coil turns | Probe design for v2 |
 | P-6 | The 33–44× discrepancy — separates water from interface, and yields a *measured* cell constant | G3, via D-003 |
 | P-7 | Whether the electrodes were ever immersed at all — the film hypothesis | Everything above it: if it passes, P-1/P-6 change from rescue to refinement |
+| **P-8** | **Open point 13 — does condensation on a dry probe reach the trigger** | **G3, FR-002. The only row in this table that is still live (D-012)** |
 
 **Priority, revised 2026-08-09 (evening) after the fourth failed P-7 and the owner's H-1 hypothesis: run P-6 first, then P-7, then P-2.**
 
@@ -43,6 +50,52 @@ The reason is not that P-7 stopped mattering. It is that **P-6 answers a bigger 
 | Caliper | for P-4 | One reading, recorded with *which* dimension it is |
 
 **Set the meter to a manual range** covering 100 kΩ … 2 MΩ. Autorange switching mid-series changes the excitation and puts a step in your own data.
+
+---
+
+## P-8 — Condensation false alarm (open point 13) — **the only live test**
+
+**The question.** A leak detector that screams at humidity is worse than no detector. `probe-v3-geometry.md` calculates that a uniform film of **7.9 µm** at 500 µS/cm bridges the built probe to the trigger point, and possibly **2.8 µm** if the outer-leg conductance is real. Those are *Calculated* numbers from a model with no film physics in it (MA-003 excludes electrode and surface effects entirely). **No simulation can close this and no datasheet contains it.** FR-002 promises no alarm at ≥ 2 MΩ; this test asks whether condensation on a dry probe gets under that.
+
+**Why it survived the cut.** It is the last item that can still move a *threshold*, so the schematic should not freeze ahead of it — and it is passive. The probe hangs in air above water and is left alone for hours, which is the one configuration that four failed P-7 sessions proved this project can reliably achieve.
+
+### Setup
+
+1. **Step-0 pre-flight (non-negotiable).** With the probe dry and in open air, read across the electrodes. **It must read OL.** A probe used in water within the last day reads 60–70 kΩ from residual moisture (2026-08-09) and would make the whole run meaningless. If it is not OL, dry it and wait.
+2. Sealed transparent container — a jar or a food box with a lid. Transparent matters: you have to *see* the condensation.
+3. **50–60 °C tap water, 2–3 cm deep, in the bottom.** The probe is mounted **above the waterline and must not touch the water** — the opposite of P-7's requirement, and here it is the point.
+4. Probe leads out through the lid seam to the meter, manual range covering **100 kΩ … 20 MΩ**. Autorange puts steps in your own data.
+5. Room at normal ambient. The temperature difference is what drives condensation onto the probe; if the box and the room equalise, nothing forms. Chilling the probe in the fridge for 20 min beforehand is the reliable version.
+6. **Hands off for the whole run.** Skin across the electrodes reads 1…10 kΩ and would read as a catastrophic failure.
+
+### Run
+
+Log at t = 0, 15, 30, 60 min, then hourly for **≥ 4 h** (overnight is better). Record ambient temperature once. **Photograph the electrodes at the end, before opening the box.**
+
+| t | R (probe) | Visible condensation on the electrodes? | Note |
+| - | --------- | -------------------------------------- | ---- |
+| 0 min | | no (expected) | must be OL — step 0 |
+| 15 min | | | |
+| 30 min | | | |
+| 60 min | | | |
+| 2 h | | | |
+| 3 h | | | |
+| 4 h | | | |
+| end | | **photograph** | |
+
+### The check that decides whether the test ran at all
+
+**There must be visible condensation on the electrodes at the end.** This is P-8's version of the ten-second "the reading must drop" rule. A dry probe at the end of four hours means the box never worked, and **an OL result from a dry probe is not a pass** — it is a non-run, exactly like the four P-7 attempts. Photograph first, then open.
+
+### Verdict
+
+| Lowest reading over the run | Verdict | Consequence |
+| --------------------------- | ------- | ----------- |
+| **≥ 2 MΩ** | **Pass** | FR-002 holds against the real mechanism, not just against a substituted resistor. Open point 13 closes. |
+| **700 kΩ … 2 MΩ** | **Marginal** | Above the 428 kΩ trigger and above the 700 kΩ release, but inside the band FR-002 promises to stay out of. No design change; record as a measured limitation and state it in the video. |
+| **≤ 428 kΩ** | **Fail** | Condensation alone can raise the alarm. This blocks the schematic freeze (G3) and the fix is a design change: raise Rpart / move the threshold, widen the electrode gap, or break the film path between the electrodes. Re-derive, re-simulate, re-test. |
+
+**What this test does not cover.** It is the probe alone with a meter, not the assembled circuit — the meter's excitation is not the divider's. That is deliberate: it can be run now, it isolates the probe, and the circuit-level repeat belongs at bring-up with FR-002. And it says nothing about *flux residue*, the other path FR-002 names; that one is an assembly-quality item and is checked by inspection after soldering.
 
 ---
 

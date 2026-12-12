@@ -189,7 +189,7 @@ The last row is the informative one: it satisfies **every categorical criterion*
 ## 8. What the selected part must feed back into the design
 
 1. **MA-002** — replace the 1 kΩ resistive model with an equivalent resistance taken at the real operating point (V_buzzer / I_buzzer from the typical curve), and record the switching-load caveat below.
-2. **SIM-06 re-run** — mandatory before G3. The alarm rows change; the standby and detection-band rows do not.
+2. ~~**SIM-06 re-run** — mandatory before G3.~~ **Done 2026-08-04 (SIM-08e/08g).** The full SIM-06 bracket was re-run at the selected part's 690 Ω equivalent on the final topology, so the alarm and standby rows are re-run rather than carried over; **the detection-band rows are carried over from SIM-06a by netlist identity**, which is weaker evidence and is recorded as such.
 3. **NFR-001** — the lower corner is fixed by the part's V_min together with the open-point-6 decision, and is written back into `requirements.md` with its justification.
 4. **BOM / NFR-004** — unit price against BZ-12.
 5. **Bring-up** — alarm current measured (NFR-003), audible check across the supply sweep. NFR-007 stays Inspection-only.

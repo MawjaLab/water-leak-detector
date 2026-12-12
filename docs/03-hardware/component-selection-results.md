@@ -271,7 +271,7 @@ Reference distributor: **Digi-Key** (owner's choice, 2026-08-09). Prices in **US
 
 **What the reference costs in honesty:** quantity 1 at a broadline distributor is close to the most expensive way to buy these parts, and the priced lines fall 20–73 % at quantity 10. So $15.00 is a *verifiable ceiling*, not a claim about what the circuit is worth. It should never be quoted as "this project costs $15" without its condition attached.
 
-**G1 needs re-confirmation** — the amendment changes a Must-level requirement's number, its unit and its verification method. See `requirements.md` §Post-G1 Changes and the decision journal.
+~~**G1 needs re-confirmation** — the amendment changes a Must-level requirement's number, its unit and its verification method.~~ **Withdrawn 2026-08-11 (D-012): NFR-004 is demoted to a stated target, not a Must-level requirement, because nothing here is manufactured — so there is no Must-level change left to re-confirm.** The finding that a cost figure naming neither quantity nor source cannot be verified at all is kept; only the gate consequence is dropped. See `requirements.md` §Post-G1 Changes and the decision journal.
 
 ---
 
@@ -285,10 +285,12 @@ Reference distributor: **Digi-Key** (owner's choice, 2026-08-09). Prices in **US
 | **L-4** | **BZ1 (AI-3035)** | **Inspected** | **2.0 V** | **PASS**, 34 mV spare |
 | **L-5** | **Q4 (2N3906)** | **Inspected** | **h_FE ≥ 80 @ 1 mA** | **PASS**, ≥ 11× |
 | **L-6** | **Q4 (2N3906)** | **Inspected** | **I_CEX ≤ 50 nA** | **PASS** on the transistor's share — 0.13 % of the limit at 40 °C. Board surface leakage stays a bench item |
-| L-7 | Q3a/Q3b (2N3904) | open | — | not load-bearing for saturation (demoted 2026-08-05) |
+| L-7 | Q3a/Q3b (2N3904) | **bench** | — | not load-bearing for saturation (demoted 2026-08-05); **moved to the bring-up session 2026-08-11 (D-012)** — it rides along with L-1/L-2/L-3 at no extra cost |
 | **L-8** | **BZ1 (AI-3035)** | **Inspected** | **9 mA max @ 3 V** | **PASS**, 32 % of NFR-003 at the datasheet maximum |
-| L-9 | Q1, Q2 (2N3904) | open | — | ~10× margin; β at 10–20 µA is below most datasheets' range |
+| L-9 | Q1, Q2 (2N3904) | **bench** | — | ~10× margin; β at 10–20 µA is below most datasheets' range; **moved to the bring-up session 2026-08-11 (D-012)** — no datasheet covers β at 10–20 µA, so inspection was never going to close it |
 
 **Four of nine limits closed by inspection (L-4, L-5, L-6, L-8), all comfortably. Three cannot be closed by inspection at all (L-1, L-2, L-3) — and they are the three that share the 34.4 mV budget the 2.5 V corner rests on.** The design is verifiable exactly where it has margin and unverifiable exactly where it is tight, which is the opposite of convenient and is a real result rather than a gap in the work.
 
-**NFR-004 roll-up: complete. $12.81** at Digi-Key quantity 1 against the old €3.00 ceiling — **4.3× over**. The requirement was **amended the same day** to "< $15.00 at a stated reference source" (owner decision, G1 re-confirmation pending), against which it is **met with $2.19 of headroom**. See §Prices.
+**Phase closed 2026-08-11 (D-012).** The remaining two limits, L-7 and L-9, are moved to the bring-up bench session rather than held open: neither is load-bearing, both have ~10× margin, and **neither can be closed by any datasheet** — L-9 asks for β at 10–20 µA, below the range manufacturers characterise. Five of nine limits therefore land on one bench session (L-1, L-2, L-3, L-7, L-9), which is one meter, one board and one afternoon. **Component selection is complete for v1; the BOM is frozen.**
+
+**NFR-004 roll-up: complete. $12.81** at Digi-Key quantity 1 against the old €3.00 ceiling — **4.3× over**. The requirement was **amended the same day** to "< $15.00 at a stated reference source" (owner decision), against which it is **met with $2.19 of headroom**. ~~G1 re-confirmation pending~~ — **withdrawn 2026-08-11 (D-012): NFR-004 is now a stated target, not a Must-level requirement, because nothing here is manufactured.** See §Prices.

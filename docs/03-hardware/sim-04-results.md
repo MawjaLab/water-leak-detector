@@ -119,4 +119,4 @@ FR-004's circuit side is covered by the same data: release happens on the drying
 | ---- | ------ |
 | Disturbance model is single-frequency | A pure 50 Hz current at one node. Real pickup is broadband and may couple to both probe leads; a differential disturbance would behave differently. The sweep bounds the magnitude, not the spectrum. |
 | ESD is not modelled | The architecture also motivates the capacitor for ESD energy at the touchable probe node. Nothing here says anything about ESD survival — that is an inspection/test item, not a simulation result. |
-| Provisional against A-001/A-002 | If the tap-water measurement before G3 moves the detection band, R_part changes, the node impedance changes with it, and the capacitor value should be re-checked against the new impedance. |
+| Provisional against A-001/A-002 | **No longer blocking for G3 (D-012, 2026-08-11)** — the band is accepted as measured rather than re-derived, so C_sense is not re-checked in v1. The conditional stands in principle: a moved detection band would change R_part, the node impedance with it, and the capacitor value would need re-checking against the new impedance. |

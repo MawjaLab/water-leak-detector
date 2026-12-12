@@ -6,7 +6,7 @@
 | ------------ | ------------ |
 | Project ID   | A1           |
 | Project type | hardware |
-| Status       | Component selection |
+| Status       | Breadboard prototype |
 | Version      | 0.1.0        |
 | Language     | Arabic       |
 
@@ -15,7 +15,7 @@
 Complete once after initialization. Details: brand rules in the ancestor `mawjalab/` workspace (`brand/BRAND-CORE.md`, `brand/content-rules.md`).
 
 - [x] Brand assets present in `media/brand/` (the init script copies them automatically when run inside the brand workspace)
-- [ ] KiCad title block: Title "MawjaLab — A1 Water Leak Detector", Company "MawjaLab — mawjalab.com"
+- [x] KiCad title block: Title "MawjaLab — A1 Water Leak Detector", Company "MawjaLab — mawjalab.com" (set 2026-08-11 in `water-leak-detector.kicad_sch`)
 - [ ] PCB silkscreen reminder: single-color trace logo ≥ 8 mm + `mawjalab.com`, in a free corner
 - [ ] Titles and thumbnails follow the content rules: no episode numbers, thumbnail title max 4 words / 2 lines
 - [ ] No absolute local paths in committed files (checked by `tools/validation/validate-template.sh`)
@@ -25,10 +25,10 @@ Complete once after initialization. Details: brand rules in the ancestor `mawjal
 - [x] Idea
 - [x] Requirements
 - [x] System architecture
-- [x] Simulation — exit criteria met 2026-08-04; band results stay **provisional** against the pending A-002 reconciliation, which may reopen SIM-02/SIM-06
-- [ ] Component selection — buzzer done (D-010); acceptance limits L-1…L-9 derived (`component-acceptance-limits.md`) and the worksheet prepared (`component-selection-worksheet.xlsx`). **Started 2026-08-09** (`component-selection-results.md`), reference distributor **Digi-Key**. **L-4, L-5, L-6 and L-8 pass by inspection**, all with 11×…85× margin. **L-1, L-2 and L-3 cannot be closed by inspection at all** — the three that share the 34.4 mV budget — because the 2N3906 and 1N5817 specify maxima only at 3× and 278× the design currents; they become bring-up measurements (open point 21). **BOM fully priced: $12.81** at Digi-Key quantity 1, 4.3× the old < €3 budget — **NFR-004 amended (D-011) to "< $15.00 at a stated reference source"** and met with $2.19 spare; **G1 re-confirmation pending**. Still open: L-7, L-9
-- [ ] Breadboard prototype
-- [ ] Schematic
+- [x] Simulation — exit criteria met 2026-08-04; band results were provisional against the A-002 reconciliation, **which was descoped 2026-08-11 (D-012): the band is accepted as measured, SIM-02/SIM-06 are not reopened**
+- [x] Component selection — **closed 2026-08-11 (D-012)**. Buzzer D-010; acceptance limits L-1…L-9 derived (`component-acceptance-limits.md`); results in `component-selection-results.md`, reference distributor **Digi-Key**. **L-4, L-5, L-6, L-8 pass by inspection** with 11×…85× margin. **L-1, L-2, L-3 cannot be closed by any datasheet** (2N3906 and 1N5817 specify maxima only at 3× and 278× the design currents) and **L-7, L-9 join them** — five limits, one bench session (open point 21). **BOM frozen and priced: $12.81** at Digi-Key qty 1; NFR-004 amended by D-011 and **demoted to a target by D-012**, so no gate depends on it
+- [ ] Breadboard prototype — **next.** Also the first chance to take the five bench limits (L-1, L-2, L-3, L-7, L-9); they are formally recorded at bring-up
+- [ ] Schematic — **v0.1 drawn 2026-08-11** (`hardware/cad/water-leak-detector.kicad_sch`, PDF alongside; notes in `docs/03-hardware/schematic-notes.md`). Checked against `sim-08g-rb3-2k2.net` by `tools/validation/compare-schematic-netlist.py`: **11 nets, 41 terminals, identical partitions, all values match**. Notes also in Arabic: `schematic-notes-ar.md`. ERC clean except 5 cosmetic `lib_symbol_mismatch`. **Not approved** — footprints unassigned and P-8 still ahead of the freeze
 - [ ] PCB layout
 - [ ] PCB review
 - [ ] Design release (fab-ready outputs + 3D render; no fabrication in v1)
@@ -45,38 +45,38 @@ Complete once after initialization. Details: brand rules in the ancestor `mawjal
 | Gate | Definition                     | Status |
 | ---- | ------------------------------ | ------ |
 | G0   | Project idea approved          | approved (2026-07-22) |
-| G1   | Requirements approved          | approved (2026-07-22); re-confirmed (2026-07-25); re-confirmed (2026-08-04) against the NFR-001 amendment 2.0 → 2.5 V (D-009). **Re-confirmation pending (2026-08-09)** against the NFR-004 amendment "< €3" → "< $15.00 at a stated reference source" (D-011) |
+| G1   | Requirements approved          | approved (2026-07-22); re-confirmed (2026-07-25); re-confirmed (2026-08-04) against the NFR-001 amendment 2.0 → 2.5 V (D-009). ~~Re-confirmation pending (2026-08-09) against D-011~~ — **withdrawn 2026-08-11 (D-012): NFR-004 is a target, not a Must-level requirement.** From here G1 and G2 reopen **only** for a change to a functional Must-level requirement |
 | G2   | Architecture approved          | approved (2026-07-25); **re-approved (2026-08-04)** with the high-side switch block, its failure mode, and the buzzer fixed by D-010 |
-| G3   | Schematic approved             | open — **one blocker left:** (a) A-001/A-002, the 2026-08-02 probe measurement is not yet written into A-002/D-003; measurement protocol P-1…P-7 prepared 2026-08-05; **P-7 attempted twice and not validly run** — 2026-08-07 (the meter's own grabber hooks were the electrodes) and 2026-08-08 (water present, but the probe sat above the waterline on the slope of a round bowl). See the decision journal. ~~(b) the Rb3/Reb ratio rule~~ — **closed 2026-08-09** with open points 10, 11 and 12 |
+| G3   | Schematic approved             | open — **schematic v0.1 drawn 2026-08-11 and verified against SIM-08g; remaining before approval: P-8, footprint assignment, and the 5 ERC symbol-cache warnings.** ~~(a) the A-001/A-002 reconciliation~~ — **descoped 2026-08-11 (D-012):** the detection band is accepted on binary evidence (wet ≈ 13…79 kΩ over four sessions, dry OL) instead of re-derived from a measured cell constant; P-1…P-7 are dropped after four failed attempts. ~~(b) the Rb3/Reb ratio rule~~ — closed 2026-08-09. **One test still runs before the freeze: P-8, the condensation false alarm** (open point 13) — passive, unattended, can run while the schematic is drawn |
 | G4   | PCB design released (fab-ready; fabrication deferred to v2) | open   |
 | G5   | Bring-up completed             | open   |
 | G6   | Requirements validated         | open   |
 | G7   | Content published (license selected 2026-07-24, see `LICENSE.md`) | open   |
 
-## Resume here — state at 2026-08-09
+## Resume here — state at 2026-08-11
 
-**Next action: run P-6, not P-7** — re-prioritised 2026-08-09 (evening). The probe measurement is still the only thing between the project and G3, but **four P-7 attempts have failed on setup** (2026-08-07, 08-08, and twice on 08-09) and a better question is now on the table.
+**Scope reset (D-012).** The project was descoped on 2026-08-11 by owner decision: it is a *learning* project on a board that will never be fabricated in v1, and the probe characterisation programme had grown into product-programme work. Full reasoning, and what it costs, in the decision journal entry of 2026-08-11.
 
-**H-1, the owner's hypothesis (open point 23):** the probe cannot reach the predicted 0.4…12 kΩ, and the ~62 kΩ seen in every session is the real answer. **Not the geometry** — that misses by ~50× — but very plausibly a fixed **interface** term, `R = K/σ + R_interface` with `R_interface ≈ 60 kΩ`, which would explain why three geometries in two vessels across four sessions all landed in the same band and nothing has ever read below ~13 kΩ. **P-6's dilution series decides it — slope is geometry, intercept is interface — and it needs no depth control, no plateau and no immersion geometry**, i.e. none of what keeps failing. Not fatal if true: 62 kΩ still sits 7× under the 428 kΩ trigger.
+**Next action: build the breadboard prototype.** The BOM is frozen, the topology is settled over 360 corner runs, and nothing is waiting on a measurement.
 
-**Two things closed on 2026-08-09 (evening).** The dry board reads **OL** — the 64–69 kΩ in open air was residual moisture from the previous day, not a defect (open point 22 closed; the step-0 pre-flight stays). And the electrode metal is corrected to **silver-plated copper** (Conrad 607615, unlacquered), not tinned — which also makes Ag/AgCl, a non-polarisable pair, mild evidence *against* H-1 (open point 24).
+**Circuit-function guide, 2026-08-11** — `docs/03-hardware/circuit-function-guide.pdf` (English) and **`circuit-function-guide-ar.pdf` (Arabic)**, sources alongside as `.html`, 7 pages each. Six component groups, every part in each, and one block per resistor: what its value sets, why that value, what changes if you move it. It is effectively the **LR-003 deliverable** in written form — the resistor-by-resistor video segment — and its spine is that the quantity changes at every group boundary: resistance → voltage → decision → current → switched rail → sound. The Arabic edition follows brand rule 6: Arabic prose, technical terms left in English, IDs and values in Latin, diagram in English. **Two separate files, not one bilingual one** (the 2026-07-23 lesson) — which means they can drift, and an edit to one must be made to the other.
 
-- **Probe:** v3 is built and modelled — `docs/03-hardware/probe-v3-geometry.md`. Two hairpins side by side, gap 5.08 mm, 0.6 mm wire, facing length 30 mm, K = 60 m⁻¹, crossover h\* = 2.82 mm, plateau predicted 1.2 kΩ at 500 µS/cm with a legitimate band of **0.4…12 kΩ**.
-- **Test sheet:** `docs/03-hardware/p7-immersion-sweep-worksheet.xlsx` — four tabs. Type seven resistances into the yellow column on *Data*; *Verdict* writes the conclusion itself. The *2026-08-08 attempt* tab holds the failed run and what the video showed.
-- **Four conditions, each of which has already cost a session** (open point 16): probe **flat**, not vertical; **flat-bottomed straight-sided** container, not a round bowl; **hands off** once the sweep starts; and — new on 2026-08-09 — the probe must **lie on the floor of the dish, not hang above it**. The last attempt had the container and the hands-off right and still failed, because the board was suspended from a wooden block with the electrodes in air above a shallow layer. **Nothing should hang from anything: lay the probe flat on the bottom and weight it with a coin.**
-- **The ten-second check that catches all of them:** watch the reading as the water arrives. It must **drop**. If it stays at OL — or climbs, as it did on 2026-08-09 — the electrodes are not in the water. Stop and reposition.
-- **Component selection** is largely done — `docs/03-hardware/component-selection-results.md`. L-4, L-5, L-6, L-8 pass by inspection; **L-1, L-2, L-3 cannot be closed by any datasheet** and become bring-up measurements (open point 21); BOM priced at $12.81. Open: L-7, L-9, both trail items.
+**Detailed BOM, 2026-08-11** — `docs/03-hardware/bom-detailed.pdf` (English, 7 pages) and **`bom-detailed-ar.pdf` (Arabic, 8 pages)**, sources alongside as `.html`. Each part is split into *characteristics this project depends on* (operating point, acceptance limit, datasheet figure, verdict) and *the part's own characteristics*. Coverage checked against the schematic: **18 of 18 parts, no extra lines**. New: open point 25 — **no 2N3904 datasheet is on file**, a pre-build errand rather than a risk.
 
-**Order, as revised this evening: P-6 → P-7 → P-2.** P-6 (dilution series) now runs *first* — it decides H-1 and yields a measured cell constant, and it needs none of the immersion geometry that has defeated four sessions. P-7 follows and its plateau criterion must be re-read against whatever intercept P-6 finds. P-2 (sustained-DC polarisation, open point 9) last. Together they close open point 3 and unblock G3 blocker (a).
+**Schematic v0.1 exists as of 2026-08-11** — `hardware/cad/water-leak-detector.kicad_sch`, plotted to `water-leak-detector-schematic.pdf`, notes in `docs/03-hardware/schematic-notes.md`. It was **checked, not eyeballed**: `tools/validation/compare-schematic-netlist.py` requires the schematic's net partition to be identical to `sim-08g-rb3-2k2.net`, and it is — 11 nets, 41 terminals, all nine passive values matching. It is *Inspected against the simulation*, which is not approval and not validation.
 
-**For P-6 you need**: tap water, a bottle of supermarket *destilliertes Wasser*, a measuring jug and four clean non-metallic cups. Mix n = 1 / 2 / 4 / 8, measure distilled alone as a control, read each at a fixed **10 s** after immersion, and work from most dilute to least. Full procedure: `probe-measurement-protocol.md` §P-6.
+**In parallel, unattended: run P-8** (`probe-measurement-protocol.md` §P-8) — the condensation false alarm, the one bench test that survived the cut. A dry probe hangs above warm water in a sealed jar for four hours while you do something else. It is the last thing that can still move a threshold, so it should land before the schematic freezes. Pass = never below 2 MΩ. **A probe that is dry at the end is a non-run, not a pass.**
 
-**Two decisions waiting for you**, both flagged during the day and neither actioned by me:
-- **G1 re-confirmation** for **D-011** — NFR-004 amended from "< €3" to "< $15.00 at a stated reference source" (Digi-Key, qty 1). Changes a Must-level requirement's number, unit and verification method. Measured BOM: $12.81.
-- **Veto window** on the edits to G1/G2-approved documents made today (open points 10, 11, 12, 19). All are documentation corrections; none changes a value or a simulation.
+**What was descoped, and it is worth being clear that this is not the same as "answered":**
 
-**Closed 2026-08-09 — open points 10, 11 and 12**, three stale sentences in `system-architecture.md` and `sim-08-results.md`: the Rb3/Reb rule now names the verified plateau instead of a superseded prediction, the Reb margin is quoted with its operating point (85× in range, 2.2× at 2.0 V), and IF-001's wet range is restated against the built probe. No design change and no re-simulation. **Open point 19 closed the same day** on your instruction: `requirements.md` §Derived sizing no longer computes the wet floor from A-002's superseded geometry — ~0.3 kΩ → **~0.08 kΩ**, logged as the third post-G1 change. **G1 is not reopened by it** (nothing is stated in terms of the number; Rpart = 180 kΩ swamps the difference), and the *detection* side of A-002 — the 20 kΩ worst case and FR-001's 200 kΩ — is deliberately untouched, because that is exactly what P-7 and D-003 have to settle.
+- **P-1 … P-7 are dropped.** The cell constant, the test water's conductivity, and H-1 (open point 23 — whether the ~62 kΩ is a fixed interface term rather than geometry) stay **unknown**. H-1 is the first thing a v2 should settle.
+- **D-003's band is accepted, not validated.** Wet ≈ 13…79 kΩ across four sessions, three geometries and two vessels — worst case 2.5× under FR-001's 200 kΩ and 5.4× under the 428 kΩ trigger. Dry: OL. That answers the design question *for this probe in this water*.
+- **The soft-water exposure is real and stays on the record.** In A-001's worst case this probe reads ≈ 1.2 MΩ and does not trigger. It is the largest known limitation of v1 and must be said out loud in the video.
+- **Open point 9** (the alarm cancelling itself under sustained DC) moves from a blocking bench test to bring-up, where FR-003 and FR-004 sound the alarm on a wet probe anyway.
+- **NFR-004** is a stated target, not a Must-level requirement. The G1 re-confirmation is withdrawn — **nothing is waiting for your approval.**
 
-**These edit documents approved at G1 and G2 and are subject to the evening review** — see the 2026-08-09 journal entry.
+**Open points, regrouped** in the decision journal: **4 blocking** (13 → P-8 at G3; 4, 21, 9 at bring-up), **8 recorded-but-not-blocking, 13 closed** — 25 in total. It was a flat table of 24 before the detailed BOM opened point 25.
 
-**Not committed.** All work since 61c3afd is in the working tree for review.
+**Why the phase took so long — for the lessons-learned chapter, not for the design.** Four of the five lost sessions failed on lab technique, not on rigour: the meter's own grabber hooks used as electrodes, a round bowl that let the probe slide above the waterline, a probe left hanging in air over an empty dish. The two defences that came out of it are worth keeping and both stay in P-8: the **step-0 pre-flight** (a dry probe must read OL) and the **ten-second check** (the reading must *drop* when the water arrives, or the electrodes are not in it).
+
+**Not committed.** Working tree state is for the owner to review and commit.

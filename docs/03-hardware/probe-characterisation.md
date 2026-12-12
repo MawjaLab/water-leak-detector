@@ -1,6 +1,6 @@
 # Probe v1 — Characterisation (A-002 / D-003)
 
-Status: **Inspected + Measured + Calculated.** This document reconciles the assumed probe geometry (A-002) against the physical probe the owner built, and against the resistance measured with it on 2026-08-02. It is the input to the A-002 / D-003 reconciliation that blocks G3.
+Status: **Inspected + Measured + Calculated.** This document reconciles the assumed probe geometry (A-002) against the physical probe the owner built, and against the resistance measured with it on 2026-08-02. ~~It is the input to the A-002 / D-003 reconciliation that blocks G3.~~ **The reconciliation was descoped on 2026-08-11 (D-012) and no longer blocks G3** — the detection band is accepted on binary evidence instead of re-derived from a measured cell constant. **This document is not withdrawn by that:** its geometry, its arithmetic and the self-cancelling-alarm mechanism in §4 all still stand, and §7 remains the probe-design input for a v2.
 
 Sources: `docs/01-requirements/requirements.md` (A-001, A-002, D-003, FR-001, FR-002, LR-001), `docs/02-system-design/system-architecture.md` (IF-001), `docs/03-hardware/simulation-plan.md` (MA-003), `sim-02-results.md` (trigger 428 kΩ, release 700 kΩ).
 
@@ -116,7 +116,7 @@ What is safe to say now:
 | 1 | Is the resistance reading **initial or settled**? | Decides whether 120 kΩ is near the bulk resistance or a polarisation artefact — and therefore whether D-003's band is being reconciled against a real number | Re-measure and write down the reading at t ≈ 1 s and at t ≈ 60 s. The ratio is the answer, and it is also LR-001's on-camera moment |
 | 2 | What is the **conductivity of the test water**? | Removes one of the two unknowns and makes the cell constant computable from the measurement | German utilities publish "elektrische Leitfähigkeit" in their annual water analysis for the supply area — free and citable. A TDS/EC pen is ~€10 |
 | 3 | Is the stated **10 mm** gap edge-to-edge or centre-to-centre? | Changes the cell constant; the photo suggests centres are 23–25 mm apart | One caliper reading, recorded with which dimension it is |
-| 4 | Does the apparent resistance **rise past 700 kΩ** under sustained ~9 µA DC? | FR-003/FR-004 — the alarm may cancel itself | Bench: leave the probe wetted, log resistance over 10–30 minutes at a comparable current. Do this before G3 |
+| 4 | Does the apparent resistance **rise past 700 kΩ** under sustained ~9 µA DC? | FR-003/FR-004 — the alarm may cancel itself | ~~Bench: leave the probe wetted, log resistance over 10–30 minutes at a comparable current. Do this before G3~~ — **moved to bring-up 2026-08-11 (D-012, open point 9).** FR-003 and FR-004 are bench Tests that sound the alarm on a wet probe by construction, so the mechanism surfaces there with the real alarm current flowing, and no separate protocol is needed. Not excluded and not measured: observed drift is ≤ 2.3× against the 8.9× needed to release from the worst wet reading |
 | 5 | Does the coil geometry trap **air** at 4 mm immersion? | Explains part of the discrepancy and is a probe-design input for v2 | Inspect while immersed; compare a flattened electrode against the coil |
 
 **Recommended order: 1, then 2.** Together they either validate the measurement or condemn it, and every other number here depends on which.

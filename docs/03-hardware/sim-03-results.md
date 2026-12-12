@@ -116,4 +116,4 @@ This bounds the base network only. **It does not cover the driver transistor's o
 | ---- | ------ |
 | Leakage is not modelled | `QNSIM` carries no leakage terms, and the simulation has no PCB model. At 23 µA total, a real 2N3904's I_CBO (tens of nA at 25 °C, roughly doubling per 10 °C) is ~1 %, but **surface leakage across a damp board is unbounded in this model** — and this is a water detector, so condensation on the sense area is a foreseeable state. Mitigations at layout: guard spacing around the sense node, clean flux removal, conformal coating outside the probe area. |
 | Provisional against corners | Temperature and tolerance are SIM-06's job; the numbers above are the 25 °C, nominal-resistor case. |
-| Provisional against A-001/A-002 | If the tap-water measurement before G3 moves the detection band, R_part changes and this whole sweep is re-run. |
+| Provisional against A-001/A-002 | **No longer blocking for G3 (D-012, 2026-08-11)** — the band is accepted as measured rather than re-derived, and this sweep is not reopened. The conditional stands in principle: a moved detection band would change R_part and require a re-run. |
